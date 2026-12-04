@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1200" width="1000" height="1200">
+  <rect width="1000" height="1200" fill="#fdf8f2"/>
+
+  <text x="500" y="86" font-family="Arial, sans-serif" font-size="44" font-weight="bold" letter-spacing="6" text-anchor="middle" fill="#3a2a1a">BURGER ASSEMBLY</text>
+
+  <!-- leaders and labels -->
+  <g stroke="#8a7a66" stroke-width="2">
+    <line x1="240" y1="1020" x2="330" y2="1020"/>
+    <line x1="240" y1="932" x2="330" y2="932"/>
+    <line x1="240" y1="844" x2="330" y2="844"/>
+    <line x1="240" y1="756" x2="330" y2="756"/>
+    <line x1="240" y1="668" x2="330" y2="668"/>
+    <line x1="240" y1="580" x2="330" y2="580"/>
+    <line x1="240" y1="492" x2="330" y2="492"/>
+    <line x1="240" y1="404" x2="330" y2="404"/>
+    <line x1="240" y1="316" x2="330" y2="316"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="17" fill="#3a2a1a">
+    <circle cx="95" cy="1020" r="13" fill="#fdf8f2" stroke="#8a7a66" stroke-width="2"/>
+    <text x="95" y="1026" text-anchor="middle">1</text>
+    <text x="115" y="1026">BOTTOM BUN</text>
+    <circle cx="95" cy="932" r="13" fill="#fdf8f2" stroke="#8a7a66" stroke-width="2"/>
+    <text x="95" y="938" text-anchor="middle">2</text>
+    <text x="115" y="938">MAYO</text>
+    <circle cx="95" cy="844" r="13" fill="#fdf8f2" stroke="#8a7a66" stroke-width="2"/>
+    <text x="95" y="850" text-anchor="middle">3</text>
+    <text x="115" y="850">LETTUCE</text>
+    <circle cx="95" cy="756" r="13" fill="#fdf8f2" stroke="#8a7a66" stroke-width="2"/>
+    <text x="95" y="762" text-anchor="middle">4</text>
+    <text x="115" y="762">BEEF PATTY</text>
+    <circle cx="95" cy="668" r="13" fill="#fdf8f2" stroke="#8a7a66" stroke-width="2"/>
+    <text x="95" y="674" text-anchor="middle">5</text>
+    <text x="115" y="674">CHEDDAR</text>
+    <circle cx="95" cy="580" r="13" fill="#fdf8f2" stroke="#8a7a66" stroke-width="2"/>
+    <text x="95" y="586" text-anchor="middle">6</text>
+    <text x="115" y="586">TOMATO</text>
+    <circle cx="95" cy="492" r="13" fill="#fdf8f2" stroke="#8a7a66" stroke-width="2"/>
+    <text x="95" y="498" text-anchor="middle">7</text>
+    <text x="115" y="498">ONION RING</text>
+    <circle cx="95" cy="404" r="13" fill="#fdf8f2" stroke="#8a7a66" stroke-width="2"/>
+    <text x="95" y="410" text-anchor="middle">8</text>
+    <text x="115" y="410">PICKLE</text>
+    <circle cx="95" cy="316" r="13" fill="#fdf8f2" stroke="#8a7a66" stroke-width="2"/>
+    <text x="95" y="322" text-anchor="middle">9</text>
+    <text x="115" y="322">TOP BUN</text>
+  </g>
+
+  <!-- 1 bottom bun with sesame dots -->
+  <path d="M 355 1000 L 645 1000 Q 658 1000 658 1028 Q 658 1046 622 1046 L 378 1046 Q 342 1046 342 1028 Q 342 1000 355 1000 Z" fill="#e0a95e" stroke="#b07a34" stroke-width="3"/>
+  <g fill="#fdf3dc">
+    <ellipse cx="400" cy="1022" rx="6" ry="4" transform="rotate(-12 400 1022)"/>
+    <ellipse cx="455" cy="1032" rx="6" ry="4" transform="rotate(8 455 1032)"/>
+    <ellipse cx="510" cy="1020" rx="6" ry="4" transform="rotate(-6 510 1020)"/>
+    <ellipse cx="565" cy="1032" rx="6" ry="4" transform="rotate(10 565 1032)"/>
+    <ellipse cx="615" cy="1018" rx="6" ry="4" transform="rotate(-8 615 1018)"/>
+  </g>
+
+  <!-- 2 mayo drop -->
+  <path d="M 468 946 Q 468 918 500 898 Q 532 918 532 946 Q 532 958 500 958 Q 468 958 468 946 Z" fill="#f8f1d8" stroke="#cdbf9a" stroke-width="3"/>
+  <path d="M 486 930 Q 492 918 500 912" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+  <!-- 3 lettuce leaf -->
+  <path d="M 340 846 Q 375 820 410 842 Q 445 862 480 840 Q 515 820 550 840 Q 585 862 620 842 Q 645 828 660 846 Q 660 856 645 862 Q 610 878 575 858 Q 540 840 505 860 Q 470 878 435 858 Q 400 840 365 862 Q 350 870 340 856 Z" fill="#7fb84a" stroke="#4e7d24" stroke-width="3"/>
+  <path d="M 370 848 Q 420 838 470 850 M 520 850 Q 570 838 625 850" stroke="#4e7d24" stroke-width="2" fill="none" opacity="0.7"/>
+
+  <!-- 4 beef patty -->
+  <rect x="345" y="734" width="310" height="44" rx="20" fill="#6e4228" stroke="#4a2a16" stroke-width="3"/>
+  <g fill="#4a2a16" opacity="0.55">
+    <circle cx="390" cy="750" r="4"/>
+    <circle cx="440" cy="762" r="3.5"/>
+    <circle cx="495" cy="748" r="4"/>
+    <circle cx="550" cy="760" r="3.5"/>
+    <circle cx="605" cy="748" r="4"/>
+    <circle cx="625" cy="766" r="3"/>
+  </g>
+
+  <!-- 5 cheddar with melted corner -->
+  <path d="M 350 650 L 650 650 L 650 676 Q 636 680 634 700 Q 624 688 606 684 L 350 684 Z" fill="#f2b233" stroke="#c07e10" stroke-width="3"/>
+  <path d="M 366 660 L 640 660" stroke="#ffd267" stroke-width="5"/>
+  <g fill="#d99a1a" opacity="0.8">
+    <circle cx="420" cy="674" r="3"/>
+    <circle cx="480" cy="670" r="2.5"/>
+    <circle cx="560" cy="674" r="3"/>
+  </g>
+
+  <!-- 6 tomato slice with 3 seeds -->
+  <ellipse cx="500" cy="580" rx="152" ry="28" fill="#d64533" stroke="#9c2417" stroke-width="3"/>
+  <ellipse cx="500" cy="580" rx="128" ry="20" fill="#e86a52"/>
+  <g fill="#f6e6a8" stroke="#c9a53f" stroke-width="1">
+    <ellipse cx="440" cy="580" rx="8" ry="5" transform="rotate(-15 440 580)"/>
+    <ellipse cx="500" cy="586" rx="8" ry="5"/>
+    <ellipse cx="560" cy="578" rx="8" ry="5" transform="rotate(12 560 578)"/>
+  </g>
+
+  <!-- 7 onion ring -->
+  <ellipse cx="500" cy="492" rx="122" ry="20" fill="#c79ab0" stroke="#8e5a74" stroke-width="3"/>
+  <ellipse cx="500" cy="492" rx="98" ry="12" fill="#fdf8f2" stroke="#8e5a74" stroke-width="3"/>
+
+  <!-- 8 pickle -->
+  <ellipse cx="500" cy="404" rx="92" ry="16" fill="#6f9e3c" stroke="#3f6420" stroke-width="3"/>
+  <g fill="#4e7d24" opacity="0.7">
+    <circle cx="440" cy="404" r="3"/>
+    <circle cx="470" cy="408" r="2.5"/>
+    <circle cx="530" cy="400" r="3"/>
+    <circle cx="560" cy="406" r="2.5"/>
+  </g>
+
+  <!-- 9 top bun with 5 sesame seeds -->
+  <path d="M 342 336 L 658 336 L 658 318 Q 658 262 500 256 Q 342 262 342 318 Z" fill="#e0a95e" stroke="#b07a34" stroke-width="3"/>
+  <g fill="#fdf3dc">
+    <ellipse cx="420" cy="302" rx="7" ry="4" transform="rotate(-18 420 302)"/>
+    <ellipse cx="470" cy="284" rx="7" ry="4" transform="rotate(-8 470 284)"/>
+    <ellipse cx="520" cy="278" rx="7" ry="4" transform="rotate(6 520 278)"/>
+    <ellipse cx="570" cy="288" rx="7" ry="4" transform="rotate(14 570 288)"/>
+    <ellipse cx="608" cy="310" rx="7" ry="4" transform="rotate(22 608 310)"/>
+  </g>
+
+  <!-- vertical dimension arrow -->
+  <g stroke="#3a2a1a" stroke-width="2.5" fill="#3a2a1a">
+    <line x1="790" y1="256" x2="790" y2="1046"/>
+    <polygon points="790,250 783,266 797,266"/>
+    <polygon points="790,1052 783,1036 797,1036"/>
+  </g>
+  <text transform="translate(818 651) rotate(-90)" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" fill="#3a2a1a">total height</text>
+</svg>
