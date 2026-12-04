@@ -76,7 +76,7 @@ def file_for(tid):
 
 for code, label, fname in langs:
     t = T[code]
-    rows = "\n".join([f"<tr><td><a href='{repo}/blob/main/tests/{file_for(tid)}'>{tid}</a></td><td>{cat}</td><td>{name}</td><td>{what}</td></tr>" for tid,cat,name,what in tests])
+    rows = "\n".join([f"<tr><td><a href='{repo}/blob/master/tests/{file_for(tid)}'>{tid}</a></td><td>{cat}</td><td>{name}</td><td>{what}</td></tr>" for tid,cat,name,what in tests])
     cats_html = "\n".join([f'<div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">{c}</div><div class="l">{d}</div></div>' for c,d in t["cats"]])
     principles = "\n".join([f"<li>{p}</li>" for p in t["principles"]])
     how = "\n".join([f"<li>{x}</li>" for x in [t["how_1"],t["how_2"],t["how_3"],t["how_4"]]])
@@ -115,7 +115,7 @@ for code, label, fname in langs:
     <section><h2>{t['table_h']}</h2><div class=\"table-wrap\"><table><thead><tr><th>{t['th'][0]}</th><th>{t['th'][1]}</th><th>{t['th'][2]}</th><th>{t['th'][3]}</th></tr></thead><tbody>{rows}</tbody></table></div></section>
     <section class=\"hero\" style=\"padding-top:20px;\">
       <div class=\"panel\"><h2>{t['principles_h']}</h2><ul class=\"muted\">{principles}</ul></div>
-      <div class=\"panel\"><h2>{t['links_h']}</h2><p class=\"muted\">{t['links_p']}</p><p><a href=\"{repo}\">GitHub repository</a><br><a href=\"{repo}/blob/main/METHODOLOGY.md\">METHODOLOGY.md</a><br><a href=\"{repo}/tree/main/tests\">tests/</a><br><a href=\"{repo}/tree/main/results\">results/ (publish your run)</a></p><p class=\"muted\" style=\"margin-top:10px\">GPU journals: <a href=\"https://github.com/ildargiv/ai-flight-log-v100/tree/main/quality-tests\">V100 32GB</a> · <a href=\"https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/quality-tests\">V100 16GB</a> · <a href=\"https://github.com/ildargiv/rtx3060-strata-tuning/tree/main/quality-tests\">RTX 3060</a> · <a href=\"https://github.com/ildargiv/cmp90hx-strata-tuning/tree/main/quality-tests\">CMP 90HX</a></p></div>
+      <div class=\"panel\"><h2>{t['links_h']}</h2><p class=\"muted\">{t['links_p']}</p><p><a href=\"{repo}\">GitHub repository</a><br><a href=\"{repo}/blob/master/METHODOLOGY.md\">METHODOLOGY.md</a><br><a href=\"{repo}/tree/master/tests\">tests/</a><br><a href=\"{repo}/tree/master/results\">results/ (publish your run)</a></p><p class=\"muted\" style=\"margin-top:10px\">GPU journals: <a href=\"https://github.com/ildargiv/ai-flight-log-v100/tree/master/quality-tests\">V100 32GB</a> · <a href=\"https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/master/quality-tests\">V100 16GB</a> · <a href=\"https://github.com/ildargiv/rtx3060-strata-tuning/tree/master/quality-tests\">RTX 3060</a> · <a href=\"https://github.com/ildargiv/cmp90hx-strata-tuning/tree/master/quality-tests\">CMP 90HX</a></p></div>
     </section>
     <div class=\"footer\"><div>{t['footer']}</div><div style=\"margin-top:8px;\">© ai-model-tests · <a href=\"{repo}\">GitHub</a></div></div>
   </div>
