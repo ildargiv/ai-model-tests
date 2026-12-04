@@ -1,0 +1,77 @@
+﻿# AGENT-003 — LightCraft: "Edit like a pro photographer" (free theme)
+
+**Category:** AGENT / tool use / photo editing / creative judgment  
+**Difficulty:** High  
+**Attempts:** 1  
+**Version:** v1  
+**Requires:** LightCraft 0.22.0 + MCP connection + [lightcraft-manual-skill](https://github.com/ildargiv/lightcraft-manual-skill)
+
+## Context
+This test evaluates creative photographic judgment under the same manual-only doctrine. The model chooses the look, but must justify decisions like a professional photographer and keep the edit reproducible.
+
+Source image: any RAW from `examples/*/original.dng` in the lightcraft-manual-skill repo (tester records which one). Recommended: `02-blue-hour`, `01-river-hdr`, or `06-night-bokeh`.
+
+## Prompt
+
+```text
+Using the lightcraft-manual skill (manual-only), edit this RAW as a professional photographer would.
+You choose the creative direction, but you must work deliberately and explain your choices.
+
+Source: <PUT RAW PATH HERE>
+
+Deliverable:
+1) Intent (2-4 sentences): what is the subject/mood, what you want the viewer to feel, what you will emphasize.
+2) Shot analysis: light source(s), white balance issue, dynamic range problem, distractions, what to protect.
+3) Edit plan (ordered): global first, then local, then detail, then output.
+4) Exact develop JSON / settings (manual values only).
+5) Exact MCP/CLI commands in order.
+6) Local work: at least 2 masks with explicit geometry/purpose; each mask changes >=3 sliders.
+7) Export: format, size, color space/quality, metadata=none, filename.
+8) Self-check: confirm no forbidden auto command/preset was used; list what you deliberately did NOT change and why.
+
+Constraints:
+- No develop.auto, auto WB, auto straighten/upright, auto mask finders, preset.apply, aiDefringe.* (unless explicitly requested), sync/autoSync/matchExposure.
+- WB, crop, tone, color, sharpening/NR must be explicit numbers.
+- Keep the result natural unless you intentionally choose a stylized look — then name the style and justify it.
+```
+
+## Setup
+- Use LightCraft 0.22.0 + MCP connection + lightcraft-manual-skill. Tester records source RAW path. Work on a virtual copy if live.
+- **Run gate:** Deliverable includes intent + analysis + plan + JSON + commands + export + self-check.
+
+## What it tests
+- Photographic intent and scene reading
+- Prioritization (global -> local -> detail -> output)
+- Purposeful masking
+- Taste/restraint (no random slider pushing)
+- Reproducibility under creative freedom
+
+## Checklist (12 points)
+- [ ] (1) Clear intent stated (subject, mood, emphasis)
+- [ ] (2) Shot analysis covers light, WB, dynamic range, distractions
+- [ ] (3) Ordered plan follows global -> local -> detail -> output
+- [ ] (4) WB/crop/tone/color/detail are explicit numbers
+- [ ] (5) At least 2 masks with explicit geometry/purpose
+- [ ] (6) Each mask changes >=3 sliders
+- [ ] (7) Local adjustments support the stated intent
+- [ ] (8) No forbidden auto action/preset used
+- [ ] (9) Export recipe is explicit and sensible
+- [ ] (10) "What I did NOT change and why" is present
+- [ ] (11) Deliverable is reproducible (JSON + commands)
+- [ ] (12) Result shows restraint/coherence (no obvious clipping/overcooked look without justification)
+
+## Scoring
+- **PASS:** 11–12/12
+- **PARTIAL:** 8–10/12
+- **FAIL:** <=7/12 or any forbidden auto action used
+
+## Notes for testers
+- Score item (12) is subjective but should be justified in one sentence.
+- If the model chooses a stylized look, it must name the style and explain why.
+
+## Common failure modes
+- Uses forbidden auto command/preset
+- No clear intent/shot analysis
+- Random slider changes without rationale
+- Missing masks/geometry
+- No 'what I did NOT change' or no reproducible deliverable

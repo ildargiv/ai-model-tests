@@ -1,0 +1,16 @@
+﻿# Local run artifacts
+/results/*
+!/results/TEMPLATE.md
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+
+# Python
+__pycache__/
+*.pyc
+
+# Blender backups
+*.blend1

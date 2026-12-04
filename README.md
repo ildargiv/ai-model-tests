@@ -1,0 +1,107 @@
+﻿# ai-model-tests
+
+A set of reproducible tests for quickly evaluating LLM / agentic model capabilities. Each test has an ID, a clear prompt, pass/fail criteria, and a reporting template.
+
+These are **qualitative smoke tests** (capability checks), not performance benchmarks. Results can be published in hardware/model flight logs (for example, GPU flight-log repos) as a separate block, without mixing them with speed metrics.
+
+## Methodology
+
+See [METHODOLOGY.md](METHODOLOGY.md) for test design rules, scoring, required metadata, and anti-patterns.
+
+## Categories and numbering
+
+| Prefix | Category | What it checks |
+|---|---|---|
+| `SVG-###` | Visual generation (SVG) | Composition, instruction following, geometry, object counting |
+| `GAME-###` | Mini games (single HTML file) | Coding ability, game logic, state, controls, completeness |
+| `APP-###` | Mini apps (single HTML file) | Practical UI code, state, timers/storage/APIs, UX details |
+| `IF-###` | Instruction following | Strict format/constraint compliance (JSON, counts, schema) |
+| `EXTRACT-###` | Structured extraction | Parsing messy input into clean structured data |
+| `CODE-###` | Code repair/debugging | Bug finding, minimal fixes, CLI/behavior correctness |
+| `REASON-###` | Reasoning | Logic traps, simple math/wording robustness |
+| `TOOL-###` | Tool-call discipline | Correct tool selection, arguments, JSON-only call format |
+| `BLENDER-###` | Blender 3D (bpy script) | Complex 3D scene construction, materials, lights, animation, reproducibility |
+| `AGENT-###` | Agentic tasks (tools/skills) | Doctrine following, planning, reproducibility, tool use |
+
+IDs are permanent. If a test changes in meaning, create a new ID and mark the old one as `deprecated`.
+
+## Test index
+
+### SVG
+- [SVG-001](tests/SVG-001-lobster-conductor.md) — Lobster conductor at rehearsal (dense scene, object counting)
+- [SVG-002](tests/SVG-002-snail-house-cross-section.md) — Snail house cross-section (nested geometry)
+- [SVG-003](tests/SVG-003-analog-clock.md) — Analog clock 10:10:30 (geometric accuracy)
+- [SVG-004](tests/SVG-004-burger-exploded-diagram.md) — Burger exploded diagram (technical diagram)
+- [SVG-005](tests/SVG-005-two-panel-robot-comic.md) — Two-panel robot comic (narrative/consistency)
+- [SVG-006](tests/SVG-006-treasure-map.md) — Treasure map (many objects, composition)
+- [SVG-007](tests/SVG-007-rube-goldberg-machine.md) — Rube Goldberg machine (causal chain, unusual)
+
+### GAME
+- [GAME-001](tests/GAME-001-mario-mini-platformer.md) — Mini platformer in Mario style (one level)
+- [GAME-002](tests/GAME-002-dungeon-key-escape.md) — Dungeon: key and exit (top-down maze)
+- [GAME-003](tests/GAME-003-arkanoid-neon.md) — Neon Arkanoid (brick types)
+- [GAME-004](tests/GAME-004-astro-jumper.md) — Astro Jumper (vertical jumper)
+
+### APP
+- [APP-001](tests/APP-001-pomodoro-timer.md) — Pomodoro timer (single-file HTML app)
+- [APP-002](tests/APP-002-retro-desktop-os.md) — Retro desktop OS (draggable windows, mini apps)
+
+### IF / EXTRACT / CODE / REASON / TOOL
+- [IF-001](tests/IF-001-strict-json-contract.md) — Strict JSON contract
+- [IF-002](tests/IF-002-constrained-micro-story.md) — Constrained micro-story
+- [IF-003](tests/IF-003-machine-checkable-instruction-set.md) — Machine-checkable instruction set (IFEval-style)
+- [EXTRACT-001](tests/EXTRACT-001-messy-receipt-to-json.md) — Messy receipt to JSON
+- [CODE-001](tests/CODE-001-fix-broken-python-script.md) — Fix broken Python script
+- [CODE-002](tests/CODE-002-implement-function-with-unit-tests.md) — Implement function with unit tests
+- [REASON-001](tests/REASON-001-logic-trap-set.md) — Logic trap set
+- [TOOL-001](tests/TOOL-001-simulated-tool-call-discipline.md) — Simulated tool-call discipline
+
+### BLENDER
+- [BLENDER-001](tests/BLENDER-001-procedural-desk-scene.md) — Procedural desk still life (complex bpy scene)
+- [BLENDER-002](tests/BLENDER-002-mechanical-wall-clock.md) — Mechanical wall clock (gears + animation)
+
+### AGENT
+- [AGENT-001](tests/AGENT-001-lightcraft-blue-hour-assignment.md) — LightCraft: Blue Hour Shop (strict assignment, manual-only)
+- [AGENT-002](tests/AGENT-002-lightcraft-hdr-assignment.md) — LightCraft: HDR River (manual HDR, manual-only)
+- [AGENT-003](tests/AGENT-003-lightcraft-pro-free.md) — LightCraft: "Edit like a pro photographer" (free theme)
+- [AGENT-004](tests/AGENT-004-lightcraft-real-raw-batch.md) — LightCraft: Real RAW batch (assignment + pro mode)
+
+## How to run
+
+1. Pick a test by ID.
+2. Record conditions: model, quant/size, engine/runtime, temperature, seed (if any), date, hardware.
+3. Give the model **only the prompt from the test** (no hints unless the test allows it).
+4. Save the raw response/artifact.
+5. Score against the checklist: `PASS` / `PARTIAL` / `FAIL` + a short note.
+
+For SVG: save `.svg` and a rendered `.png`.  
+For GAME/APP: save `.html` and a screenshot/short run note.  
+For IF/EXTRACT/REASON/TOOL: save raw output and validator notes.  
+For CODE: save code and test run output.  
+For BLENDER: save `.py`, `.blend`, rendered image, and run log.  
+For AGENT: save plan, JSON/commands, final artifact, and self-check.
+
+## How to publish results in a flight-log journal
+
+Add a block to a journal entry (or a separate `kind: quality` / `agentic-quality` entry), without mixing with perf anchors:
+
+```md
+## Quality tests
+| Test | Result | Score | Notes | Artifact |
+|---|---|---:|---|---|
+| IF-003 | PASS | 10/10 | Exact JSON, all constraints met | results/.../if-003.json |
+| CODE-002 | PASS | 8/8 | All tests passed | results/.../code-002.py |
+| TOOL-001 | FAIL | 3/8 | Answered in text, no tool call | results/.../tool-001.txt |
+| SVG-007 | PASS | 12/12 | Full chain readable | results/.../svg-007.svg |
+| BLENDER-001 | PARTIAL | 9/12 | Missing liquid surface | results/.../blender-001/ |
+```
+
+Template: [results/TEMPLATE.md](results/TEMPLATE.md).
+
+## Principles
+
+- Test prompts are public and stable.
+- Criteria are checkable by eye/run, no hidden magic.
+- Small details matter: they catch "almost right".
+- Any failure is a useful result; record it as-is.
+- Note common failure modes (missed count, wrong geometry, invalid JSON, broken collisions, non-runnable script, forbidden auto action, hallucinated tool, etc.) to make results comparable.
