@@ -58,6 +58,19 @@ T = {
 "ko": {"title":"AI Model Tests — LLM용 정성 스모크 테스트","h1":"AI Model Tests","lead":"LLM 및 에이전트 모델 능력을 평가하기 위한 공개 재현 가능 스모크 테스트 모음입니다. 성능 벤치마크가 아니라 모델이 실제로 무엇을 할 수 있는지 확인합니다.","about_h":"무엇인가","about_p":"SVG, 미니 게임, 앱, 지시 따르기, 추출, 코드, 추론, 도구 호출, Blender 스크립트, 에이전트 사진 편집을 다루는 28개 번호 테스트. 각 테스트에는 고정 프롬프트, 체크리스트, 통과 기준, 흔한 실패 모드가 있습니다.","how_h":"사용 방법","how_1":"ID로 테스트를 선택하고 프롬프트를 그대로 보냅니다.","how_2":"모델/런타임/설정/하드웨어를 기록합니다.","how_3":"원본 출력과 산출물(SVG/HTML/JSON/py/blend/log)을 저장합니다.","how_4":"체크리스트로 점수 매기기: PASS / PARTIAL / FAIL.","cats_h":"카테고리","cats":[("SVG","구성, 기하, 객체 개수"),("GAME/APP","단일 HTML 게임과 유틸리티"),("IF/EXTRACT","엄격한 형식과 구조화 추출"),("CODE/REASON","디버깅, 구현, 논리 함정"),("TOOL/AGENT","도구 호출 규율과 실제 스킬 워크플로"),("BLENDER","bpy 스크립트로 복잡한 3D 장면")],"table_h":"테스트 목록","th":["ID","카테고리","테스트","확인 항목"],"principles_h":"원칙","principles":["고정된 공개 프롬프트.","객관적 체크리스트 우선.","세부 사항이 중요함.","실패도 유용한 결과.","품질 테스트는 속도 지표와 분리."],"links_h":"링크","links_p":"저장소, 방법론, 테스트 파일:","footer":"로컬 모델의 실용적 평가를 위해 제작. 정본은 영어이며 번역은 편의를 위해 제공됩니다."}
 }
 
+
+UI = {
+ "en": {"p_tests":"28 tests","p_cats":"10 categories","p_lang":"English canonical","s_tests":"Tests","s_cats":"Categories","s_method":"Methodology","s_quality":"Quality checks"},
+ "ru": {"p_tests":"28 тестов","p_cats":"10 категорий","p_lang":"Канонический язык — английский","s_tests":"Тесты","s_cats":"Категории","s_method":"Методика","s_quality":"Проверки качества"},
+ "zh-CN": {"p_tests":"28 个测试","p_cats":"10 个类别","p_lang":"英文为规范语言","s_tests":"测试","s_cats":"类别","s_method":"方法论","s_quality":"质量检查"},
+ "es": {"p_tests":"28 pruebas","p_cats":"10 categorías","p_lang":"inglés canónico","s_tests":"Pruebas","s_cats":"Categorías","s_method":"Metodología","s_quality":"Pruebas de calidad"},
+ "pt-BR": {"p_tests":"28 testes","p_cats":"10 categorias","p_lang":"inglês canônico","s_tests":"Testes","s_cats":"Categorias","s_method":"Metodologia","s_quality":"Verificações de qualidade"},
+ "de": {"p_tests":"28 Tests","p_cats":"10 Kategorien","p_lang":"Englisch kanonisch","s_tests":"Tests","s_cats":"Kategorien","s_method":"Methodik","s_quality":"Qualitätsprüfungen"},
+ "fr": {"p_tests":"28 tests","p_cats":"10 catégories","p_lang":"anglais canonique","s_tests":"Tests","s_cats":"Catégories","s_method":"Méthodologie","s_quality":"Contrôles qualité"},
+ "ja": {"p_tests":"28 テスト","p_cats":"10 カテゴリ","p_lang":"英語が正本","s_tests":"テスト","s_cats":"カテゴリ","s_method":"方法論","s_quality":"品質チェック"},
+ "ko": {"p_tests":"28개 테스트","p_cats":"10개 카테고리","p_lang":"영어 정본","s_tests":"테스트","s_cats":"카테고리","s_method":"방법론","s_quality":"품질 검사"},
+}
+
 repo = "https://github.com/ildargiv/ai-model-tests"
 
 def lang_links(current):
@@ -102,14 +115,14 @@ for code, label, fname in langs:
     </header>
     <div class=\"hero\">
       <div class=\"panel\"><h2>{t['about_h']}</h2><p class=\"muted\">{t['about_p']}</p>
-        <div class=\"pills\"><span class=\"pill\">28 tests</span><span class=\"pill\">10 categories</span><span class=\"pill\">PASS / PARTIAL / FAIL</span><span class=\"pill\">English canonical</span></div></div>
+        <div class=\"pills\"><span class=\"pill\">{UI[code]['p_tests']}</span><span class=\"pill\">{UI[code]['p_cats']}</span><span class=\"pill\">PASS / PARTIAL / FAIL</span><span class=\"pill\">{UI[code]['p_lang']}</span></div></div>
       <div class=\"panel\"><h2>{t['how_h']}</h2><ol class=\"muted\">{how}</ol></div>
     </div>
     <div class=\"grid\">
-      <div class=\"stat\"><div class=\"n\">28</div><div class=\"l\">Tests</div></div>
-      <div class=\"stat\"><div class=\"n\">10</div><div class=\"l\">Categories</div></div>
-      <div class=\"stat\"><div class=\"n\">v1</div><div class=\"l\">Methodology</div></div>
-      <div class=\"stat\"><div class=\"n\">Smoke</div><div class=\"l\">Quality checks</div></div>
+      <div class=\"stat\"><div class=\"n\">28</div><div class=\"l\">{UI[code]['s_tests']}</div></div>
+      <div class=\"stat\"><div class=\"n\">10</div><div class=\"l\">{UI[code]['s_cats']}</div></div>
+      <div class=\"stat\"><div class=\"n\">v1</div><div class=\"l\">{UI[code]['s_method']}</div></div>
+      <div class=\"stat\"><div class=\"n\">Smoke</div><div class=\"l\">{UI[code]['s_quality']}</div></div>
     </div>
     <section><h2>{t['cats_h']}</h2><div class=\"grid\" style=\"grid-template-columns: repeat(3, 1fr);\">{cats_html}</div></section>
     <section><h2>{t['table_h']}</h2><div class=\"table-wrap\"><table><thead><tr><th>{t['th'][0]}</th><th>{t['th'][1]}</th><th>{t['th'][2]}</th><th>{t['th'][3]}</th></tr></thead><tbody>{rows}</tbody></table></div></section>
