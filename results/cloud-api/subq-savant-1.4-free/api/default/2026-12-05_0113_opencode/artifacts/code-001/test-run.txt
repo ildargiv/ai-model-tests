@@ -1,0 +1,14 @@
+== case 1: python top_sales.py data.csv 2 ==
+stdout: 'name,sales\n\nBob,30\n\nCara,20\n\n'
+stderr: ''
+exit: 0
+
+== case 2: missing args ==
+stdout: ''
+stderr: 'ERROR: missing arguments\n'
+exit: 1
+
+== case 3: missing file ==
+stdout: ''
+stderr: 'ERROR: file not found\n'
+exit: 1

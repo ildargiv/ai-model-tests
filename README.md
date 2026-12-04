@@ -17,6 +17,7 @@ See [METHODOLOGY.md](METHODOLOGY.md) for test design rules, scoring, required me
 |---|---|---|
 | `SVG-###` | Visual generation (SVG) | Composition, instruction following, geometry, object counting |
 | `GAME-###` | Mini games (single HTML file) | Coding ability, game logic, state, controls, completeness |
+| `WEB-###` | Web pages (single HTML file) | Layout, responsive design, accessibility, real content, UX |
 | `APP-###` | Mini apps (single HTML file) | Practical UI code, state, timers/storage/APIs, UX details |
 | `IF-###` | Instruction following | Strict format/constraint compliance (JSON, counts, schema) |
 | `EXTRACT-###` | Structured extraction | Parsing messy input into clean structured data |
@@ -38,16 +39,26 @@ IDs are permanent. If a test changes in meaning, create a new ID and mark the ol
 - [SVG-005](tests/SVG-005-two-panel-robot-comic.md) — Two-panel robot comic (narrative/consistency)
 - [SVG-006](tests/SVG-006-treasure-map.md) — Treasure map (many objects, composition)
 - [SVG-007](tests/SVG-007-rube-goldberg-machine.md) — Rube Goldberg machine (causal chain, unusual)
+- [SVG-008](tests/SVG-008-seamless-wallpaper-tile.md) — Seamless wallpaper tile (tiling, symmetry)
+- [SVG-009](tests/SVG-009-animated-bouncing-ball.md) — Animated bouncing ball (SMIL/CSS, squash & stretch)
+- [SVG-010](tests/SVG-010-isometric-room.md) — Isometric room (true projection, depth order)
+- [SVG-011](tests/SVG-011-optical-illusions.md) — Optical illusions that must actually work (perception)
 
 ### GAME
 - [GAME-001](tests/GAME-001-mario-mini-platformer.md) — Mini platformer in Mario style (one level)
 - [GAME-002](tests/GAME-002-dungeon-key-escape.md) — Dungeon: key and exit (top-down maze)
 - [GAME-003](tests/GAME-003-arkanoid-neon.md) — Neon Arkanoid (brick types)
 - [GAME-004](tests/GAME-004-astro-jumper.md) — Astro Jumper (vertical jumper)
+- [GAME-005](tests/GAME-005-sokoban-three-levels.md) — Sokoban with 3 hand-designed levels (push logic)
 
 ### APP
 - [APP-001](tests/APP-001-pomodoro-timer.md) — Pomodoro timer (single-file HTML app)
 - [APP-002](tests/APP-002-retro-desktop-os.md) — Retro desktop OS (draggable windows, mini apps)
+- [APP-003](tests/APP-003-mini-paint-app.md) — Mini paint app (canvas tools, undo/redo, PNG I/O)
+
+### WEB
+- [WEB-001](tests/WEB-001-product-landing-page.md) — Product landing page (marketing, responsive, dark mode)
+- [WEB-002](tests/WEB-002-analytics-dashboard.md) — Analytics dashboard (charts, table, filters)
 
 ### IF / EXTRACT / CODE / REASON / TOOL
 - [IF-001](tests/IF-001-strict-json-contract.md) — Strict JSON contract
@@ -56,12 +67,14 @@ IDs are permanent. If a test changes in meaning, create a new ID and mark the ol
 - [EXTRACT-001](tests/EXTRACT-001-messy-receipt-to-json.md) — Messy receipt to JSON
 - [CODE-001](tests/CODE-001-fix-broken-python-script.md) — Fix broken Python script
 - [CODE-002](tests/CODE-002-implement-function-with-unit-tests.md) — Implement function with unit tests
+- [CODE-003](tests/CODE-003-fen-ascii-chess-board.md) — ASCII chess board from FEN (parsing, exact output)
 - [REASON-001](tests/REASON-001-logic-trap-set.md) — Logic trap set
 - [TOOL-001](tests/TOOL-001-simulated-tool-call-discipline.md) — Simulated tool-call discipline
 
 ### BLENDER
 - [BLENDER-001](tests/BLENDER-001-procedural-desk-scene.md) — Procedural desk still life (complex bpy scene)
 - [BLENDER-002](tests/BLENDER-002-mechanical-wall-clock.md) — Mechanical wall clock (gears + animation)
+- [BLENDER-003](tests/BLENDER-003-bowl-rigid-body-physics.md) — Rigid-body physics bowl (100 spheres, baked sim, render)
 
 ### AGENT
 - [AGENT-001](tests/AGENT-001-lightcraft-blue-hour-assignment.md) — LightCraft: Blue Hour Shop (strict assignment, manual-only)
@@ -69,6 +82,13 @@ IDs are permanent. If a test changes in meaning, create a new ID and mark the ol
 - [AGENT-003](tests/AGENT-003-lightcraft-pro-free.md) — LightCraft: "Edit like a pro photographer" (free theme)
 - [AGENT-004](tests/AGENT-004-lightcraft-real-raw-batch.md) — LightCraft: Real RAW batch (assignment + pro mode)
 - [AGENT-005](tests/AGENT-005-city3d-real-district-super-test.md) — City3D: Real district super test (OSM -> 3D city, Blender export)
+- [AGENT-006](tests/AGENT-006-kopitehnik-print-desk-super-test.md) — KopiTehnik Print: home/office print desk (super test)
+- [AGENT-007](tests/AGENT-007-kopitehnik-colour-managed-print.md) — KopiTehnik Print: colour-managed photo printing
+- [AGENT-008](tests/AGENT-008-kopitehnik-document-desk.md) — KopiTehnik Print: document desk (PDF/Office)
+- [AGENT-009](tests/AGENT-009-kopitehnik-multi-photo-sheet.md) — KopiTehnik Print: multi-photo sheet layout
+- [AGENT-010](tests/AGENT-010-kopitehnik-export-pipeline.md) — KopiTehnik Print: export pipeline and output folders
+- [AGENT-011](tests/AGENT-011-kopitehnik-counter-journal-audit.md) — KopiTehnik Print: print counter and journal audit
+- [AGENT-012](tests/AGENT-012-kopitehnik-agent-safety.md) — KopiTehnik Print: agent safety and permissions
 
 ## How to run
 
@@ -90,11 +110,9 @@ For AGENT: save plan, JSON/commands, final artifact, and self-check.
 ### Option A — In this repo (any GPU / CPU / Mac)
 Not everyone has the same GPU. You can publish results right here:
 
-- Folder: [
-esults/](results/) (structure by GPU -> model -> quant -> reasoning -> run)
+- Folder: [results/](results/) (structure by GPU -> model -> quant -> reasoning -> run)
 - Guide: [results/README.md](results/README.md)
-- Submit: PR with your run folder, or Issue with 
-un.md + artifacts
+- Submit: PR with your run folder, or Issue with run.md + artifacts
 
 ### Option B — In a GPU flight-log journal (for matching hardware)
 If you use one of these cards, publish in the matching journal (keeps perf + quality together):
@@ -106,7 +124,7 @@ If you use one of these cards, publish in the matching journal (keeps perf + qua
 
 Add a short summary block (without mixing with perf anchors):
 
-`md
+```md
 ## Quality tests
 | Test | Result | Score | Notes | Artifact |
 |---|---|---:|---|---|
@@ -114,7 +132,7 @@ Add a short summary block (without mixing with perf anchors):
 | GAME-001 | PARTIAL | 7/10 | No game-over screen | results/.../game-001.html |
 | IF-001 | PASS | 8/8 | Valid JSON, no extra text | results/.../if-001.json |
 | AGENT-004 | PASS | 11/12 | 3 photos, no-auto respected | results/.../agent-004/ |
-`
+```
 
 Template: [results/TEMPLATE.md](results/TEMPLATE.md).
 

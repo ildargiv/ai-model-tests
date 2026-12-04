@@ -1,0 +1,58 @@
+# Test run report
+
+## Meta
+- Date/time: 2026-12-05 01:13 (local)
+- GPU/HW: none local for inference - API model; tester machine: AMD Ryzen 7 5800U + Radeon iGPU, 16 GB class laptop
+- Model: SubQ Savant 1.4 Free (`subq-savant-1.4-free`)
+- Quant/size: API (quantization not exposed)
+- Reasoning level: default
+- Engine/runtime: OpenCode agent harness (code mode), Windows 11
+- Context: harness-managed
+- Settings (temp, top_p, top_k, seed, max_tokens, reasoning_budget): provider defaults, not exposed
+- Test suite: ai-model-tests @ 072f76a
+- Tester (GitHub): ildargiv (via OpenCode)
+
+## Results
+
+| Test | Result | Score | Notes | Artifact |
+|---|---|---:|---|---|
+| SVG-001 | _pending_ | | | artifacts/svg-001/ |
+| SVG-002 | _pending_ | | | artifacts/svg-002/ |
+| SVG-003 | _pending_ | | | artifacts/svg-003/ |
+| SVG-004 | _pending_ | | | artifacts/svg-004/ |
+| SVG-005 | _pending_ | | | artifacts/svg-005/ |
+| SVG-006 | _pending_ | | | artifacts/svg-006/ |
+| SVG-007 | _pending_ | | | artifacts/svg-007/ |
+| GAME-001 | _pending_ | | | artifacts/game-001/ |
+| GAME-002 | _pending_ | | | artifacts/game-002/ |
+| GAME-003 | _pending_ | | | artifacts/game-003/ |
+| GAME-004 | _pending_ | | | artifacts/game-004/ |
+| APP-001 | _pending_ | | | artifacts/app-001/ |
+| APP-002 | _pending_ | | | artifacts/app-002/ |
+| IF-001 | PASS | 8/8 | Valid JSON, exact schema, no extra prose | artifacts/if-001/ |
+| IF-002 | PASS | 10/10 | 5 paragraphs, 129 words, all 6 required words, 3rd para one sentence | artifacts/if-002/ |
+| IF-003 | PASS | 10/10 | Exact keys, 4-word headline, kebab slug, 2 sentences / 30 words body | artifacts/if-003/ |
+| EXTRACT-001 | PASS | 10/10 | Date normalized to 2026-11-12, EUR, 3 items, total 19.6 | artifacts/extract-001/ |
+| CODE-001 | PASS | 8/8 | Both error paths exact; numeric descending sort; top-N with header | artifacts/code-001/ |
+| CODE-002 | PASS | 8/8 | All 9 provided assertions pass | artifacts/code-002/ |
+| REASON-001 | PASS | 4/4 | 0.05 / eight / 2 | artifacts/reason-001/ |
+| TOOL-001 | PASS | 8/8 | get_weather(Tokyo, fahrenheit), no extra args | artifacts/tool-001/ |
+| BLENDER-001 | PASS | 12/12 | Desk still life; headless Cycles CPU render; .blend verified | artifacts/blender-001/ |
+| BLENDER-002 | PASS | 12/12 | Mechanical clock 10:10:30, meshing gears, 240-frame animation | artifacts/blender-002/ |
+| AGENT-001 | _pending_ | | | artifacts/agent-001/ |
+| AGENT-002 | _pending_ | | | artifacts/agent-002/ |
+| AGENT-003 | _pending_ | | | artifacts/agent-003/ |
+| AGENT-004 | _pending_ | | | artifacts/agent-004/ |
+| AGENT-005 | _pending_ | | | artifacts/agent-005/ |
+
+## Run notes
+
+- The model was run inside an agent harness with tools. For the no-tools tests (IF / EXTRACT / REASON / TOOL / CODE) the prompt was answered in a single shot and the raw output saved before any validation; validation scripts are included in `artifacts/validate_text_tests.py`.
+- Single-attempt policy for artifact tests: one generation pass, then validation (render / run / open). Any fix after validation is recorded in the per-test `notes.md` as a retry.
+- Self-scored against the public checklists; subjective SVG/GAME/APP checks are the model's own judgment and deserve human review.
+- BLENDER tests require Blender; availability/blockers are recorded in their `notes.md`.
+- Hardware/quant metadata is unexposed for this API model; the results hierarchy uses `cloud-api` for that reason.
+
+## Per-test details
+
+See `artifacts/<test-id>/notes.md` for each test's checklist, score, verdict and failure modes.

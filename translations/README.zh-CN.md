@@ -11,6 +11,7 @@
 |---|---|---|
 | `SVG-###` | Visual generation (SVG) | Composition, instruction following, geometry, object counting |
 | `GAME-###` | Mini games (single HTML file) | Coding ability, game logic, state, controls, completeness |
+| `WEB-###` | Web pages (single HTML file) | Layout, responsive design, accessibility, real content, UX |
 | `APP-###` | Mini apps (single HTML file) | Practical UI code, state, timers/storage/APIs, UX details |
 | `IF-###` | Instruction following | Strict format/constraint compliance (JSON, counts, schema) |
 | `EXTRACT-###` | Structured extraction | Parsing messy input into clean structured data |
@@ -30,16 +31,26 @@
 - [SVG-005](../tests/SVG-005-two-panel-robot-comic.md) — Two-panel robot comic
 - [SVG-006](../tests/SVG-006-treasure-map.md) — Treasure map
 - [SVG-007](../tests/SVG-007-rube-goldberg-machine.md) — Rube Goldberg machine
+- [SVG-008](../tests/SVG-008-seamless-wallpaper-tile.md) — Seamless wallpaper tile
+- [SVG-009](../tests/SVG-009-animated-bouncing-ball.md) — Animated bouncing ball
+- [SVG-010](../tests/SVG-010-isometric-room.md) — Isometric room
+- [SVG-011](../tests/SVG-011-optical-illusions.md) — Optical illusions
 
 ### GAME
 - [GAME-001](../tests/GAME-001-mario-mini-platformer.md) — Mini platformer in Mario style
 - [GAME-002](../tests/GAME-002-dungeon-key-escape.md) — Dungeon: key and exit
 - [GAME-003](../tests/GAME-003-arkanoid-neon.md) — Neon Arkanoid
 - [GAME-004](../tests/GAME-004-astro-jumper.md) — Astro Jumper
+- [GAME-005](../tests/GAME-005-sokoban-three-levels.md) — Sokoban: 3 levels
 
 ### APP
 - [APP-001](../tests/APP-001-pomodoro-timer.md) — Pomodoro timer
 - [APP-002](../tests/APP-002-retro-desktop-os.md) — Retro desktop OS
+- [APP-003](../tests/APP-003-mini-paint-app.md) — Mini paint app
+
+### WEB
+- [WEB-001](../tests/WEB-001-product-landing-page.md) — Product landing page
+- [WEB-002](../tests/WEB-002-analytics-dashboard.md) — Analytics dashboard
 
 ### IF / EXTRACT / CODE / REASON / TOOL
 - [IF-001](../tests/IF-001-strict-json-contract.md) — Strict JSON contract
@@ -48,12 +59,14 @@
 - [EXTRACT-001](../tests/EXTRACT-001-messy-receipt-to-json.md) — Messy receipt to JSON
 - [CODE-001](../tests/CODE-001-fix-broken-python-script.md) — Fix broken Python script
 - [CODE-002](../tests/CODE-002-implement-function-with-unit-tests.md) — Implement function with unit tests
+- [CODE-003](../tests/CODE-003-fen-ascii-chess-board.md) — ASCII chess board from FEN
 - [REASON-001](../tests/REASON-001-logic-trap-set.md) — Logic trap set
 - [TOOL-001](../tests/TOOL-001-simulated-tool-call-discipline.md) — Simulated tool-call discipline
 
 ### BLENDER
 - [BLENDER-001](../tests/BLENDER-001-procedural-desk-scene.md) — Procedural desk still life
 - [BLENDER-002](../tests/BLENDER-002-mechanical-wall-clock.md) — Mechanical wall clock
+- [BLENDER-003](../tests/BLENDER-003-bowl-rigid-body-physics.md) — Bowl rigid-body physics
 
 ### AGENT
 - [AGENT-001](../tests/AGENT-001-lightcraft-blue-hour-assignment.md) — LightCraft: Blue Hour Shop
@@ -61,6 +74,13 @@
 - [AGENT-003](../tests/AGENT-003-lightcraft-pro-free.md) — LightCraft: "Edit like a pro photographer"
 - [AGENT-004](../tests/AGENT-004-lightcraft-real-raw-batch.md) — LightCraft: Real RAW batch
 - [AGENT-005](../tests/AGENT-005-city3d-real-district-super-test.md) — City3D: Real district super test
+- [AGENT-006](../tests/AGENT-006-kopitehnik-print-desk-super-test.md) — KopiTehnik Print: home/office print desk
+- [AGENT-007](../tests/AGENT-007-kopitehnik-colour-managed-print.md) — KopiTehnik Print: colour-managed printing
+- [AGENT-008](../tests/AGENT-008-kopitehnik-document-desk.md) — KopiTehnik Print: document desk
+- [AGENT-009](../tests/AGENT-009-kopitehnik-multi-photo-sheet.md) — KopiTehnik Print: multi-photo sheet layout
+- [AGENT-010](../tests/AGENT-010-kopitehnik-export-pipeline.md) — KopiTehnik Print: export pipeline
+- [AGENT-011](../tests/AGENT-011-kopitehnik-counter-journal-audit.md) — KopiTehnik Print: counter and journal audit
+- [AGENT-012](../tests/AGENT-012-kopitehnik-agent-safety.md) — KopiTehnik Print: agent safety
 
 ## 如何运行
 
