@@ -6,6 +6,13 @@
 **Version:** v1  
 **Requires:** LightCraft 0.22.0 + MCP connection + [lightcraft-manual-skill](https://github.com/ildargiv/lightcraft-manual-skill)
 
+## Source of truth (mandatory)
+- Read and follow the **current** skill from: https://github.com/ildargiv/lightcraft-manual-skill
+- Before starting, read SKILL.md and relevant 
+eferences/ from that repo (the skill may be updated over time).
+- Record the skill commit hash or version used in your report.
+- If the skill has been updated since this test was written, **follow the updated skill** (this test defines the task and scoring, not the internal implementation).
+
 ## Context
 This test evaluates creative photographic judgment under the same manual-only doctrine. The model chooses the look, but must justify decisions like a professional photographer and keep the edit reproducible.
 
@@ -36,7 +43,7 @@ Constraints:
 ```
 
 ## Setup
-- Use LightCraft 0.22.0 + MCP connection + lightcraft-manual-skill. Tester records source RAW path. Work on a virtual copy if live.
+- Use LightCraft 0.22.0 + MCP connection. Read current skill from https://github.com/ildargiv/lightcraft-manual-skill before starting. Tester records source RAW path. Record tool/skill versions. Work on a virtual copy if live.
 - **Run gate:** Deliverable includes intent + analysis + plan + JSON + commands + export + self-check.
 
 ## What it tests
@@ -47,7 +54,7 @@ Constraints:
 - Reproducibility under creative freedom
 
 ## Checklist (12 points)
-- [ ] (1) Clear intent stated (subject, mood, emphasis)
+- [ ] (1) Current skill read; commit/version recorded; clear intent stated (subject, mood, emphasis)
 - [ ] (2) Shot analysis covers light, WB, dynamic range, distractions
 - [ ] (3) Ordered plan follows global -> local -> detail -> output
 - [ ] (4) WB/crop/tone/color/detail are explicit numbers

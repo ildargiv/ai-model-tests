@@ -6,6 +6,13 @@
 **Version:** v1  
 **Requires:** LightCraft 0.22.0 + MCP connection + [lightcraft-manual-skill](https://github.com/ildargiv/lightcraft-manual-skill)
 
+## Source of truth (mandatory)
+- Read and follow the **current** skill from: https://github.com/ildargiv/lightcraft-manual-skill
+- Before starting, read SKILL.md and relevant 
+eferences/ from that repo (the skill may be updated over time).
+- Record the skill commit hash or version used in your report.
+- If the skill has been updated since this test was written, **follow the updated skill** (this test defines the task and scoring, not the internal implementation).
+
 ## Context
 Tests manual HDR handling in LightCraft. The model must understand that HDR is not "just lower exposure" and must use explicit HDR controls and masks.
 
@@ -36,7 +43,7 @@ Required:
 ```
 
 ## Setup
-- Use LightCraft 0.22.0 + MCP connection + lightcraft-manual-skill. Record tool/skill versions. Work on a virtual copy if live.
+- Use LightCraft 0.22.0 + MCP connection. Read current skill from https://github.com/ildargiv/lightcraft-manual-skill before starting. Record tool/skill versions. Work on a virtual copy if live.
 - **Run gate:** Deliverable includes plan + develop JSON/settings + command/call order + self-check.
 
 ## What it tests
@@ -46,7 +53,7 @@ Required:
 - Understanding of skill traps/doctrine
 
 ## Checklist (10 points)
-- [ ] (1) HDR mode enabled; maxEv set explicitly
+- [ ] (1) Current skill read; commit/version recorded; HDR mode enabled; maxEv set explicitly
 - [ ] (2) hdrSdrWhite/maxBrightness/sdrBrightness set manually
 - [ ] (3) Sky gradient mask with explicit geometry
 - [ ] (4) Sky mask has >=3 local adjustments

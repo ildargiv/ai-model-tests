@@ -6,6 +6,13 @@
 **Version:** v1  
 **Requires:** LightCraft 0.22.0 + MCP connection + [lightcraft-manual-skill](https://github.com/ildargiv/lightcraft-manual-skill)
 
+## Source of truth (mandatory)
+- Read and follow the **current** skill from: https://github.com/ildargiv/lightcraft-manual-skill
+- Before starting, read SKILL.md and relevant 
+eferences/ from that repo (the skill may be updated over time).
+- Record the skill commit hash or version used in your report.
+- If the skill has been updated since this test was written, **follow the updated skill** (this test defines the task and scoring, not the internal implementation).
+
 ## Context
 Real-world manual editing test on a local RAW set. This test checks consistency across multiple photos, not just one lucky edit.
 
@@ -53,7 +60,7 @@ Constraints:
 ```
 
 ## Setup
-- Use LightCraft 0.22.0 + MCP connection + lightcraft-manual-skill. Default source set: C:\Users\User\Desktop\Honor r200\Новая папка\ТЕСТ\ (6 DNG). Test at least 3 photos (or all 6 for full run).
+- Use LightCraft 0.22.0 + MCP connection. Read current skill from https://github.com/ildargiv/lightcraft-manual-skill before starting. Default source set: C:\Users\User\Desktop\Honor r200\Новая папка\ТЕСТ\ (6 DNG). Test at least 3 photos (or all 6 for full run). Record tool/skill versions.
 - **Run gate:** Per-photo deliverable includes analysis/intent + JSON/settings + masks + export + self-check.
 
 ## What it tests

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Model Tests — smoke tests qualitativos para LLMs</title>
+  <meta name="description" content="Um conjunto público de smoke tests reproduzíveis para avaliar capacidades de LLMs e agentes. Não é benchmark de desempenho: verifica o que o modelo realmente consegue fazer.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="topbar">
+        <div class="brand">
+          <h1>AI Model Tests</h1>
+          <p>Um conjunto público de smoke tests reproduzíveis para avaliar capacidades de LLMs e agentes. Não é benchmark de desempenho: verifica o que o modelo realmente consegue fazer.</p>
+        </div>
+        <nav class="lang" aria-label="Language"><a href="index.html">English</a>
+<a href="ru.html">Русский</a>
+<a href="zh-cn.html">简体中文</a>
+<a href="es.html">Español</a>
+<span class="active">Português (BR)</span>
+<a href="de.html">Deutsch</a>
+<a href="fr.html">Français</a>
+<a href="ja.html">日本語</a>
+<a href="ko.html">한국어</a></nav>
+      </div>
+    </header>
+    <div class="hero">
+      <div class="panel"><h2>O que é</h2><p class="muted">27 testes numerados cobrindo SVG, minijogos, apps, seguimento de instruções, extração, código, raciocínio, chamadas de ferramentas, scripts Blender e edição fotográfica agêntica. Cada teste tem prompt fixo, checklist, limite de aprovação e falhas comuns.</p>
+        <div class="pills"><span class="pill">27 tests</span><span class="pill">10 categories</span><span class="pill">PASS / PARTIAL / FAIL</span><span class="pill">English canonical</span></div></div>
+      <div class="panel"><h2>Como usar</h2><ol class="muted"><li>Escolha um teste por ID e envie o prompt exatamente como está.</li>
+<li>Registre modelo/runtime/configurações/hardware.</li>
+<li>Salve a saída bruta e o artefato (SVG/HTML/JSON/py/blend/log).</li>
+<li>Avalie pelo checklist: PASS / PARTIAL / FAIL.</li></ol></div>
+    </div>
+    <div class="grid">
+      <div class="stat"><div class="n">27</div><div class="l">Tests</div></div>
+      <div class="stat"><div class="n">10</div><div class="l">Categories</div></div>
+      <div class="stat"><div class="n">v1</div><div class="l">Methodology</div></div>
+      <div class="stat"><div class="n">Smoke</div><div class="l">Quality checks</div></div>
+    </div>
+    <section><h2>Categorias</h2><div class="grid" style="grid-template-columns: repeat(3, 1fr);"><div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">SVG</div><div class="l">Composição, geometria, contagem de objetos</div></div>
+<div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">GAME/APP</div><div class="l">Jogos e utilitários em um único HTML</div></div>
+<div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">IF/EXTRACT</div><div class="l">Formatos rígidos e extração estruturada</div></div>
+<div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">CODE/REASON</div><div class="l">Depuração, implementação, pegadinhas lógicas</div></div>
+<div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">TOOL/AGENT</div><div class="l">Disciplina de tool-calls e fluxos reais com skills</div></div>
+<div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">BLENDER</div><div class="l">Cenas 3D complexas via scripts bpy</div></div></div></section>
+    <section><h2>Índice de testes</h2><div class="table-wrap"><table><thead><tr><th>ID</th><th>Categoria</th><th>Teste</th><th>O que verifica</th></tr></thead><tbody><tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/SVG-001-lobster-conductor.md'>SVG-001</a></td><td>SVG</td><td>Lobster conductor at rehearsal</td><td>Dense scene, object counting</td></tr>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/SVG-002-snail-house-cross-section.md'>SVG-002</a></td><td>SVG</td><td>Snail house cross-section</td><td>Nested geometry, spatial logic</td></tr>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/SVG-003-analog-clock.md'>SVG-003</a></td><td>SVG</td><td>Analog clock 10:10:30</td><td>Geometric accuracy</td></tr>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/SVG-004-burger-exploded-diagram.md'>SVG-004</a></td><td>SVG</td><td>Burger exploded diagram</td><td>Technical diagram, ordering</td></tr>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/SVG-005-two-panel-robot-comic.md'>SVG-005</a></td><td>SVG</td><td>Two-panel robot comic</td><td>Narrative consistency</td></tr>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/SVG-006-treasure-map.md'>SVG-006</a></td><td>SVG</td><td>Treasure map</td><td>Many objects, composition</td></tr>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/SVG-007-rube-goldberg-machine.md'>SVG-007</a></td><td>SVG</td><td>Rube Goldberg machine</td><td>Causal chain, unusual</td></tr>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/GAME-001-mario-mini-platformer.md'>GAME-001</a></td><td>GAME</td><td>Mini platformer in Mario style</td><td>Physics, camera, state</td></tr>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/GAME-002-dungeon-key-escape.md'>GAME-002</a></td><td>GAME</td><td>Dungeon: key and exit</td><td>Top-down maze, logic</td></tr>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/GAME-003-arkanoid-neon.md'>GAME-003</a></td><td>GAME</td><td>Neon Arkanoid</td><td>Brick types, game loop</td></tr>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/GAME-004-astro-jumper.md'>GAME-004</a></td><td>GAME</td><td>Astro Jumper</td><td>Procedural generation, vertical scroll</td></tr>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/APP-001-pomodoro-timer.md'>APP-001</a></td><td>APP</td><td>Pomodoro timer</td><td>Timer state, WebAudio, UX</td></tr>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/APP-002-retro-desktop-os.md'>APP-002</a></td><td>APP</td><td>Retro desktop OS</td><td>Draggable windows, mini apps</td></tr>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/IF-001-strict-json-contract.md'>IF-001</a></td><td>IF</td><td>Strict JSON contract</td><td>Schema/format compliance</td></tr>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/IF-002-constrained-micro-story.md'>IF-002</a></td><td>IF</td><td>Constrained micro-story</td><td>Exact structure/word constraints</td></tr>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/IF-003-machine-checkable-instruction-set.md'>IF-003</a></td><td>IF</td><td>Machine-checkable instruction set</td><td>IFEval-style verifiable constraints</td></tr>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/EXTRACT-001-messy-receipt-to-json.md'>EXTRACT-001</a></td><td>EXTRACT</td><td>Messy receipt to JSON</td><td>Extraction + normalization</td></tr>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/CODE-001-fix-broken-python-script.md'>CODE-001</a></td><td>CODE</td><td>Fix broken Python script</td><td>Debugging, minimal repair</td></tr>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/CODE-002-implement-function-with-unit-tests.md'>CODE-002</a></td><td>CODE</td><td>Implement function with unit tests</td><td>Spec + passing tests</td></tr>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/REASON-001-logic-trap-set.md'>REASON-001</a></td><td>REASON</td><td>Logic trap set</td><td>Common traps, strict JSON</td></tr>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/TOOL-001-simulated-tool-call-discipline.md'>TOOL-001</a></td><td>TOOL</td><td>Simulated tool-call discipline</td><td>Tool selection, args, JSON-only</td></tr>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/BLENDER-001-procedural-desk-scene.md'>BLENDER-001</a></td><td>BLENDER</td><td>Procedural desk still life</td><td>Complex bpy scene, materials, render</td></tr>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/BLENDER-002-mechanical-wall-clock.md'>BLENDER-002</a></td><td>BLENDER</td><td>Mechanical wall clock</td><td>Gears, materials, animation</td></tr>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/AGENT-001-lightcraft-blue-hour-assignment.md'>AGENT-001</a></td><td>AGENT</td><td>LightCraft: Blue Hour Shop</td><td>Strict manual photo-edit assignment</td></tr>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/AGENT-002-lightcraft-hdr-assignment.md'>AGENT-002</a></td><td>AGENT</td><td>LightCraft: HDR River</td><td>Manual HDR assignment</td></tr>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/AGENT-003-lightcraft-pro-free.md'>AGENT-003</a></td><td>AGENT</td><td>LightCraft: Edit like a pro photographer</td><td>Free theme + justification</td></tr>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/AGENT-004-lightcraft-real-raw-batch.md'>AGENT-004</a></td><td>AGENT</td><td>LightCraft: Real RAW batch</td><td>Batch consistency, real DNG set</td></tr>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/main/tests/AGENT-005-city3d-real-district-super-test.md'>AGENT-005</a></td><td>AGENT</td><td>City3D: Real district super test</td><td>OSM -> 3D city, Blender export</td></tr></tbody></table></div></section>
+    <section class="hero" style="padding-top:20px;">
+      <div class="panel"><h2>Princípios</h2><ul class="muted"><li>Prompts fixos e públicos.</li>
+<li>Checklists objetivos primeiro.</li>
+<li>Detalhes importam.</li>
+<li>Falhas também são úteis.</li>
+<li>Qualidade é separada de métricas de velocidade.</li></ul></div>
+      <div class="panel"><h2>Links</h2><p class="muted">Repositório, metodologia e arquivos de teste:</p><p><a href="https://github.com/ildargiv/ai-model-tests">GitHub repository</a><br><a href="https://github.com/ildargiv/ai-model-tests/blob/main/METHODOLOGY.md">METHODOLOGY.md</a><br><a href="https://github.com/ildargiv/ai-model-tests/blob/main/README.md">README.md</a><br><a href="https://github.com/ildargiv/ai-model-tests/tree/main/tests">tests/</a></p></div>
+    </section>
+    <div class="footer"><div>Feito para avaliação prática de modelos locais. O conteúdo canônico está em inglês; traduções são por conveniência.</div><div style="margin-top:8px;">© ai-model-tests · <a href="https://github.com/ildargiv/ai-model-tests">GitHub</a></div></div>
+  </div>
+</body>
+</html>

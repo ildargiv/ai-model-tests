@@ -65,6 +65,7 @@ IDs are permanent. If a test changes in meaning, create a new ID and mark the ol
 - [AGENT-002](tests/AGENT-002-lightcraft-hdr-assignment.md) — LightCraft: HDR River (manual HDR, manual-only)
 - [AGENT-003](tests/AGENT-003-lightcraft-pro-free.md) — LightCraft: "Edit like a pro photographer" (free theme)
 - [AGENT-004](tests/AGENT-004-lightcraft-real-raw-batch.md) — LightCraft: Real RAW batch (assignment + pro mode)
+- [AGENT-005](tests/AGENT-005-city3d-real-district-super-test.md) — City3D: Real district super test (OSM -> 3D city, Blender export)
 
 ## How to run
 

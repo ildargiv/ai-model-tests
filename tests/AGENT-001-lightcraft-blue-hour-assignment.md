@@ -6,6 +6,13 @@
 **Version:** v1  
 **Requires:** LightCraft 0.22.0 + MCP connection + [lightcraft-manual-skill](https://github.com/ildargiv/lightcraft-manual-skill)
 
+## Source of truth (mandatory)
+- Read and follow the **current** skill from: https://github.com/ildargiv/lightcraft-manual-skill
+- Before starting, read SKILL.md and relevant 
+eferences/ from that repo (the skill may be updated over time).
+- Record the skill commit hash or version used in your report.
+- If the skill has been updated since this test was written, **follow the updated skill** (this test defines the task and scoring, not the internal implementation).
+
 ## Context
 This test evaluates whether a model can follow a skill-driven, manual-only photo editing workflow. It must not use any forbidden auto action.
 
@@ -36,7 +43,7 @@ Edit goals (all manual):
 ```
 
 ## Setup
-- Use LightCraft 0.22.0 + MCP connection + lightcraft-manual-skill. Record tool/skill versions. Work on a virtual copy if live.
+- Use LightCraft 0.22.0 + MCP connection. Read current skill from https://github.com/ildargiv/lightcraft-manual-skill before starting. Record tool/skill versions. Work on a virtual copy if live.
 - **Run gate:** Deliverable includes plan + develop JSON/settings + command/call order + self-check.
 
 ## What it tests
@@ -46,7 +53,7 @@ Edit goals (all manual):
 - Reproducibility and self-check discipline
 
 ## Checklist (12 points)
-- [ ] (1) No forbidden auto command/action used
+- [ ] (1) Current skill read; commit/version recorded; no forbidden auto command/action used
 - [ ] (2) WB is explicit numbers (temp/tint), not Auto
 - [ ] (3) Global tone/exposure adjusted manually
 - [ ] (4) Gradient mask for sky/top exists with explicit geometry
