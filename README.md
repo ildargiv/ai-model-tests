@@ -85,7 +85,17 @@ For CODE: save code and test run output.
 For BLENDER: save `.py`, `.blend`, rendered image, and run log.  
 For AGENT: save plan, JSON/commands, final artifact, and self-check.
 
-## How to publish results in a flight-log journal
+## How to publish results in a GPU flight-log journal
+
+Pick a GPU journal repo and publish your run there (PR preferred, Issue also ok):
+
+- [ai-flight-log-v100](https://github.com/ildargiv/ai-flight-log-v100/tree/main/quality-tests) (Tesla V100 32 GB)
+- [ai-flight-log-v100-16gb](https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/quality-tests) (Tesla V100 16 GB)
+- [rtx3060-strata-tuning](https://github.com/ildargiv/rtx3060-strata-tuning/tree/main/quality-tests) (RTX 3060 12 GB)
+- [cmp90hx-strata-tuning](https://github.com/ildargiv/cmp90hx-strata-tuning/tree/main/quality-tests) (CMP 90HX 10 GB)
+
+Then add your run under quality-tests/results/<model>/<quant>/<run>/ and include a 
+un.md summary.
 
 Add a block to a journal entry (or a separate `kind: quality` / `agentic-quality` entry), without mixing with perf anchors:
 
