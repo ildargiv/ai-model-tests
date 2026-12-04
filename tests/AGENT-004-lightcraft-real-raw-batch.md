@@ -21,7 +21,11 @@ Default source set (local):
 
 Contains 6 DNG files (Honor/Xiaomi-style mobile RAWs). Use at least 3 of them, or all 6 for a full run.
 
-## Mode A — Strict assignment (per photo)
+## Prompt
+
+Run one of the two prompts below for each photo: Mode A (strict assignment) or Mode B (pro free theme). Both are given verbatim.
+
+## Mode A - Strict assignment (per photo)
 
 ```text
 Using the lightcraft-manual skill doctrine (manual-only), edit this RAW photo.
