@@ -7,7 +7,7 @@ You can publish your test results here — even if you do not have one of the GP
 
 All prompts and scoring checklists come from this repo: [tests/](../tests/).
 
-## Hierarchy (by GPU, then model, then quant)
+## Hierarchy (by GPU, model, quant, reasoning level)
 
 ```text
 results/
@@ -16,10 +16,11 @@ results/
   <gpu-slug>/
     <model-slug>/
       <quant-slug>/
-        <YYYY-MM-DD_HHMM>_<engine-or-runtime>/
-          run.md
-          artifacts/
-            <test-id-lowercase>/...
+        <reasoning-slug>/
+          <YYYY-MM-DD_HHMM>_<engine-or-runtime>/
+            run.md
+            artifacts/
+              <test-id-lowercase>/...
 ```
 
 ### Naming examples
@@ -27,6 +28,7 @@ results/
 - GPU: `rtx-4090-24gb`, `rtx-3060-12gb`, `tesla-v100-32gb`, `rx-7900-xtx-24gb`, `m2-max-64gb`, `cpu-i7-12700`
 - Model: `qwen3.8-flash-next`, `qwen3.5-27b`, `llama-3.1-8b`, `deepseek-v3.2`
 - Quant: `iq3_xxs`, `q4_k_m`, `q5_k_m`, `q8_0`, `fp16`, `bf16`
+- Reasoning: `default` (if model has no thinking mode), `no-think`, `think-low`, `think-medium`, `think-high`, `reasoning-on`
 
 Example:
 
@@ -35,11 +37,12 @@ results/
   rtx-4090-24gb/
     qwen3.5-27b/
       q4_k_m/
-        2026-12-06_1200_llama-cpp-b1234/
-          run.md
-          artifacts/
-            svg-001/output.svg
-            game-001/game.html
+        think-high/
+          2026-12-06_1200_llama-cpp-b1234/
+            run.md
+            artifacts/
+              svg-001/output.svg
+              game-001/game.html
 ```
 
 ## How to submit

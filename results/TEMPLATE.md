@@ -1,15 +1,16 @@
 ﻿# Test run report template
 
-Save as: `results/<gpu-slug>/<model-slug>/<quant-slug>/<YYYY-MM-DD_HHMM>_<engine-or-runtime>/run.md`
+Save as: `results/<gpu-slug>/<model-slug>/<quant-slug>/<reasoning-slug>/<YYYY-MM-DD_HHMM>_<engine-or-runtime>/run.md`
 
 ## Meta
 - Date/time:
 - GPU/HW:
 - Model:
 - Quant/size:
+- Reasoning level: (default / no-think / think-low / think-medium / think-high / reasoning budget)
 - Engine/runtime:
 - Context:
-- Settings (temp, top_p, top_k, seed, max_tokens):
+- Settings (temp, top_p, top_k, seed, max_tokens, reasoning_budget):
 - Test suite: ai-model-tests (commit/version):
 - Tester (GitHub):
 

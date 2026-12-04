@@ -91,7 +91,7 @@ For AGENT: save plan, JSON/commands, final artifact, and self-check.
 Not everyone has the same GPU. You can publish results right here:
 
 - Folder: [
-esults/](results/) (structure by GPU -> model -> quant -> run)
+esults/](results/) (structure by GPU -> model -> quant -> reasoning -> run)
 - Guide: [results/README.md](results/README.md)
 - Submit: PR with your run folder, or Issue with 
 un.md + artifacts
