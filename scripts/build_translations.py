@@ -69,6 +69,7 @@ index_block = """### SVG
 ### WEB
 - [WEB-001](../tests/WEB-001-product-landing-page.md) — Product landing page
 - [WEB-002](../tests/WEB-002-analytics-dashboard.md) — Analytics dashboard
+- [WEB-003](../tests/WEB-003-futuristic-tech-showcase.md) — Futuristic tech showcase
 
 ### IF / EXTRACT / CODE / REASON / TOOL
 - [IF-001](../tests/IF-001-strict-json-contract.md) — Strict JSON contract

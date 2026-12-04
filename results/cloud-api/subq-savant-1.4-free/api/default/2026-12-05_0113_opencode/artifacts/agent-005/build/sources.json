@@ -1,0 +1,12 @@
+{
+ "attribution": "© OpenStreetMap contributors (ODbL)",
+ "buildings": 25,
+ "geometry": {
+  "osm-block": 25,
+  "scan": 0,
+  "drone": 0
+ },
+ "with_invented_parts": [],
+ "landscape": "OpenStreetMap (roads, areas, trees), flat ground tiles",
+ "rule": "Only the user's own photos/video/drone flights and open data; invented parts only with the user's consent, listed here."
+}

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Breakout</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #05060f; }
+  body { display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  canvas { display: block; max-width: 100vw; max-height: 100vh; width: auto; height: auto; box-shadow: 0 0 60px rgba(0, 240, 255, .15); }
+</style>
+</head>
+<body>
+<canvas id="game" width="900" height="620"></canvas>
+<script>
+(() => {
+'use strict';
+
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+const W = canvas.width, H = canvas.height;
+const R = 8;
+const BASE_SPEED = 5.2;
+
+/* ---------------- bricks ---------------- */
+const COLS = 10, ROWS = 5;
+const BW = 78, BH = 26, GAP = 6, RGAP = 8;
+const OFFX = (W - (COLS * BW + (COLS - 1) * GAP)) / 2;
+const OFFY = 92;
+
+let bricks = [];
+let breakableLeft = 0;
+
+function layoutBricks() {
+  bricks = [];
+  breakableLeft = 0;
+  for (let row = 0; row < ROWS; row++) {
+    for (let col = 0; col < COLS; col++) {
+      let type = 'normal';
+      if (row === 0 || row === 3) type = 'strong';
+      if (row === 2 && (col === 4 || col === 5)) type = 'unbreak';
+      bricks.push({
+        x: OFFX + col * (BW + GAP),
+        y: OFFY + row * (BH + RGAP),
+        w: BW, h: BH,
+        type,
+        hp: type === 'strong' ? 2 : 1,
+        dead: false
+      });
+      if (type !== 'unbreak') breakableLeft++;
+    }
+  }
+}
+
+/* ---------------- state ---------------- */
+const paddle = { x: W / 2 - 60, y: 580, w: 120, h: 14 };
+const ball = { x: W / 2, y: 560, vx: 0, vy: 0, trail: [] };
+let state = 'ready';   // ready | running | paused | win | over
+let lives = 3;
+let score = 0;
+let hits = 0;
+let frame = 0;
+
+function speed() {
+  return Math.min(BASE_SPEED * 2, BASE_SPEED * (1 + Math.floor(hits / 10) * 0.06));
+}
+
+function restart() {
+  layoutBricks();
+  lives = 3;
+  score = 0;
+  hits = 0;
+  paddle.x = W / 2 - paddle.w / 2;
+  resetBall();
+  state = 'ready';
+}
+
+function resetBall() {
+  ball.x = paddle.x + paddle.w / 2;
+  ball.y = paddle.y - R - 2;
+  ball.vx = 0;
+  ball.vy = 0;
+  ball.trail = [];
+  state = 'ready';
+}
+
+function launch() {
+  const sp = speed();
+  ball.vx = sp * 0.35;
+  ball.vy = -sp * 0.94;
+  const d = Math.hypot(ball.vx, ball.vy);
+  ball.vx = ball.vx / d * sp;
+  ball.vy = ball.vy / d * sp;
+  state = 'running';
+}
+
+function loseLife() {
+  lives--;
+  if (lives <= 0) {
+    state = 'over';
+  } else {
+    resetBall();
+  }
+}
+
+/* ---------------- input ---------------- */
+const keys = {};
+const BLOCK = ['ArrowLeft', 'ArrowRight', 'Space', 'KeyR', 'KeyA', 'KeyD'];
+window.addEventListener('keydown', e => {
+  if (BLOCK.indexOf(e.code) !== -1) e.preventDefault();
+  keys[e.code] = true;
+  if (e.code === 'KeyR') { restart(); return; }
+  if (e.code === 'Space' && !e.repeat) {
+    if (state === 'ready') launch();
+    else if (state === 'running') state = 'paused';
+    else if (state === 'paused') state = 'running';
+    else if (state === 'win' || state === 'over') restart();
+  }
+});
+window.addEventListener('keyup', e => { keys[e.code] = false; });
+
+canvas.addEventListener('mousemove', e => {
+  const rect = canvas.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * (W / rect.width);
+  paddle.x = Math.max(0, Math.min(W - paddle.w, mx - paddle.w / 2));
+});
+
+/* ---------------- brick hit ---------------- */
+function hitBrick(b) {
+  if (b.dead || b.type === 'unbreak') return;
+  b.hp--;
+  hits++;
+  if (b.hp <= 0) {
+    b.dead = true;
+    breakableLeft--;
+    score += b.type === 'strong' ? 25 : 10;
+    if (breakableLeft <= 0) state = 'win';
+  }
+  const sp = speed();
+  const d = Math.hypot(ball.vx, ball.vy) || 1;
+  ball.vx = ball.vx / d * sp;
+  ball.vy = ball.vy / d * sp;
+}
+
+/* ---------------- physics ---------------- */
+function stepBall() {
+  const dist = Math.max(Math.abs(ball.vx), Math.abs(ball.vy));
+  const steps = Math.max(1, Math.ceil(dist / 3));
+  for (let s = 0; s < steps; s++) {
+    ball.x += ball.vx / steps;
+    ball.y += ball.vy / steps;
+
+    if (ball.x - R < 0) { ball.x = R; ball.vx = Math.abs(ball.vx); }
+    if (ball.x + R > W) { ball.x = W - R; ball.vx = -Math.abs(ball.vx); }
+    if (ball.y - R < 0) { ball.y = R; ball.vy = Math.abs(ball.vy); }
+
+    // paddle
+    if (ball.vy > 0 &&
+        ball.y + R >= paddle.y && ball.y - R <= paddle.y + paddle.h &&
+        ball.x >= paddle.x - R && ball.x <= paddle.x + paddle.w + R) {
+      const rel = Math.max(-1, Math.min(1, (ball.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2)));
+      const angle = rel * (Math.PI / 3);
+      const sp = speed();
+      ball.vx = sp * Math.sin(angle);
+      ball.vy = -sp * Math.cos(angle);
+      ball.y = paddle.y - R;
+    }
+
+    // bricks
+    for (const b of bricks) {
+      if (b.dead) continue;
+      if (ball.x + R > b.x && ball.x - R < b.x + b.w && ball.y + R > b.y && ball.y - R < b.y + b.h) {
+        const ox = Math.min(ball.x + R, b.x + b.w) - Math.max(ball.x - R, b.x);
+        const oy = Math.min(ball.y + R, b.y + b.h) - Math.max(ball.y - R, b.y);
+        if (ox < oy) ball.vx = -ball.vx; else ball.vy = -ball.vy;
+        hitBrick(b);
+        break;
+      }
+    }
+
+    if (ball.y - R > H) { loseLife(); return; }
+  }
+}
+
+/* ---------------- update ---------------- */
+function update() {
+  frame++;
+  if (state === 'running') {
+    // keep ball speed constant
+    const sp = speed();
+    const d = Math.hypot(ball.vx, ball.vy) || 1;
+    ball.vx = ball.vx / d * sp;
+    ball.vy = ball.vy / d * sp;
+    stepBall();
+    ball.trail.push({ x: ball.x, y: ball.y });
+    if (ball.trail.length > 12) ball.trail.shift();
+  } else if (state === 'ready') {
+    ball.x = paddle.x + paddle.w / 2;
+    ball.y = paddle.y - R - 2;
+  }
+
+  // paddle keys
+  const move = 8;
+  if (keys['ArrowLeft'] || keys['KeyA']) paddle.x = Math.max(0, paddle.x - move);
+  if (keys['ArrowRight'] || keys['KeyD']) paddle.x = Math.min(W - paddle.w, paddle.x + move);
+}
+
+/* ---------------- drawing ---------------- */
+function neon(color, blur) {
+  ctx.shadowColor = color;
+  ctx.shadowBlur = blur;
+}
+
+function drawBackground() {
+  const g = ctx.createRadialGradient(W / 2, H / 2, 60, W / 2, H / 2, H * 0.9);
+  g.addColorStop(0, '#0d1026');
+  g.addColorStop(1, '#05060f');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(0, 229, 255, 0.05)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x <= W; x += 45) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  }
+  for (let y = 0; y <= H; y += 45) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+  // horizon glow
+  const hg = ctx.createLinearGradient(0, H - 180, 0, H);
+  hg.addColorStop(0, 'rgba(255,43,214,0)');
+  hg.addColorStop(1, 'rgba(255,43,214,0.08)');
+  ctx.fillStyle = hg;
+  ctx.fillRect(0, H - 180, W, 180);
+}
+
+function drawBricks() {
+  for (const b of bricks) {
+    if (b.dead) continue;
+    let color, fill;
+    if (b.type === 'normal') { color = '#00e5ff'; fill = 'rgba(0,229,255,0.16)'; }
+    else if (b.type === 'strong') {
+      color = b.hp > 1 ? '#ff2bd6' : '#ff8ae6';
+      fill = b.hp > 1 ? 'rgba(255,43,214,0.18)' : 'rgba(255,138,230,0.12)';
+    } else { color = '#7a7aa8'; fill = 'rgba(122,122,168,0.15)'; }
+
+    ctx.save();
+    neon(color, b.type === 'unbreak' ? 4 : 10);
+    ctx.fillStyle = fill;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(b.x, b.y, b.w, b.h, 5);
+    ctx.fill();
+    ctx.stroke();
+    // inner detail
+    if (b.type === 'strong' && b.hp === 1) {
+      // cracked look after first hit
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(b.x + b.w * 0.3, b.y + 3);
+      ctx.lineTo(b.x + b.w * 0.42, b.y + b.h * 0.55);
+      ctx.lineTo(b.x + b.w * 0.34, b.y + b.h - 3);
+      ctx.moveTo(b.x + b.w * 0.42, b.y + b.h * 0.55);
+      ctx.lineTo(b.x + b.w * 0.6, b.y + b.h - 4);
+      ctx.stroke();
+    } else if (b.type === 'unbreak') {
+      ctx.save();
+      ctx.shadowBlur = 0;
+      ctx.beginPath();
+      ctx.roundRect(b.x, b.y, b.w, b.h, 5);
+      ctx.clip();
+      ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+      ctx.lineWidth = 1;
+      for (let i = -b.h; i < b.w; i += 12) {
+        ctx.beginPath();
+        ctx.moveTo(b.x + i, b.y + b.h);
+        ctx.lineTo(b.x + i + b.h, b.y);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+}
+
+function drawPaddle() {
+  ctx.save();
+  const g = ctx.createLinearGradient(paddle.x, 0, paddle.x + paddle.w, 0);
+  g.addColorStop(0, '#00e5ff');
+  g.addColorStop(0.5, '#9b7bff');
+  g.addColorStop(1, '#ff2bd6');
+  neon('#00e5ff', 16);
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.roundRect(paddle.x, paddle.y, paddle.w, paddle.h, 7);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawBall() {
+  // trail
+  for (let i = 0; i < ball.trail.length; i++) {
+    const p = ball.trail[i];
+    const a = (i / ball.trail.length) * 0.35;
+    ctx.fillStyle = 'rgba(180, 250, 255, ' + a + ')';
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, R * (0.4 + 0.6 * i / ball.trail.length), 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.save();
+  neon('#bff9ff', 20);
+  ctx.fillStyle = '#f2ffff';
+  ctx.beginPath();
+  ctx.arc(ball.x, ball.y, R, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawHUD() {
+  ctx.save();
+  ctx.textBaseline = 'middle';
+  ctx.font = 'bold 20px Consolas, "Courier New", monospace';
+  neon('#00e5ff', 8);
+  ctx.fillStyle = '#9ff5ff';
+  ctx.fillText('SCORE ' + String(score).padStart(4, '0'), 24, 36);
+
+  ctx.textAlign = 'center';
+  neon('#ff2bd6', 8);
+  ctx.fillStyle = '#ffb3f0';
+  ctx.fillText('BRICKS ' + breakableLeft, W / 2, 36);
+
+  // lives
+  ctx.textAlign = 'right';
+  neon('#00e5ff', 8);
+  ctx.fillStyle = '#9ff5ff';
+  ctx.fillText('LIVES', W - 130, 36);
+  for (let i = 0; i < lives; i++) {
+    ctx.fillStyle = '#00e5ff';
+    ctx.fillRect(W - 118 + i * 32, 32, 24, 7);
+  }
+  ctx.restore();
+}
+
+function drawOverlay() {
+  if (state === 'running') return;
+  ctx.save();
+  ctx.fillStyle = 'rgba(3, 4, 12, 0.62)';
+  ctx.fillRect(0, 0, W, H);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  if (state === 'ready') {
+    neon('#00e5ff', 18);
+    ctx.fillStyle = '#d8fbff';
+    ctx.font = 'bold 40px Consolas, "Courier New", monospace';
+    ctx.fillText('NEON BREAKOUT', W / 2, H / 2 - 70);
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#8fa8c8';
+    ctx.font = '20px Consolas, "Courier New", monospace';
+    ctx.fillText('SPACE  launch      R  restart', W / 2, H / 2 - 10);
+    ctx.fillText('move: mouse or \u2190 \u2192', W / 2, H / 2 + 25);
+  } else if (state === 'paused') {
+    neon('#ff2bd6', 18);
+    ctx.fillStyle = '#ffd6f6';
+    ctx.font = 'bold 44px Consolas, "Courier New", monospace';
+    ctx.fillText('PAUSED', W / 2, H / 2 - 20);
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#8fa8c8';
+    ctx.font = '20px Consolas, "Courier New", monospace';
+    ctx.fillText('SPACE to continue', W / 2, H / 2 + 30);
+  } else if (state === 'win') {
+    neon('#00ffa3', 20);
+    ctx.fillStyle = '#c8ffe9';
+    ctx.font = 'bold 48px Consolas, "Courier New", monospace';
+    ctx.fillText('LEVEL CLEARED!', W / 2, H / 2 - 30);
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#8fa8c8';
+    ctx.font = '22px Consolas, "Courier New", monospace';
+    ctx.fillText('Score ' + score + '   \u00b7   Space / R to play again', W / 2, H / 2 + 30);
+  } else if (state === 'over') {
+    neon('#ff4d6d', 20);
+    ctx.fillStyle = '#ffd0d8';
+    ctx.font = 'bold 48px Consolas, "Courier New", monospace';
+    ctx.fillText('GAME OVER', W / 2, H / 2 - 30);
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#8fa8c8';
+    ctx.font = '22px Consolas, "Courier New", monospace';
+    ctx.fillText('Score ' + score + '   \u00b7   Space / R to retry', W / 2, H / 2 + 30);
+  }
+  ctx.restore();
+}
+
+function draw() {
+  drawBackground();
+  drawBricks();
+  drawPaddle();
+  drawBall();
+  drawHUD();
+  drawOverlay();
+}
+
+/* ---------------- main loop ---------------- */
+let last = 0, acc = 0;
+const STEP = 1000 / 60;
+function loop(t) {
+  if (!last) last = t;
+  let dt = t - last;
+  last = t;
+  if (dt > 100) dt = 100;
+  acc += dt;
+  let guard = 0;
+  while (acc >= STEP && guard < 5) { update(); acc -= STEP; guard++; }
+  draw();
+  requestAnimationFrame(loop);
+}
+
+layoutBricks();
+requestAnimationFrame(loop);
+
+window.__dbg = {
+  paddle, ball,
+  get bricks() { return bricks; },
+  get state() { return state; },
+  get lives() { return lives; },
+  get score() { return score; },
+  get hits() { return hits; },
+  get breakableLeft() { return breakableLeft; },
+  get speed() { return speed(); },
+  hitBrick,
+  restart,
+  launch,
+  loseLife
+};
+})();
+</script>
+</body>
+</html>
