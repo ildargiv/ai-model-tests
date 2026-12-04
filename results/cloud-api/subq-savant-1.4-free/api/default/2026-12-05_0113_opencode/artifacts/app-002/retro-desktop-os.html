@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniOS 1.0</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body {
+    font-family: Tahoma, "MS Sans Serif", "Segoe UI", Verdana, sans-serif;
+    font-size: 12px;
+    background: #008080;
+    user-select: none;
+  }
+
+  /* ---------------- boot ---------------- */
+  #boot {
+    position: fixed; inset: 0; z-index: 1000; background: #000;
+    color: #c8c8c8; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; font-family: Consolas, "Courier New", monospace;
+    transition: opacity .4s;
+  }
+  #boot.hide { opacity: 0; pointer-events: none; }
+  .boot-logo { font-size: 34px; color: #fff; letter-spacing: 2px; margin-bottom: 26px; }
+  .boot-logo span { color: #ffb000; }
+  .boot-bar { width: 260px; height: 10px; border: 1px solid #666; padding: 1px; margin-bottom: 14px; }
+  .boot-fill { height: 100%; width: 0; background: #00a86b; animation: bootfill 1.9s steps(14) forwards; }
+  @keyframes bootfill { to { width: 100%; } }
+  .boot-text { font-size: 12px; color: #888; }
+  .boot-text b { color: #ccc; font-weight: normal; }
+
+  /* ---------------- desktop ---------------- */
+  #desktop {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 70% 30%, rgba(0, 200, 190, .25), rgba(0,0,0,0) 55%),
+      linear-gradient(135deg, #0b6e6e 0%, #008080 45%, #063f54 100%);
+  }
+  #desktop::after {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+  }
+  .wall-logo {
+    position: absolute; right: 40px; bottom: 70px;
+    color: rgba(255,255,255,.16); font-size: 64px; font-weight: bold;
+    letter-spacing: 4px; pointer-events: none;
+  }
+  .wall-logo small { display: block; font-size: 18px; letter-spacing: 9px; text-align: right; }
+
+  /* icons */
+  .icons {
+    position: absolute; top: 16px; left: 12px;
+    display: flex; flex-direction: column; gap: 10px;
+    z-index: 1;
+  }
+  .icon {
+    width: 86px; padding: 6px 4px;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    border: 1px dotted transparent; cursor: default;
+  }
+  .icon:hover { background: rgba(255,255,255,.10); }
+  .icon.selected { border-color: rgba(255,255,255,.7); background: rgba(0,0,128,.45); }
+  .icon-gfx { width: 38px; height: 34px; position: relative; filter: drop-shadow(1px 2px 0 rgba(0,0,0,.45)); }
+  .icon-label { color: #fff; text-align: center; text-shadow: 1px 1px 0 #000; padding: 1px 3px; font-size: 12px; }
+  .icon.selected .icon-label { background: #000080; }
+
+  /* taskbar */
+  #taskbar {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 36px;
+    background: #c0c0c0;
+    border-top: 2px solid #fff;
+    display: flex; align-items: center; gap: 4px; padding: 3px 4px;
+    z-index: 500;
+  }
+  #startBtn {
+    display: flex; align-items: center; gap: 6px;
+    height: 28px; padding: 0 10px 0 6px;
+    background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff;
+    font-weight: bold; font-size: 12px; cursor: pointer;
+  }
+  #startBtn:active, #startBtn.open { border-color: #404040 #fff #fff #404040; }
+  .flag { width: 16px; height: 16px; display: inline-block; background:
+      linear-gradient(#e33 0 0), #e33; position: relative; }
+  .flag::before, .flag::after { content: ""; position: absolute; }
+  .flag::before { inset: 0 50% 50% 0; background: #e33; }
+  .flag::after { inset: 50% 0 0 50%; background: #2a7; }
+  .flag { background: #25c; }
+  .flag::before { background: #e33; }
+  .flag::after { background: #fc0; }
+  .taskbar-divider { width: 2px; height: 26px; margin: 0 3px; border-left: 1px solid #888; border-right: 1px solid #fff; }
+  #taskItems { flex: 1; display: flex; gap: 3px; overflow: hidden; }
+  .task-item {
+    height: 26px; padding: 0 10px; display: flex; align-items: center; gap: 6px;
+    max-width: 180px; min-width: 120px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff;
+    cursor: pointer; font-size: 12px;
+  }
+  .task-item.active { border-color: #404040 #fff #fff #404040; background: #d0d0d0; font-weight: bold; }
+  #clockBox {
+    height: 26px; display: flex; align-items: center; gap: 6px;
+    padding: 0 10px; border: 2px solid; border-color: #888 #fff #fff #888;
+    font-size: 12px;
+  }
+  .tray-dot { width: 8px; height: 8px; border-radius: 50%; background: #2a2; box-shadow: inset 0 0 0 1px rgba(0,0,0,.4); }
+
+  /* start menu */
+  #startMenu {
+    position: absolute; left: 4px; bottom: 38px; width: 230px;
+    background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff;
+    display: none; z-index: 600; box-shadow: 2px 2px 0 rgba(0,0,0,.5);
+  }
+  #startMenu.open { display: flex; }
+  .sm-band {
+    width: 26px; background: linear-gradient(180deg, #000080, #1084d0);
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    color: #fff; font-weight: bold; font-size: 15px; letter-spacing: 1px;
+    display: flex; align-items: flex-end; justify-content: center; padding: 8px 0;
+  }
+  .sm-items { flex: 1; padding: 3px; }
+  .sm-item { display: flex; align-items: center; gap: 8px; padding: 7px 8px; cursor: pointer; }
+  .sm-item:hover { background: #000080; color: #fff; }
+  .sm-sep { height: 2px; margin: 3px 4px; border-top: 1px solid #888; border-bottom: 1px solid #fff; }
+
+  /* ---------------- windows ---------------- */
+  .window {
+    position: absolute; min-width: 280px; min-height: 140px;
+    background: #c0c0c0;
+    border: 2px solid; border-color: #fff #404040 #404040 #fff;
+    box-shadow: 3px 3px 0 rgba(0,0,0,.35);
+    display: flex; flex-direction: column; z-index: 10;
+  }
+  .window.focused { box-shadow: 4px 4px 0 rgba(0,0,0,.5); }
+  .titlebar {
+    height: 24px; margin: 2px 2px 0; padding: 0 2px 0 5px;
+    display: flex; align-items: center; gap: 5px;
+    background: linear-gradient(90deg, #7a7a7a, #b0b0b0);
+    color: #e8e8e8; font-weight: bold; font-size: 12px; cursor: move;
+  }
+  .window.focused .titlebar { background: linear-gradient(90deg, #000080, #1084d0); color: #fff; }
+  .title-icon { width: 14px; height: 14px; flex: none; }
+  .title-text { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .win-btn {
+    width: 18px; height: 16px; flex: none;
+    background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff;
+    font-size: 10px; line-height: 10px; text-align: center; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; color: #000; padding: 0;
+    font-family: inherit; font-weight: bold;
+  }
+  .win-btn:active { border-color: #404040 #fff #fff #404040; }
+  .win-body { flex: 1; margin: 2px; padding: 8px; background: #c0c0c0; overflow: auto; display: flex; flex-direction: column; }
+  .window.minimized { display: none; }
+
+  /* menu strip */
+  .menubar { display: flex; gap: 14px; padding: 2px 6px 4px; }
+  .menubar span { cursor: default; padding: 1px 4px; }
+  .menubar span:hover { background: #000080; color: #fff; }
+
+  /* Notes */
+  .notes-area {
+    flex: 1; width: 100%; min-height: 150px; resize: none;
+    font-family: Consolas, "Courier New", monospace; font-size: 13px;
+    border: 2px solid; border-color: #404040 #fff #fff #404040;
+    background: #fff; color: #111; padding: 6px; outline: none;
+    user-select: text;
+  }
+  .statusline { margin-top: 6px; display: flex; justify-content: space-between; color: #333; font-size: 11px; }
+
+  /* Calculator */
+  .calc-display {
+    background: #e8f4e8; border: 2px solid; border-color: #404040 #fff #fff #404040;
+    text-align: right; padding: 6px 8px 2px; font-family: Consolas, monospace;
+    font-size: 22px; min-height: 38px; overflow: hidden; white-space: nowrap;
+    color: #111; margin-bottom: 8px;
+  }
+  .calc-display small { display: block; font-size: 10px; color: #667; min-height: 12px; }
+  .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .calc-grid button {
+    height: 36px; font-size: 15px; font-family: Tahoma, sans-serif;
+    background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff;
+    cursor: pointer; color: #000;
+  }
+  .calc-grid button:active { border-color: #404040 #fff #fff #404040; }
+  .calc-grid button.op { color: #000080; font-weight: bold; }
+  .calc-grid button.eq { background: #b8c8d8; }
+  .calc-grid button.clear { color: #a00; font-weight: bold; }
+
+  /* About */
+  .about { display: flex; gap: 14px; align-items: flex-start; padding: 6px 4px; }
+  .about-logo { width: 58px; height: 58px; flex: none; }
+  .about h2 { margin: 0 0 2px; font-size: 16px; color: #000080; }
+  .about .tag { color: #555; margin-bottom: 8px; }
+  .about table { border-collapse: collapse; font-size: 11px; }
+  .about td { padding: 2px 0; }
+  .about td:first-child { color: #555; padding-right: 14px; white-space: nowrap; }
+
+  /* Trash */
+  .trash { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; flex: 1; color: #333; }
+  .trash-bin { width: 54px; height: 62px; position: relative; opacity: .85; }
+  .trash button {
+    padding: 6px 16px; background: #c0c0c0;
+    border: 2px solid; border-color: #fff #404040 #404040 #fff; cursor: pointer;
+  }
+  .trash button:disabled { color: #888; text-shadow: 1px 1px 0 #fff; cursor: default; }
+
+  /* generic dialog-ish */
+  .field-label { margin: 2px 0 4px; color: #222; }
+  .bevel-group {
+    border: 2px solid; border-color: #404040 #fff #fff #404040;
+    padding: 8px; margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+<!-- BOOT SCREEN -->
+<div id="boot">
+  <div class="boot-logo">Mini<span>OS</span> 1.0</div>
+  <div class="boot-bar"><div class="boot-fill"></div></div>
+  <div class="boot-text">Loading system resources&hellip; <b>OK</b><br>Starting desktop shell&hellip; <b>OK</b></div>
+</div>
+
+<!-- DESKTOP -->
+<div id="desktop">
+  <div class="wall-logo">MiniOS<small>1.0</small></div>
+
+  <div class="icons" id="icons">
+    <div class="icon" data-app="notes" tabindex="0">
+      <div class="icon-gfx">
+        <svg viewBox="0 0 38 34" width="38" height="34">
+          <rect x="4" y="2" width="26" height="30" rx="2" fill="#fff9e3" stroke="#7a6a2a"/>
+          <rect x="4" y="2" width="6" height="30" fill="#e8d68a"/>
+          <line x1="14" y1="10" x2="27" y2="10" stroke="#b03a3a" stroke-width="2"/>
+          <line x1="14" y1="16" x2="27" y2="16" stroke="#4a6ab0" stroke-width="2"/>
+          <line x1="14" y1="22" x2="24" y2="22" stroke="#4a6ab0" stroke-width="2"/>
+          <rect x="24" y="18" width="10" height="12" fill="#ffcf4a" stroke="#8a6a10"/>
+          <polygon points="28,26 31,20 34,26" fill="#8a6a10"/>
+        </svg>
+      </div>
+      <div class="icon-label">Notes</div>
+    </div>
+
+    <div class="icon" data-app="calc" tabindex="0">
+      <div class="icon-gfx">
+        <svg viewBox="0 0 38 34" width="38" height="34">
+          <rect x="6" y="2" width="26" height="30" rx="2" fill="#d8d8d8" stroke="#555"/>
+          <rect x="9" y="5" width="20" height="7" fill="#9fd89f" stroke="#4a7a4a"/>
+          <g fill="#444">
+            <rect x="9" y="15" width="5" height="4"/><rect x="16" y="15" width="5" height="4"/><rect x="23" y="15" width="6" height="4"/>
+            <rect x="9" y="21" width="5" height="4"/><rect x="16" y="21" width="5" height="4"/><rect x="23" y="21" width="6" height="4"/>
+            <rect x="9" y="27" width="5" height="3"/><rect x="16" y="27" width="5" height="3"/><rect x="23" y="27" width="6" height="3"/>
+          </g>
+        </svg>
+      </div>
+      <div class="icon-label">Calculator</div>
+    </div>
+
+    <div class="icon" data-app="about" tabindex="0">
+      <div class="icon-gfx">
+        <svg viewBox="0 0 38 34" width="38" height="34">
+          <circle cx="19" cy="17" r="14" fill="#4aa3e0" stroke="#1a4a7a"/>
+          <text x="19" y="23" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-style="italic" fill="#fff">i</text>
+        </svg>
+      </div>
+      <div class="icon-label">About</div>
+    </div>
+
+    <div class="icon" data-app="trash" tabindex="0">
+      <div class="icon-gfx">
+        <svg viewBox="0 0 38 34" width="38" height="34">
+          <path d="M10 9 L12 31 H26 L28 9 Z" fill="#9aa4ad" stroke="#4a545c"/>
+          <rect x="8" y="5" width="22" height="4" rx="1" fill="#6f7a84" stroke="#4a545c"/>
+          <rect x="15" y="2" width="8" height="3" fill="#6f7a84" stroke="#4a545c"/>
+          <line x1="15" y1="13" x2="15" y2="27" stroke="#4a545c"/>
+          <line x1="19" y1="13" x2="19" y2="27" stroke="#4a545c"/>
+          <line x1="23" y1="13" x2="23" y2="27" stroke="#4a545c"/>
+        </svg>
+      </div>
+      <div class="icon-label">Trash</div>
+    </div>
+  </div>
+
+  <div id="windows"></div>
+
+  <!-- TASKBAR -->
+  <div id="taskbar">
+    <button id="startBtn"><span class="flag"></span>Start</button>
+    <div class="taskbar-divider"></div>
+    <div id="taskItems"></div>
+    <div id="clockBox"><span class="tray-dot"></span><span id="clock">--:--</span></div>
+  </div>
+
+  <!-- START MENU -->
+  <div id="startMenu">
+    <div class="sm-band">MiniOS 1.0</div>
+    <div class="sm-items">
+      <div class="sm-item" data-app="notes">Notes</div>
+      <div class="sm-item" data-app="calc">Calculator</div>
+      <div class="sm-item" data-app="about">About</div>
+      <div class="sm-item" data-app="trash">Trash</div>
+      <div class="sm-sep"></div>
+      <div class="sm-item" data-app="shutdown">Shut Down&hellip;</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------------- boot ---------------- */
+const BOOT_MS = 2000;
+const bootEl = document.getElementById('boot');
+setTimeout(() => {
+  bootEl.classList.add('hide');
+  setTimeout(() => bootEl.remove(), 450);
+}, BOOT_MS);
+
+/* ---------------- clock ---------------- */
+const clockEl = document.getElementById('clock');
+function pad(n) { return String(n).padStart(2, '0'); }
+function tickClock() {
+  const d = new Date();
+  clockEl.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  clockEl.title = d.toDateString();
+  setTimeout(tickClock, 1000 - (Date.now() % 1000) + 5);
+}
+tickClock();
+
+/* ---------------- window manager ---------------- */
+const windowsRoot = document.getElementById('windows');
+const taskItems = document.getElementById('taskItems');
+let zTop = 10;
+let openCount = 0;
+const wins = {};   // app -> { el, taskEl, minimized }
+
+function focusWindow(el) {
+  zTop++;
+  el.style.zIndex = zTop;
+  document.querySelectorAll('.window').forEach(w => w.classList.remove('focused'));
+  el.classList.add('focused');
+  for (const app of Object.keys(wins)) {
+    const w = wins[app];
+    w.taskEl.classList.toggle('active', w.el === el && !w.minimized);
+  }
+}
+
+function createWindow(app, title, bodyHTML, opts = {}) {
+  if (wins[app]) {
+    const w = wins[app];
+    w.minimized = false;
+    w.el.classList.remove('minimized');
+    focusWindow(w.el);
+    return w.el;
+  }
+  openCount++;
+  const el = document.createElement('div');
+  el.className = 'window focused';
+  el.style.width = (opts.w || 360) + 'px';
+  el.style.height = (opts.h || 260) + 'px';
+  const cascade = (openCount - 1) % 5;
+  el.style.left = (120 + cascade * 34) + 'px';
+  el.style.top = (50 + cascade * 30) + 'px';
+  el.innerHTML = `
+    <div class="titlebar">
+      <span class="title-icon">${opts.icon || ''}</span>
+      <span class="title-text">${title}</span>
+      <button class="win-btn" data-act="min" title="Minimize">_</button>
+      <button class="win-btn" data-act="close" title="Close">✕</button>
+    </div>
+    <div class="win-body">${bodyHTML}</div>`;
+  windowsRoot.appendChild(el);
+  focusWindow(el);
+
+  const taskEl = document.createElement('div');
+  taskEl.className = 'task-item active';
+  taskEl.textContent = title;
+  taskItems.appendChild(taskEl);
+
+  const entry = { el, taskEl, minimized: false };
+  wins[app] = entry;
+
+  taskEl.addEventListener('click', () => {
+    if (entry.minimized) {
+      entry.minimized = false;
+      el.classList.remove('minimized');
+      focusWindow(el);
+    } else if (el.classList.contains('focused')) {
+      entry.minimized = true;
+      el.classList.add('minimized');
+      taskEl.classList.remove('active');
+    } else {
+      focusWindow(el);
+    }
+  });
+
+  el.addEventListener('mousedown', () => focusWindow(el), true);
+
+  el.querySelector('[data-act="min"]').addEventListener('click', () => {
+    entry.minimized = true;
+    el.classList.add('minimized');
+    taskEl.classList.remove('active');
+  });
+  el.querySelector('[data-act="close"]').addEventListener('click', () => {
+    el.remove();
+    taskEl.remove();
+    delete wins[app];
+  });
+
+  makeDraggable(el, el.querySelector('.titlebar'));
+  if (opts.init) opts.init(el);
+  return el;
+}
+
+function makeDraggable(el, handle) {
+  let sx = 0, sy = 0, ox = 0, oy = 0, dragging = false;
+  handle.addEventListener('mousedown', e => {
+    if (e.target.closest('.win-btn')) return;
+    dragging = true;
+    sx = e.clientX; sy = e.clientY;
+    ox = parseInt(el.style.left) || 0;
+    oy = parseInt(el.style.top) || 0;
+    e.preventDefault();
+  });
+  window.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const nx = Math.max(0, Math.min(window.innerWidth - 120, ox + e.clientX - sx));
+    const ny = Math.max(0, Math.min(window.innerHeight - 60, oy + e.clientY - sy));
+    el.style.left = nx + 'px';
+    el.style.top = ny + 'px';
+  });
+  window.addEventListener('mouseup', () => { dragging = false; });
+}
+
+/* ---------------- apps ---------------- */
+const NOTES_KEY = 'miniOS.notes';
+
+const APPS = {
+  notes() {
+    createWindow('notes', 'Notes', `
+      <div class="menubar"><span>File</span><span>Edit</span><span>Help</span></div>
+      <textarea class="notes-area" id="notesArea" spellcheck="false" placeholder="Type your notes here&hellip; They are saved automatically."></textarea>
+      <div class="statusline"><span id="notesStatus">Saved to localStorage</span><span id="notesCount"></span></div>`,
+      { w: 420, h: 320, init(el) {
+        const area = el.querySelector('#notesArea');
+        const status = el.querySelector('#notesStatus');
+        const count = el.querySelector('#notesCount');
+        try { area.value = localStorage.getItem(NOTES_KEY) || ''; } catch (e) {}
+        const upd = () => {
+          count.textContent = area.value.length + ' chars';
+          try { localStorage.setItem(NOTES_KEY, area.value); status.textContent = 'Saved ' + new Date().toLocaleTimeString(); }
+          catch (e) { status.textContent = 'Could not save'; }
+        };
+        upd();
+        let debounce = null;
+        area.addEventListener('input', () => {
+          status.textContent = 'Saving\u2026';
+          clearTimeout(debounce);
+          debounce = setTimeout(upd, 350);
+        });
+      } });
+  },
+
+  calc() {
+    createWindow('calc', 'Calculator', `
+      <div class="calc-display"><small id="calcExpr">&nbsp;</small><span id="calcOut">0</span></div>
+      <div class="calc-grid" id="calcGrid">
+        <button class="clear" data-k="C">C</button>
+        <button data-k="back">\u232b</button>
+        <button data-k="%">%</button>
+        <button class="op" data-k="/">\u00f7</button>
+        <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+        <button class="op" data-k="*">\u00d7</button>
+        <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+        <button class="op" data-k="-">\u2212</button>
+        <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+        <button class="op" data-k="+">+</button>
+        <button data-k="0">0</button><button data-k=".">.</button>
+        <button class="eq" data-k="=" style="grid-column: span 2">=</button>
+      </div>`, { w: 280, h: 360, init(el) {
+        const grid = el.querySelector('#calcGrid');
+        const out = el.querySelector('#calcOut');
+        const expr = el.querySelector('#calcExpr');
+        let cur = '0', prev = null, op = null, fresh = true;
+        const show = () => { out.textContent = cur; expr.textContent = (prev !== null ? prev + ' ' + op : '\u00a0'); };
+        const apply = () => {
+          const a = parseFloat(prev), b = parseFloat(cur);
+          let r;
+          if (op === '+') r = a + b;
+          else if (op === '-') r = a - b;
+          else if (op === '*') r = a * b;
+          else if (op === '/') r = b === 0 ? NaN : a / b;
+          else r = b;
+          return isNaN(r) || !isFinite(r) ? 'Error' : String(Math.round(r * 1e10) / 1e10);
+        };
+        grid.addEventListener('click', e => {
+          const btn = e.target.closest('button');
+          if (!btn) return;
+          const k = btn.dataset.k;
+          if (k === 'C') { cur = '0'; prev = null; op = null; fresh = true; }
+          else if (k === 'back') { cur = cur.length > 1 ? cur.slice(0, -1) : '0'; if (cur === '-') cur = '0'; }
+          else if (k === '%') { cur = String(parseFloat(cur) / 100); }
+          else if (/[0-9]/.test(k)) {
+            if (fresh) { cur = k; fresh = false; }
+            else cur = cur === '0' ? k : cur + k;
+          }
+          else if (k === '.') {
+            if (fresh) { cur = '0.'; fresh = false; }
+            else if (!cur.includes('.')) cur += '.';
+          }
+          else if (k === '+' || k === '-' || k === '*' || k === '/') {
+            if (op !== null && !fresh) { cur = apply(); }
+            prev = cur; op = k; fresh = true;
+          }
+          else if (k === '=') {
+            if (op !== null) { cur = apply(); prev = null; op = null; fresh = true; }
+          }
+          show();
+        });
+        show();
+      } });
+  },
+
+  about() {
+    createWindow('about', 'About', `
+      <div class="about">
+        <svg class="about-logo" viewBox="0 0 58 58">
+          <rect x="2" y="2" width="54" height="54" rx="8" fill="#0a7a8a"/>
+          <rect x="2" y="2" width="54" height="54" rx="8" fill="none" stroke="#05414a" stroke-width="3"/>
+          <text x="29" y="40" text-anchor="middle" font-family="Tahoma, sans-serif" font-weight="bold" font-size="28" fill="#fff">M</text>
+          <circle cx="44" cy="16" r="5" fill="#ffcf4a"/>
+        </svg>
+        <div>
+          <h2>MiniOS 1.0</h2>
+          <div class="tag">Tiny retro desktop &middot; build 1205</div>
+          <table>
+            <tr><td>Processor</td><td>SubQ Core 86 @ 33 MHz</td></tr>
+            <tr><td>Memory</td><td>8 MB RAM</td></tr>
+            <tr><td>Display</td><td>VGA 640&times;480, 256 colors</td></tr>
+            <tr><td>Storage</td><td>2 MB floppy / 40 MB HDD</td></tr>
+            <tr><td>System date</td><td id="aboutDate"></td></tr>
+            <tr><td>License</td><td>Fictional demo, no warranty</td></tr>
+          </table>
+        </div>
+      </div>`, { w: 400, h: 260, init(el) { el.querySelector('#aboutDate').textContent = new Date().toDateString(); } });
+  },
+
+  trash() {
+    createWindow('trash', 'Trash', `
+      <div class="trash">
+        <svg class="trash-bin" viewBox="0 0 54 62">
+          <path d="M12 16 L15 56 H39 L42 16 Z" fill="#aab4bd" stroke="#5a646c" stroke-width="2"/>
+          <rect x="10" y="10" width="34" height="6" rx="2" fill="#7a848c" stroke="#5a646c" stroke-width="2"/>
+          <rect x="20" y="4" width="14" height="6" rx="2" fill="#7a848c" stroke="#5a646c" stroke-width="2"/>
+          <line x1="21" y1="24" x2="21" y2="48" stroke="#5a646c" stroke-width="2"/>
+          <line x1="27" y1="24" x2="27" y2="48" stroke="#5a646c" stroke-width="2"/>
+          <line x1="33" y1="24" x2="33" y2="48" stroke="#5a646c" stroke-width="2"/>
+        </svg>
+        <div>Trash is empty</div>
+        <button id="emptyTrash" disabled>Empty Trash</button>
+      </div>`, { w: 320, h: 240 });
+  },
+
+  shutdown() {
+    createWindow('shutdown', 'Shut Down', `
+      <div style="padding:6px">
+        <div class="field-label">This will close all windows.</div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:18px">
+          <button id="shutdownOk" style="padding:5px 18px">OK</button>
+          <button id="shutdownCancel" style="padding:5px 18px">Cancel</button>
+        </div>
+      </div>`, { w: 260, h: 140, init(el) {
+        el.querySelector('#shutdownCancel').addEventListener('click', () => el.querySelector('[data-act="close"]').click());
+        el.querySelector('#shutdownOk').addEventListener('click', () => {
+          document.getElementById('windows').innerHTML = '';
+          document.getElementById('taskItems').innerHTML = '';
+          Object.keys(wins).forEach(k => delete wins[k]);
+          const overlay = document.createElement('div');
+          overlay.style.cssText = 'position:fixed;inset:0;background:#000;color:#c8c8c8;display:flex;align-items:center;justify-content:center;font-family:Consolas,monospace;font-size:20px;z-index:2000';
+          overlay.textContent = 'It is now safe to turn off your computer.';
+          document.body.appendChild(overlay);
+        });
+      } });
+  }
+};
+
+/* ---------------- icon / start menu wiring ---------------- */
+const ICON_TITLES = { notes: 'Notes', calc: 'Calculator', about: 'About', trash: 'Trash', shutdown: 'Shut Down' };
+
+function openApp(app) {
+  if (APPS[app]) APPS[app]();
+  closeStartMenu();
+}
+
+document.querySelectorAll('.icon').forEach(ic => {
+  ic.addEventListener('click', () => {
+    document.querySelectorAll('.icon').forEach(o => o.classList.remove('selected'));
+    ic.classList.add('selected');
+  });
+  ic.addEventListener('dblclick', () => openApp(ic.dataset.app));
+  ic.addEventListener('keydown', e => { if (e.key === 'Enter') openApp(ic.dataset.app); });
+});
+
+const startBtn = document.getElementById('startBtn');
+const startMenu = document.getElementById('startMenu');
+function closeStartMenu() { startMenu.classList.remove('open'); startBtn.classList.remove('open'); }
+startBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  startMenu.classList.toggle('open');
+  startBtn.classList.toggle('open');
+});
+document.querySelectorAll('.sm-item').forEach(it => it.addEventListener('click', () => openApp(it.dataset.app)));
+document.addEventListener('click', e => {
+  if (!startMenu.contains(e.target) && e.target !== startBtn) closeStartMenu();
+});
+document.querySelectorAll('.icon').forEach(ic => ic.addEventListener('click', e => {
+  if (e.detail === 1) {
+    // single click also highlights, double click opens
+  }
+}));
+
+/* ---------------- debug hooks ---------------- */
+window.__dbg = {
+  wins,
+  openApp,
+  ICON_TITLES,
+  NOTES_KEY,
+  get bootVisible() { return !!document.getElementById('boot'); },
+  get windowCount() { return Object.keys(wins).length; }
+};
+})();
+</script>
+</body>
+</html>

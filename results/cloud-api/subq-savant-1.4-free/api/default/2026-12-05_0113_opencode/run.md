@@ -23,12 +23,12 @@
 | SVG-005 | _pending_ | | | artifacts/svg-005/ |
 | SVG-006 | _pending_ | | | artifacts/svg-006/ |
 | SVG-007 | _pending_ | | | artifacts/svg-007/ |
-| GAME-001 | _pending_ | | | artifacts/game-001/ |
-| GAME-002 | _pending_ | | | artifacts/game-002/ |
-| GAME-003 | _pending_ | | | artifacts/game-003/ |
-| GAME-004 | _pending_ | | | artifacts/game-004/ |
-| APP-001 | _pending_ | | | artifacts/app-001/ |
-| APP-002 | _pending_ | | | artifacts/app-002/ |
+| GAME-001 | PASS | 10/10 | Mario platformer; 1 fix after validation (enemies init) | artifacts/game-001/ |
+| GAME-002 | PASS | 10/10 | Dungeon 19x13, 3 keys, locked door, 2 enemies, timer | artifacts/game-002/ |
+| GAME-003 | PASS | 10/10 | Neon Arkanoid, 50 bricks, 3 brick types, pause/restart | artifacts/game-003/ |
+| GAME-004 | PASS | 10/10 | Astro Jumper, 4 platform types, procedural recycling, localStorage best | artifacts/game-004/ |
+| APP-001 | PASS | 10/10 | Pomodoro: presets, clamping 1-120, ring, title, beep, shortcuts | artifacts/app-001/ |
+| APP-002 | PASS | 12/12 | Retro OS: draggable windows, calculator, Notes localStorage; 1 fix | artifacts/app-002/ |
 | IF-001 | PASS | 8/8 | Valid JSON, exact schema, no extra prose | artifacts/if-001/ |
 | IF-002 | PASS | 10/10 | 5 paragraphs, 129 words, all 6 required words, 3rd para one sentence | artifacts/if-002/ |
 | IF-003 | PASS | 10/10 | Exact keys, 4-word headline, kebab slug, 2 sentences / 30 words body | artifacts/if-003/ |
