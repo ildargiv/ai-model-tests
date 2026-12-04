@@ -1,8 +1,4 @@
-﻿# Local run artifacts
-/results/*
-!/results/TEMPLATE.md
-
-# OS / editor
+﻿# OS / editor
 .DS_Store
 Thumbs.db
 *.tmp
@@ -14,3 +10,8 @@ __pycache__/
 
 # Blender backups
 *.blend1
+
+# Large local binaries (keep small artifacts like .md/.json/.svg/.py)
+*.blend
+*.gguf
+*.safetensors

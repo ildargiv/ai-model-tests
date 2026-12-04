@@ -70,7 +70,17 @@
 4. 원본 응답과 산출물을 저장합니다.
 5. 체크리스트로 점수: `PASS` / `PARTIAL` / `FAIL` + 짧은 메모.
 
-## flight-log에 결과 게시
+## 결과 게시
+
+### Option A — 이 저장소(모든 GPU / CPU / Mac)
+- 모두가 같은 GPU를 가진 것은 아닙니다. 여기에도 게시 가능: run 폴더 PR 또는 run.md + 산출물 Issue.
+- [results/](../results/) · [results/README.md](../results/README.md)
+
+### Option B — GPU flight-log(하드웨어가 일치할 때)
+- [ai-flight-log-v100](https://github.com/ildargiv/ai-flight-log-v100/tree/main/quality-tests) (Tesla V100 32 GB)
+- [ai-flight-log-v100-16gb](https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/quality-tests) (Tesla V100 16 GB)
+- [rtx3060-strata-tuning](https://github.com/ildargiv/rtx3060-strata-tuning/tree/main/quality-tests) (RTX 3060 12 GB)
+- [cmp90hx-strata-tuning](https://github.com/ildargiv/cmp90hx-strata-tuning/tree/main/quality-tests) (CMP 90HX 10 GB)
 
 성능 앵커와 섞지 말고 저널 항목(또는 별도 `kind: quality` / `agentic-quality` 항목)에 블록 추가:
 

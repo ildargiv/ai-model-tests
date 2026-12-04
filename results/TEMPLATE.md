@@ -1,23 +1,27 @@
 ﻿# Test run report template
 
+Save as: `results/<gpu-slug>/<model-slug>/<quant-slug>/<YYYY-MM-DD_HHMM>_<engine-or-runtime>/run.md`
+
 ## Meta
-- Date:
+- Date/time:
+- GPU/HW:
 - Model:
 - Quant/size:
 - Engine/runtime:
-- Settings (temp, top_p, seed, context):
-- Hardware (GPU/CPU/RAM):
-- Tester:
+- Context:
+- Settings (temp, top_p, top_k, seed, max_tokens):
+- Test suite: ai-model-tests (commit/version):
+- Tester (GitHub):
 
 ## Results
 
-| Test | Result | Score | Time/attempts | Artifact | Notes |
-|---|---|---:|---|---|---|
-| SVG-001 | PASS/PARTIAL/FAIL | 0/8 |  |  |  |
-| IF-001 | PASS/PARTIAL/FAIL | 0/8 |  |  |  |
-| GAME-001 | PASS/PARTIAL/FAIL | 0/10 |  |  |  |
+| Test | Result | Score | Notes | Artifact |
+|---|---|---:|---|---|
+| SVG-001 | PASS/PARTIAL/FAIL | 0/8 |  | artifacts/svg-001/ |
+| IF-001 | PASS/PARTIAL/FAIL | 0/8 |  | artifacts/if-001/ |
+| GAME-001 | PASS/PARTIAL/FAIL | 0/10 |  | artifacts/game-001/ |
 
-## Per-test details
+## Per-test details (optional but helpful)
 
 ### <TEST-ID>
 - Prompt: as in test file / modified (if modified, why)

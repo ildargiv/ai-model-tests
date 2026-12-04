@@ -70,7 +70,17 @@
 4. Sauvegardez la réponse brute et l'artefact.
 5. Évaluez avec la checklist : `PASS` / `PARTIAL` / `FAIL` + note courte.
 
-## Publier les résultats dans un flight log
+## Publier les résultats
+
+### Option A — Dans ce dépôt (tout GPU / CPU / Mac)
+- Tout le monde n'a pas le même GPU. Publiez ici : PR avec votre dossier de run ou Issue avec run.md + artefacts.
+- [results/](../results/) · [results/README.md](../results/README.md)
+
+### Option B — Dans un flight-log GPU (si le matériel correspond)
+- [ai-flight-log-v100](https://github.com/ildargiv/ai-flight-log-v100/tree/main/quality-tests) (Tesla V100 32 GB)
+- [ai-flight-log-v100-16gb](https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/quality-tests) (Tesla V100 16 GB)
+- [rtx3060-strata-tuning](https://github.com/ildargiv/rtx3060-strata-tuning/tree/main/quality-tests) (RTX 3060 12 GB)
+- [cmp90hx-strata-tuning](https://github.com/ildargiv/cmp90hx-strata-tuning/tree/main/quality-tests) (CMP 90HX 10 GB)
 
 Ajoutez un bloc dans une entrée de journal (ou une entrée séparée `kind: quality` / `agentic-quality`), sans mélanger avec les anchors de perf :
 

@@ -85,30 +85,36 @@ For CODE: save code and test run output.
 For BLENDER: save `.py`, `.blend`, rendered image, and run log.  
 For AGENT: save plan, JSON/commands, final artifact, and self-check.
 
-## How to publish results in a GPU flight-log journal
+## How to publish results
 
-Pick a GPU journal repo and publish your run there (PR preferred, Issue also ok):
+### Option A — In this repo (any GPU / CPU / Mac)
+Not everyone has the same GPU. You can publish results right here:
+
+- Folder: [
+esults/](results/) (structure by GPU -> model -> quant -> run)
+- Guide: [results/README.md](results/README.md)
+- Submit: PR with your run folder, or Issue with 
+un.md + artifacts
+
+### Option B — In a GPU flight-log journal (for matching hardware)
+If you use one of these cards, publish in the matching journal (keeps perf + quality together):
 
 - [ai-flight-log-v100](https://github.com/ildargiv/ai-flight-log-v100/tree/main/quality-tests) (Tesla V100 32 GB)
 - [ai-flight-log-v100-16gb](https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/quality-tests) (Tesla V100 16 GB)
 - [rtx3060-strata-tuning](https://github.com/ildargiv/rtx3060-strata-tuning/tree/main/quality-tests) (RTX 3060 12 GB)
 - [cmp90hx-strata-tuning](https://github.com/ildargiv/cmp90hx-strata-tuning/tree/main/quality-tests) (CMP 90HX 10 GB)
 
-Then add your run under quality-tests/results/<model>/<quant>/<run>/ and include a 
-un.md summary.
+Add a short summary block (without mixing with perf anchors):
 
-Add a block to a journal entry (or a separate `kind: quality` / `agentic-quality` entry), without mixing with perf anchors:
-
-```md
+`md
 ## Quality tests
 | Test | Result | Score | Notes | Artifact |
 |---|---|---:|---|---|
-| IF-003 | PASS | 10/10 | Exact JSON, all constraints met | results/.../if-003.json |
-| CODE-002 | PASS | 8/8 | All tests passed | results/.../code-002.py |
-| TOOL-001 | FAIL | 3/8 | Answered in text, no tool call | results/.../tool-001.txt |
-| SVG-007 | PASS | 12/12 | Full chain readable | results/.../svg-007.svg |
-| BLENDER-001 | PARTIAL | 9/12 | Missing liquid surface | results/.../blender-001/ |
-```
+| SVG-001 | PASS | 8/8 | All objects present | results/.../svg-001.svg |
+| GAME-001 | PARTIAL | 7/10 | No game-over screen | results/.../game-001.html |
+| IF-001 | PASS | 8/8 | Valid JSON, no extra text | results/.../if-001.json |
+| AGENT-004 | PASS | 11/12 | 3 photos, no-auto respected | results/.../agent-004/ |
+`
 
 Template: [results/TEMPLATE.md](results/TEMPLATE.md).
 

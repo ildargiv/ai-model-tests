@@ -70,7 +70,17 @@
 4. Сохраните сырой ответ и артефакт.
 5. Оцените по чеклисту: `PASS` / `PARTIAL` / `FAIL` + короткая заметка.
 
-## Как публиковать результаты в flight-log журнале
+## Как публиковать результаты
+
+### Option A — В этом репозитории (любая GPU / CPU / Mac)
+- Не у всех есть те же видеокарты. Можно публиковать сюда: PR с папкой прогона или Issue с run.md + артефактами.
+- [results/](../results/) · [results/README.md](../results/README.md)
+
+### Option B — В GPU flight-log журнале (если железо совпадает)
+- [ai-flight-log-v100](https://github.com/ildargiv/ai-flight-log-v100/tree/main/quality-tests) (Tesla V100 32 GB)
+- [ai-flight-log-v100-16gb](https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/quality-tests) (Tesla V100 16 GB)
+- [rtx3060-strata-tuning](https://github.com/ildargiv/rtx3060-strata-tuning/tree/main/quality-tests) (RTX 3060 12 GB)
+- [cmp90hx-strata-tuning](https://github.com/ildargiv/cmp90hx-strata-tuning/tree/main/quality-tests) (CMP 90HX 10 GB)
 
 Добавляйте блок в запись журнала (или отдельную запись `kind: quality` / `agentic-quality`), не смешивая с perf-якорем:
 

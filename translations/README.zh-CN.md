@@ -70,7 +70,17 @@
 4. 保存原始响应和产物。
 5. 按检查清单评分：`PASS` / `PARTIAL` / `FAIL` + 简短备注。
 
-## 如何在 flight-log 日志中发布结果
+## 如何发布结果
+
+### Option A — 在本仓库（任何 GPU / CPU / Mac）
+- 不是每个人都有相同 GPU。可以在这里发布：提交带运行文件夹的 PR，或带 run.md + 产物的 Issue。
+- [results/](../results/) · [results/README.md](../results/README.md)
+
+### Option B — 在 GPU flight-log 日志中（硬件匹配时）
+- [ai-flight-log-v100](https://github.com/ildargiv/ai-flight-log-v100/tree/main/quality-tests) (Tesla V100 32 GB)
+- [ai-flight-log-v100-16gb](https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/quality-tests) (Tesla V100 16 GB)
+- [rtx3060-strata-tuning](https://github.com/ildargiv/rtx3060-strata-tuning/tree/main/quality-tests) (RTX 3060 12 GB)
+- [cmp90hx-strata-tuning](https://github.com/ildargiv/cmp90hx-strata-tuning/tree/main/quality-tests) (CMP 90HX 10 GB)
 
 将结果块添加到日志条目（或单独的 `kind: quality` / `agentic-quality` 条目），不要与性能锚点混合：
 

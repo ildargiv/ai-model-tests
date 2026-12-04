@@ -70,7 +70,17 @@
 4. 生の応答と成果物を保存する。
 5. チェックリストで採点：`PASS` / `PARTIAL` / `FAIL` + 短いメモ。
 
-## flight-log への結果掲載
+## 結果の公開
+
+### Option A — このリポジトリ（任意のGPU / CPU / Mac）
+- 同じGPUを持つ人ばかりではありません。ここで公開できます：runフォルダのPR、またはrun.md+成果物のIssue。
+- [results/](../results/) · [results/README.md](../results/README.md)
+
+### Option B — GPU flight-log（ハードウェアが一致する場合）
+- [ai-flight-log-v100](https://github.com/ildargiv/ai-flight-log-v100/tree/main/quality-tests) (Tesla V100 32 GB)
+- [ai-flight-log-v100-16gb](https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/quality-tests) (Tesla V100 16 GB)
+- [rtx3060-strata-tuning](https://github.com/ildargiv/rtx3060-strata-tuning/tree/main/quality-tests) (RTX 3060 12 GB)
+- [cmp90hx-strata-tuning](https://github.com/ildargiv/cmp90hx-strata-tuning/tree/main/quality-tests) (CMP 90HX 10 GB)
 
 perf アンカーと混ぜず、ジャーナル項目（または別の `kind: quality` / `agentic-quality` 項目）にブロックを追加：
 
