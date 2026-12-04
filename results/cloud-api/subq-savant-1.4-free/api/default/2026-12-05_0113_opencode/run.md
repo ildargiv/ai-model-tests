@@ -43,7 +43,7 @@
 | AGENT-002 | _pending_ | | | artifacts/agent-002/ |
 | AGENT-003 | _pending_ | | | artifacts/agent-003/ |
 | AGENT-004 | _pending_ | | | artifacts/agent-004/ |
-| AGENT-005 | _pending_ | | | artifacts/agent-005/ |
+| AGENT-005 | PASS | 14/14 | Spasskaya Tower, Yoshkar-Ola 150 m; 16 buildings, offline preview, Blender .blend/GLB export | artifacts/agent-005/ |
 
 ## Run notes
 
