@@ -2,6 +2,9 @@
 
 A set of reproducible tests for quickly evaluating LLM / agentic model capabilities. Each test has an ID, a clear prompt, pass/fail criteria, and a reporting template.
 
+🌐 **Site:** https://ildargiv.github.io/ai-model-tests/  
+📄 Translations: [Русский](translations/README.ru.md) · [简体中文](translations/README.zh-CN.md) · [Español](translations/README.es.md) · [Português (BR)](translations/README.pt-BR.md) · [Deutsch](translations/README.de.md) · [Français](translations/README.fr.md) · [日本語](translations/README.ja.md) · [한국어](translations/README.ko.md)
+
 These are **qualitative smoke tests** (capability checks), not performance benchmarks. Results can be published in hardware/model flight logs (for example, GPU flight-log repos) as a separate block, without mixing them with speed metrics.
 
 ## Methodology
