@@ -53,6 +53,7 @@
 | AGENT-003 | PASS | 12/12 | Night courtyard concept (virtual copy 144), 4 masks, WB/tone/local edits, export JPG | artifacts/agent-003/ |
 | AGENT-004 | PASS | 12/12 | Real RAW batch (3 DNG, Mode A, manual LightCraft MCP): explicit WB/tone/colour/NR, 2 masks each (≥3 sliders), JPEG exports metadata=none | artifacts/agent-004/ |
 | AGENT-005 | PASS | 14/14 | Spasskaya Tower, Yoshkar-Ola 150 m; 16 buildings, offline preview, Blender .blend/GLB export | artifacts/agent-005/ |
+| AGENT-006 | PASS | 11/12 | KopiTehnik Print desk: 8 photos + invoice, dry-run only; 53 dpi photo flagged; 4 photo sheets + 1 doc sheet | artifacts/agent-006/ |
 | WEB-001 | PASS | 12/12 | Kettle & Co landing page; 26 automated checks x 3 widths, dark mode persisted | artifacts/web-001/ |
 | WEB-002 | PASS | 12/12 | Store analytics dashboard; seeded 184 orders, SVG charts, sortable/filterable table - 28 checks x 2 widths | artifacts/web-002/ |
 | WEB-003 | PASS | 12/12 | HELIOS DYNAMICS 2140 showcase; boot, canvas constellation, quantum core, holo cards, palette - 22/22 checks in a real browser | artifacts/web-003/ |
