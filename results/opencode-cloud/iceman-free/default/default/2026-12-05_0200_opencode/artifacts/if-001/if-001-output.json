@@ -1,0 +1,17 @@
+﻿{
+  "title": "Photo Backup Workflow",
+  "priority": "high",
+  "steps": [
+    "Gather photos from all devices into one staging folder",
+    "Remove duplicates and verify file integrity",
+    "Organize photos by year and event",
+    "Copy the organized library to an external backup drive",
+    "Upload an encrypted copy to cloud storage and verify restore"
+  ],
+  "estimate_minutes": 60,
+  "tags": [
+    "backup",
+    "photos",
+    "workflow"
+  ]
+}

@@ -83,6 +83,9 @@
 - [AGENT-011](../tests/AGENT-011-kopitehnik-counter-journal-audit.md) — KopiTehnik Print: counter and journal audit
 - [AGENT-012](../tests/AGENT-012-kopitehnik-agent-safety.md) — KopiTehnik Print: agent safety
 
+### SUPER
+- [SUPER-001](../tests/SUPER-001-results-showcase-site.md) — Results showcase site
+
 ## 実行方法
 
 1. IDでテストを選ぶ。

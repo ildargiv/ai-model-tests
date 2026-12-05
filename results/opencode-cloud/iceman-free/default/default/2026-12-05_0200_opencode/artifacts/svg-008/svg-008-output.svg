@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<defs>
+  <style>
+    .bg{fill:#f3efe6}
+    .l1{fill:#7a9e7e}
+    .l2{fill:#a8c3a0}
+    .stem{stroke:#6b8f71;stroke-width:2;fill:none}
+    .flower{fill:#d9a5a0;stroke:#b87c78;stroke-width:1}
+    .center{fill:#e8d38a}
+    .accent{fill:#557a78}
+  </style>
+  <!-- accent motif: small 4-petal diamond flower, centered in each quadrant -->
+  <g id="accent">
+    <circle cx="0" cy="0" r="3" class="center"/>
+    <ellipse cx="0" cy="-7" rx="3" ry="5" class="accent"/>
+    <ellipse cx="0" cy="7" rx="3" ry="5" class="accent"/>
+    <ellipse cx="-7" cy="0" rx="5" ry="3" class="accent"/>
+    <ellipse cx="7" cy="0" rx="5" ry="3" class="accent"/>
+  </g>
+  <!-- leaf motif -->
+  <g id="leaf">
+    <path d="M0 0 C10 -10 25 -10 35 0 C25 10 10 10 0 0 Z" class="l1"/>
+    <path d="M2 0 L28 0" stroke="#5f8564" stroke-width="1"/>
+  </g>
+  <!-- flower motif -->
+  <g id="flower">
+    <circle cx="0" cy="0" r="4" class="center"/>
+    <circle cx="0" cy="-9" r="5" class="flower"/>
+    <circle cx="8" cy="-3" r="5" class="flower"/>
+    <circle cx="5" cy="7" r="5" class="flower"/>
+    <circle cx="-5" cy="7" r="5" class="flower"/>
+    <circle cx="-8" cy="-3" r="5" class="flower"/>
+  </g>
+  <!-- bud motif -->
+  <g id="bud">
+    <ellipse cx="0" cy="0" rx="5" ry="8" class="l2"/>
+    <path d="M0 -8 L0 8" stroke="#6b8f71" stroke-width="1"/>
+  </g>
+</defs>
+<!-- background flat color -->
+<rect width="256" height="256" class="bg"/>
+
+<!-- Seamless edge-wrapping motifs: place same motif at opposite edges -->
+<!-- corner fans (appear at all 4 corners to tile seamlessly) -->
+<g id="corner-fans" fill="none" stroke="#8aa88d" stroke-width="2">
+  <path d="M0 0 Q20 10 30 30"/><path d="M0 0 Q10 20 30 30"/><path d="M0 0 Q30 5 40 20"/>
+</g>
+<use href="#corner-fans" transform="translate(256,0) scale(-1,1)"/>
+<use href="#corner-fans" transform="translate(0,256) scale(1,-1)"/>
+<use href="#corner-fans" transform="translate(256,256) scale(-1,-1)"/>
+
+<!-- edge-wrapping stems/leaves on top/bottom -->
+<g id="top-edge">
+  <path d="M64 0 C64 20 50 30 50 45" class="stem"/>
+  <use href="#leaf" transform="translate(50,30) rotate(120) scale(0.7)"/>
+  <path d="M192 0 C192 20 206 30 206 45" class="stem"/>
+  <use href="#leaf" transform="translate(206,30) rotate(60) scale(0.7)"/>
+</g>
+<use href="#top-edge"/>
+<g transform="translate(0,256)">
+  <path d="M64 0 C64 -20 50 -30 50 -45" class="stem"/>
+  <use href="#leaf" transform="translate(50,-30) rotate(-120) scale(0.7)"/>
+  <path d="M192 0 C192 -20 206 -30 206 -45" class="stem"/>
+  <use href="#leaf" transform="translate(206,-30) rotate(-60) scale(0.7)"/>
+</g>
+
+<!-- edge-wrapping left/right -->
+<g id="left-edge">
+  <path d="M0 128 C20 128 35 118 50 118" class="stem"/>
+  <use href="#bud" transform="translate(35,118) rotate(90)"/>
+</g>
+<use href="#left-edge"/>
+<g transform="translate(256,0) scale(-1,1)">
+  <path d="M0 128 C20 128 35 118 50 118" class="stem"/>
+  <use href="#bud" transform="translate(35,118) rotate(90)"/>
+</g>
+
+<!-- central symmetric composition (rotational/mirror symmetry) -->
+<!-- 6+ distinct motifs: leaf, flower, bud, accent, stem curve, berry cluster, fan corner -->
+<g id="center-motif">
+  <path d="M128 128 C128 90 100 80 90 60" class="stem"/>
+  <path d="M128 128 C128 90 156 80 166 60" class="stem"/>
+  <path d="M128 128 C128 166 100 176 90 196" class="stem"/>
+  <path d="M128 128 C128 166 156 176 166 196" class="stem"/>
+  <use href="#flower" transform="translate(90,58) scale(0.9)"/>
+  <use href="#flower" transform="translate(166,58) scale(0.9)"/>
+  <use href="#flower" transform="translate(90,198) scale(0.9) rotate(180)"/>
+  <use href="#flower" transform="translate(166,198) scale(0.9) rotate(180)"/>
+  <use href="#leaf" transform="translate(110,100) rotate(200) scale(0.8)"/>
+  <use href="#leaf" transform="translate(146,100) rotate(-20) scale(0.8)"/>
+  <use href="#leaf" transform="translate(110,156) rotate(160) scale(0.8)"/>
+  <use href="#leaf" transform="translate(146,156) rotate(20) scale(0.8)"/>
+  <!-- berry cluster (extra motif) -->
+  <circle cx="128" cy="128" r="5" fill="#b87c78"/>
+  <circle cx="122" cy="122" r="4" fill="#d9a5a0"/>
+  <circle cx="134" cy="122" r="4" fill="#d9a5a0"/>
+  <circle cx="122" cy="134" r="4" fill="#d9a5a0"/>
+  <circle cx="134" cy="134" r="4" fill="#d9a5a0"/>
+</g>
+<use href="#center-motif"/>
+
+<!-- small accent motif repeated exactly 4 times, centered in each quadrant -->
+<use href="#accent" transform="translate(64,64)"/>
+<use href="#accent" transform="translate(192,64)"/>
+<use href="#accent" transform="translate(64,192)"/>
+<use href="#accent" transform="translate(192,192)"/>
+</svg>

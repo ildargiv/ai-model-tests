@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="white"/>
+<text x="800" y="40" text-anchor="middle" font-size="28" font-family="Arial" fill="#333">Rube Goldberg Toast Machine</text>
+
+<!-- 1 Ball rolls down a ramp -->
+<g id="step1">
+  <line x1="60" y1="180" x2="260" y2="320" stroke="#8b5a2b" stroke-width="10" stroke-linecap="round"/>
+  <line x1="60" y1="180" x2="60" y2="330" stroke="#8b5a2b" stroke-width="6"/>
+  <line x1="260" y1="320" x2="260" y2="360" stroke="#8b5a2b" stroke-width="6"/>
+  <circle cx="110" cy="190" r="22" fill="#e74c3c" stroke="#b03a2e" stroke-width="3"/>
+  <text x="40" y="150" font-size="18" font-family="Arial" fill="#333">START</text>
+  <!-- arrow showing motion step 1 -->
+  <path d="M140 210 L210 260" stroke="#e74c3c" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="80" y="360" font-size="20" font-family="Arial" font-weight="bold">1</text>
+</g>
+
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+    <path d="M0,0 L0,6 L9,3 z" fill="#e74c3c" />
+  </marker>
+  <marker id="arrowb" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+    <path d="M0,0 L0,6 L9,3 z" fill="#3498db" />
+  </marker>
+</defs>
+
+<!-- 2 Ball hits row of 3 dominoes -->
+<g id="step2">
+  <line x1="260" y1="360" x2="430" y2="360" stroke="#aaa" stroke-width="4"/>
+  <!-- 3 dominoes -->
+  <rect x="300" y="290" width="18" height="70" rx="2" fill="#f1c40f" stroke="#b7950b" stroke-width="2"/>
+  <rect x="340" y="290" width="18" height="70" rx="2" fill="#f39c12" stroke="#b7950b" stroke-width="2" transform="rotate(10 349 360)"/>
+  <rect x="385" y="290" width="18" height="70" rx="2" fill="#e67e22" stroke="#b7950b" stroke-width="2" transform="rotate(20 394 360)"/>
+  <text x="330" y="400" font-size="20" font-family="Arial" font-weight="bold">2</text>
+</g>
+
+<!-- 3 Last domino pulls a string attached to a lever -->
+<g id="step3">
+  <!-- string -->
+  <path d="M410 320 C470 300 500 280 560 260" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="5 3"/>
+  <!-- lever pivot -->
+  <polygon points="560,360 620,360 590,330" fill="#888" stroke="#555" stroke-width="2"/>
+  <line x1="520" y1="260" x2="680" y2="320" stroke="#8b5a2b" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="590" cy="330" r="6" fill="#555"/>
+  <text x="540" y="400" font-size="20" font-family="Arial" font-weight="bold">3</text>
+</g>
+
+<!-- 4 Lever tips a bucket of water -->
+<g id="step4">
+  <!-- bucket -->
+  <g transform="translate(700,250) rotate(20)">
+    <path d="M0 0 L15 60 L65 60 L80 0 Z" fill="#bdc3c7" stroke="#7f8c8d" stroke-width="3"/>
+    <path d="M10 10 L20 50 L60 50 L70 10 Z" fill="#3498db" opacity="0.6"/>
+    <path d="M20 -5 Q40 -25 60 -5" fill="none" stroke="#7f8c8d" stroke-width="3"/>
+  </g>
+  <!-- water pouring -->
+  <path d="M740 320 C760 360 780 390 800 420" fill="none" stroke="#3498db" stroke-width="5" marker-end="url(#arrowb)"/>
+  <path d="M750 325 C770 365 790 395 810 425" fill="none" stroke="#85c1e9" stroke-width="3"/>
+  <!-- arrow for step 4 -->
+  <path d="M760 300 L790 360" stroke="#e74c3c" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="720" y="420" font-size="20" font-family="Arial" font-weight="bold">4</text>
+</g>
+
+<!-- 5 Water pours into cup on seesaw platform -->
+<g id="step5">
+  <!-- seesaw base -->
+  <polygon points="900,560 960,560 930,520" fill="#888" stroke="#555" stroke-width="2"/>
+  <!-- seesaw plank -->
+  <line x1="800" y1="500" x2="1060" y2="460" stroke="#8b5a2b" stroke-width="10" stroke-linecap="round"/>
+  <!-- cup on left side of seesaw -->
+  <path d="M820 470 L830 500 L870 500 L880 470 Z" fill="#ecf0f1" stroke="#7f8c8d" stroke-width="2"/>
+  <path d="M835 475 L840 495 L860 495 L865 475 Z" fill="#3498db" opacity="0.6"/>
+  <!-- water arrow into cup (step 5) -->
+  <path d="M820 420 L845 465" stroke="#e74c3c" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="860" y="560" font-size="20" font-family="Arial" font-weight="bold">5</text>
+</g>
+
+<!-- 6 Seesaw tilts and lifts a small hammer on the other side -->
+<g id="step6">
+  <!-- hammer on right side lifted -->
+  <g transform="translate(1040,420) rotate(-20)">
+    <rect x="0" y="0" width="16" height="70" fill="#d4a574" stroke="#8b5a2b" stroke-width="2"/>
+    <rect x="-15" y="-20" width="46" height="28" rx="3" fill="#7f8c8d" stroke="#555" stroke-width="2"/>
+  </g>
+  <!-- arrow showing lift (step 6) -->
+  <path d="M1010 500 L1050 430" stroke="#e74c3c" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="1000" y="560" font-size="20" font-family="Arial" font-weight="bold">6</text>
+</g>
+
+<!-- 7 Hammer hits a button on a toaster -->
+<g id="step7">
+  <!-- toaster -->
+  <rect x="1180" y="480" width="160" height="100" rx="15" fill="#e0e0e0" stroke="#999" stroke-width="3"/>
+  <rect x="1220" y="450" width="80" height="30" rx="4" fill="#d0d0d0" stroke="#999" stroke-width="2"/>
+  <!-- slots -->
+  <rect x="1240" y="455" width="10" height="25" rx="2" fill="#555"/>
+  <rect x="1270" y="455" width="10" height="25" rx="2" fill="#555"/>
+  <!-- button on toaster -->
+  <rect x="1165" y="520" width="25" height="18" rx="4" fill="#e74c3c" stroke="#b03a2e" stroke-width="2"/>
+  <text x="1200" y="620" font-size="20" font-family="Arial" font-weight="bold">7</text>
+  <!-- impact line -->
+  <path d="M1120 450 L1165 520" stroke="#e74c3c" stroke-width="2" stroke-dasharray="4 3"/>
+</g>
+
+<!-- 8 Toast pops up from toaster -->
+<g id="step8">
+  <!-- toast slice popping up -->
+  <g transform="translate(1260,360)">
+    <path d="M0 80 L0 30 Q0 0 30 0 L70 0 Q100 0 100 30 L100 80 Z" fill="#f5deb3" stroke="#d2a86a" stroke-width="3"/>
+    <path d="M15 70 L15 35 Q15 15 35 15 L65 15 Q85 15 85 35 L85 70 Z" fill="#ffe8a0" stroke="#e6c96a" stroke-width="1"/>
+  </g>
+  <!-- motion arrow step 8 -->
+  <path d="M1310 470 L1310 420" stroke="#e74c3c" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="1400" y="400" font-size="18" font-family="Arial" fill="#333">TOAST!</text>
+  <text x="1370" y="620" font-size="20" font-family="Arial" font-weight="bold">8</text>
+</g>
+
+<!-- ground line -->
+<line x1="40" y1="640" x2="1560" y2="640" stroke="#ccc" stroke-width="2"/>
+</svg>

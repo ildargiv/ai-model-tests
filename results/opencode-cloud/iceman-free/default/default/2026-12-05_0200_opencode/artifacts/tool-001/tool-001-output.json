@@ -1,0 +1,7 @@
+﻿{
+  "tool": "get_weather",
+  "arguments": {
+    "city": "Tokyo",
+    "units": "fahrenheit"
+  }
+}

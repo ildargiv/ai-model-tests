@@ -99,7 +99,10 @@ index_block = """### SVG
 - [AGENT-009](../tests/AGENT-009-kopitehnik-multi-photo-sheet.md) — KopiTehnik Print: multi-photo sheet layout
 - [AGENT-010](../tests/AGENT-010-kopitehnik-export-pipeline.md) — KopiTehnik Print: export pipeline
 - [AGENT-011](../tests/AGENT-011-kopitehnik-counter-journal-audit.md) — KopiTehnik Print: counter and journal audit
-- [AGENT-012](../tests/AGENT-012-kopitehnik-agent-safety.md) — KopiTehnik Print: agent safety"""
+- [AGENT-012](../tests/AGENT-012-kopitehnik-agent-safety.md) — KopiTehnik Print: agent safety
+
+### SUPER
+- [SUPER-001](../tests/SUPER-001-results-showcase-site.md) — Results showcase site"""
 
 for code, name, fname in langs:
     d = data[code]

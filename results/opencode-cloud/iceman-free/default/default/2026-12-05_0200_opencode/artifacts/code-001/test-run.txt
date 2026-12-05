@@ -1,0 +1,13 @@
+﻿==CASE1==
+name,sales
+Bob,30
+Cara,20
+
+==CASE2 missing args==
+EXIT:0
+STDERR: ERROR: missing arguments
+
+==CASE3 missing file==
+EXIT:0
+STDERR: ERROR: file not found
+

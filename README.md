@@ -26,6 +26,7 @@ See [METHODOLOGY.md](METHODOLOGY.md) for test design rules, scoring, required me
 | `TOOL-###` | Tool-call discipline | Correct tool selection, arguments, JSON-only call format |
 | `BLENDER-###` | Blender 3D (bpy script) | Complex 3D scene construction, materials, lights, animation, reproducibility |
 | `AGENT-###` | Agentic tasks (tools/skills) | Doctrine following, planning, reproducibility, tool use |
+| `SUPER-###` | Integration showcase (static site) | Turning a run folder into a results site (gallery, playable, reports) |
 
 IDs are permanent. If a test changes in meaning, create a new ID and mark the old one as `deprecated`.
 
@@ -90,6 +91,9 @@ IDs are permanent. If a test changes in meaning, create a new ID and mark the ol
 - [AGENT-010](tests/AGENT-010-kopitehnik-export-pipeline.md) — KopiTehnik Print: export pipeline and output folders
 - [AGENT-011](tests/AGENT-011-kopitehnik-counter-journal-audit.md) — KopiTehnik Print: print counter and journal audit
 - [AGENT-012](tests/AGENT-012-kopitehnik-agent-safety.md) — KopiTehnik Print: agent safety and permissions
+
+### SUPER
+- [SUPER-001](tests/SUPER-001-results-showcase-site.md) — Test results showcase site (the "super site"): turn a run folder into a results site
 
 ## How to run
 

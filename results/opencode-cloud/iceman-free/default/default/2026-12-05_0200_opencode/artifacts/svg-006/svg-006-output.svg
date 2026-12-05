@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+<defs>
+  <filter id="paper" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#f3e2b8" surfaceScale="2" result="light">
+      <feDistantLight azimuth="45" elevation="60"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>
+</defs>
+<!-- parchment background with torn edge -->
+<g filter="url(#paper)">
+  <path d="M40 40 L1160 30 L1170 60 L1150 120 L1175 200 L1150 350 L1170 500 L1150 650 L1165 740 L1120 770 L900 760 L700 775 L500 760 L300 775 L120 760 L45 740 L30 600 L50 450 L30 300 L50 150 L35 80 Z" fill="#f3e2b8" stroke="#c9b07a" stroke-width="3"/>
+</g>
+<!-- latitude/longitude tick marks on map border -->
+<g stroke="#8b6a4b" stroke-width="2" fill="#8b6a4b" font-size="12" font-family="serif">
+  <!-- top ticks -->
+  <line x1="200" y1="50" x2="200" y2="70"/><text x="195" y="85">62°W</text>
+  <line x1="400" y1="50" x2="400" y2="70"/><text x="395" y="85">60°W</text>
+  <line x1="600" y1="50" x2="600" y2="70"/><text x="595" y="85">58°W</text>
+  <line x1="800" y1="50" x2="800" y2="70"/><text x="795" y="85">56°W</text>
+  <line x1="1000" y1="50" x2="1000" y2="70"/><text x="995" y="85">54°W</text>
+  <!-- left ticks -->
+  <line x1="60" y1="150" x2="80" y2="150"/><text x="20" y="155">20°N</text>
+  <line x1="60" y1="300" x2="80" y2="300"/><text x="20" y="305">18°N</text>
+  <line x1="60" y1="450" x2="80" y2="450"/><text x="20" y="455">16°N</text>
+  <line x1="60" y1="600" x2="80" y2="600"/><text x="20" y="605">14°N</text>
+</g>
+<!-- island outline -->
+<path d="M250 200 C350 150 550 140 700 180 C850 220 950 320 930 450 C910 580 780 650 600 660 C420 670 280 620 220 520 C170 430 170 280 250 200 Z" fill="#efe3b0" stroke="#8b6a4b" stroke-width="4"/>
+<!-- water shading -->
+<path d="M80 500 C150 520 180 560 150 620 C130 660 100 700 140 730" fill="none" stroke="#9bb7c9" stroke-width="2"/>
+<!-- river -->
+<path d="M520 180 C500 260 540 320 520 400 C500 480 540 560 560 660" fill="none" stroke="#9bb7c9" stroke-width="18" stroke-linecap="round"/>
+<path d="M520 180 C500 260 540 320 520 400 C500 480 540 560 560 660" fill="none" stroke="#b9d7e6" stroke-width="10" stroke-linecap="round"/>
+<!-- small bridge over river -->
+<g id="bridge">
+  <rect x="470" y="380" width="100" height="18" fill="#b08a5a" stroke="#7a5a2a" stroke-width="2"/>
+  <line x1="475" y1="380" x2="475" y2="410" stroke="#7a5a2a" stroke-width="3"/>
+  <line x1="565" y1="380" x2="565" y2="410" stroke="#7a5a2a" stroke-width="3"/>
+  <line x1="490" y1="380" x2="490" y2="365" stroke="#7a5a2a" stroke-width="2"/>
+  <line x1="550" y1="380" x2="550" y2="365" stroke="#7a5a2a" stroke-width="2"/>
+  <line x1="490" y1="365" x2="550" y2="365" stroke="#7a5a2a" stroke-width="2"/>
+</g>
+<!-- mountain with small cave -->
+<g id="mountain">
+  <path d="M700 260 L820 470 L580 470 Z" fill="#b8a88a" stroke="#7a6a52" stroke-width="3"/>
+  <path d="M700 260 L745 340 L655 340 Z" fill="#e8dcc8"/>
+  <!-- small cave -->
+  <path d="M760 470 A35 30 0 0 1 830 470 Z" fill="#4a3a2a" stroke="#3a2a1a" stroke-width="2"/>
+</g>
+<!-- palm tree with 3 coconuts -->
+<g id="palm">
+  <path d="M330 520 C350 450 360 400 380 340" fill="none" stroke="#8b6a4b" stroke-width="14" stroke-linecap="round"/>
+  <path d="M380 340 L320 300" stroke="#6a8f3a" stroke-width="6"/>
+  <path d="M380 340 L360 280" stroke="#6a8f3a" stroke-width="6"/>
+  <path d="M380 340 L420 290" stroke="#6a8f3a" stroke-width="6"/>
+  <path d="M380 340 L450 320" stroke="#6a8f3a" stroke-width="6"/>
+  <path d="M380 340 L330 360" stroke="#6a8f3a" stroke-width="6"/>
+  <ellipse cx="315" cy="300" rx="35" ry="10" fill="#7aa84a" transform="rotate(-25 315 300)"/>
+  <ellipse cx="355" cy="280" rx="35" ry="10" fill="#6a9a3a" transform="rotate(-70 355 280)"/>
+  <ellipse cx="420" cy="290" rx="35" ry="10" fill="#7aa84a" transform="rotate(25 420 290)"/>
+  <ellipse cx="445" cy="320" rx="30" ry="10" fill="#6a9a3a" transform="rotate(10 445 320)"/>
+  <ellipse cx="330" cy="355" rx="28" ry="10" fill="#7aa84a" transform="rotate(30 330 355)"/>
+  <!-- 3 coconuts -->
+  <circle cx="370" cy="350" r="10" fill="#7a5a2a" stroke="#5a3a1a" stroke-width="2"/>
+  <circle cx="390" cy="355" r="10" fill="#6d4f24" stroke="#5a3a1a" stroke-width="2"/>
+  <circle cx="382" cy="338" r="10" fill="#8b6a3a" stroke="#5a3a1a" stroke-width="2"/>
+</g>
+<!-- skull-shaped rock -->
+<g id="skull-rock">
+  <ellipse cx="300" cy="430" rx="35" ry="30" fill="#d8d0c0" stroke="#8b8378" stroke-width="3"/>
+  <circle cx="288" cy="425" r="7" fill="#5a4a3a"/>
+  <circle cx="312" cy="425" r="7" fill="#5a4a3a"/>
+  <path d="M298 445 L302 438 L306 445 Z" fill="#5a4a3a"/>
+  <rect x="285" y="452" width="30" height="12" rx="2" fill="#d8d0c0" stroke="#8b8378" stroke-width="2"/>
+  <line x1="292" y1="452" x2="292" y2="464" stroke="#8b8378" stroke-width="2"/>
+  <line x1="300" y1="452" x2="300" y2="464" stroke="#8b8378" stroke-width="2"/>
+  <line x1="308" y1="452" x2="308" y2="464" stroke="#8b8378" stroke-width="2"/>
+</g>
+<!-- sailboat -->
+<g id="sailboat">
+  <path d="M120 620 L170 620 L160 650 L130 650 Z" fill="#8b5a3a" stroke="#5a3a1a" stroke-width="2"/>
+  <line x1="145" y1="620" x2="145" y2="560" stroke="#5a3a1a" stroke-width="3"/>
+  <path d="M145 565 L145 615 L185 615 Z" fill="#f2ead8" stroke="#8b8378" stroke-width="2"/>
+</g>
+<!-- dotted red path from sailboat to red X -->
+<path d="M170 610 C220 580 240 560 280 540 C340 510 420 500 480 440 C500 420 500 400 520 390 C560 370 620 380 680 360 C740 340 780 330 820 360" fill="none" stroke="#b0302a" stroke-width="4" stroke-dasharray="10 8"/>
+<!-- red X -->
+<g id="red-x">
+  <line x1="805" y1="345" x2="845" y2="385" stroke="#c0392b" stroke-width="8" stroke-linecap="round"/>
+  <line x1="845" y1="345" x2="805" y2="385" stroke="#c0392b" stroke-width="8" stroke-linecap="round"/>
+</g>
+<!-- footprints along part of path -->
+<g fill="#8b6a4b" opacity="0.7">
+  <ellipse cx="620" cy="395" rx="5" ry="8" transform="rotate(-20 620 395)"/>
+  <ellipse cx="640" cy="385" rx="5" ry="8" transform="rotate(10 640 385)"/>
+  <ellipse cx="660" cy="390" rx="5" ry="8" transform="rotate(-15 660 390)"/>
+  <ellipse cx="680" cy="380" rx="5" ry="8" transform="rotate(10 680 380)"/>
+  <ellipse cx="700" cy="385" rx="5" ry="8" transform="rotate(-10 700 385)"/>
+  <ellipse cx="720" cy="375" rx="5" ry="8" transform="rotate(15 720 375)"/>
+</g>
+<!-- compass rose in top-right corner with N/E/S/W -->
+<g id="compass" transform="translate(1040,150)">
+  <circle cx="0" cy="0" r="55" fill="none" stroke="#8b6a4b" stroke-width="2"/>
+  <circle cx="0" cy="0" r="5" fill="#8b6a4b"/>
+  <polygon points="0,-45 -10,-10 0,-18 10,-10" fill="#b0302a"/>
+  <polygon points="0,45 -10,10 0,18 10,10" fill="#d8d0c0" stroke="#8b6a4b" stroke-width="1"/>
+  <polygon points="-45,0 -10,-10 -18,0 -10,10" fill="#d8d0c0" stroke="#8b6a4b" stroke-width="1"/>
+  <polygon points="45,0 10,-10 18,0 10,10" fill="#d8d0c0" stroke="#8b6a4b" stroke-width="1"/>
+  <text x="0" y="-62" text-anchor="middle" font-size="20" font-family="serif" fill="#8b6a4b" font-weight="bold">N</text>
+  <text x="0" y="80" text-anchor="middle" font-size="20" font-family="serif" fill="#8b6a4b">S</text>
+  <text x="70" y="6" text-anchor="middle" font-size="20" font-family="serif" fill="#8b6a4b">E</text>
+  <text x="-70" y="6" text-anchor="middle" font-size="20" font-family="serif" fill="#8b6a4b">W</text>
+</g>
+<!-- sea monster tentacle in the water -->
+<g id="tentacle" stroke="#6a8f6a" stroke-width="10" fill="none" stroke-linecap="round">
+  <path d="M980 700 C960 650 990 620 970 580 C950 540 980 520 960 490"/>
+  <path d="M960 520 C940 525 930 510 935 495" stroke-width="6"/>
+  <path d="M970 560 C990 565 1000 550 995 535" stroke-width="6"/>
+  <path d="M965 610 C945 615 935 600 940 585" stroke-width="6"/>
+</g>
+<!-- danger snake near the cave (symbol, no text) -->
+<g id="snake">
+  <path d="M730 500 C750 490 760 510 780 500 C800 490 810 510 830 500" fill="none" stroke="#7a6a2a" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="835" cy="498" r="5" fill="#7a6a2a"/>
+  <path d="M838 496 L846 492 M838 500 L846 504" stroke="#b0302a" stroke-width="1.5"/>
+  <circle cx="833" cy="496" r="1" fill="#222"/>
+</g>
+<!-- scale bar labeled "100 paces" -->
+<g id="scale" transform="translate(150,730)">
+  <rect x="0" y="0" width="60" height="10" fill="#8b6a4b"/>
+  <rect x="60" y="0" width="60" height="10" fill="#efe3b0" stroke="#8b6a4b" stroke-width="1"/>
+  <rect x="120" y="0" width="60" height="10" fill="#8b6a4b"/>
+  <rect x="0" y="0" width="180" height="10" fill="none" stroke="#8b6a4b" stroke-width="2"/>
+  <text x="90" y="30" text-anchor="middle" font-size="16" font-family="serif" fill="#5a3a1a">100 paces</text>
+</g>
+</svg>

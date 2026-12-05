@@ -1,0 +1,2 @@
+﻿python code-002-solution.py => ok
+EXIT:0
