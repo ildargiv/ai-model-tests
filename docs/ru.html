@@ -1,10 +1,85 @@
+<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Model Tests — качественные smoke-тесты для LLM</title>
   <meta name="description" content="Публичный набор воспроизводимых smoke-тестов для оценки возможностей LLM и агентных моделей. Это не бенчмарк скорости: репозиторий проверяет, что модель реально умеет делать.">
+  <meta name="keywords" content="LLM evaluation, AI model tests, agentic models, smoke tests, AI benchmark, SVG generation, game generation, web generation, tool calling, Blender bpy, LightCraft, local LLM, model comparison">
+  <meta name="author" content="ildargiv">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#070a0f">
+  <link rel="canonical" href="https://ildargiv.github.io/ai-model-tests/ru.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="og-image.png">
+  <link rel="alternate" hreflang="en" href="https://ildargiv.github.io/ai-model-tests/">
+  <link rel="alternate" hreflang="ru" href="https://ildargiv.github.io/ai-model-tests/ru.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://ildargiv.github.io/ai-model-tests/zh-cn.html">
+  <link rel="alternate" hreflang="es" href="https://ildargiv.github.io/ai-model-tests/es.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://ildargiv.github.io/ai-model-tests/pt-br.html">
+  <link rel="alternate" hreflang="de" href="https://ildargiv.github.io/ai-model-tests/de.html">
+  <link rel="alternate" hreflang="fr" href="https://ildargiv.github.io/ai-model-tests/fr.html">
+  <link rel="alternate" hreflang="ja" href="https://ildargiv.github.io/ai-model-tests/ja.html">
+  <link rel="alternate" hreflang="ko" href="https://ildargiv.github.io/ai-model-tests/ko.html">
+  <link rel="alternate" hreflang="x-default" href="https://ildargiv.github.io/ai-model-tests/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI Model Tests">
+  <meta property="og:title" content="AI Model Tests — качественные smoke-тесты для LLM">
+  <meta property="og:description" content="Публичный набор воспроизводимых smoke-тестов для оценки возможностей LLM и агентных моделей. Это не бенчмарк скорости: репозиторий проверяет, что модель реально умеет делать.">
+  <meta property="og:url" content="https://ildargiv.github.io/ai-model-tests/ru.html">
+  <meta property="og:image" content="https://ildargiv.github.io/ai-model-tests/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Model Tests — качественные smoke-тесты для LLM">
+  <meta name="twitter:description" content="Публичный набор воспроизводимых smoke-тестов для оценки возможностей LLM и агентных моделей. Это не бенчмарк скорости: репозиторий проверяет, что модель реально умеет делать.">
+  <meta name="twitter:image" content="https://ildargiv.github.io/ai-model-tests/og-image.png">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt for AI agents">
   <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://ildargiv.github.io/ai-model-tests/#website",
+      "url": "https://ildargiv.github.io/ai-model-tests/",
+      "name": "AI Model Tests",
+      "alternateName": "ai-model-tests",
+      "description": "Публичный набор воспроизводимых smoke-тестов для оценки возможностей LLM и агентных моделей. Это не бенчмарк скорости: репозиторий проверяет, что модель реально умеет делать.",
+      "inLanguage": "ru",
+      "publisher": {
+        "@type": "Organization",
+        "name": "ildargiv",
+        "url": "https://github.com/ildargiv"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "AI Model Tests",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "description": "Публичный набор воспроизводимых smoke-тестов для оценки возможностей LLM и агентных моделей. Это не бенчмарк скорости: репозиторий проверяет, что модель реально умеет делать.",
+      "url": "https://ildargiv.github.io/ai-model-tests/ru.html",
+      "codeRepository": "https://github.com/ildargiv/ai-model-tests",
+      "license": "https://opensource.org/license/mit",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}</script>
 </head>
 <body>
   <div class="wrap">
@@ -14,15 +89,15 @@
           <span class="logo">AI</span>
           <h1><span>AI Model Tests</span></h1>
         </div>
-        <nav class="lang" aria-label="Language"><a href="index.html">English</a>
-<span class="active">Русский</span>
-<a href="zh-cn.html">简体中文</a>
-<a href="es.html">Español</a>
-<a href="pt-br.html">Português (BR)</a>
-<a href="de.html">Deutsch</a>
-<a href="fr.html">Français</a>
-<a href="ja.html">日本語</a>
-<a href="ko.html">한국어</a></nav>
+        <nav class="lang" aria-label="Language"><a href="index.html" hreflang="en" lang="en">English</a>
+<span class="active" lang="ru" aria-current="page">Русский</span>
+<a href="zh-cn.html" hreflang="zh-CN" lang="zh-CN">简体中文</a>
+<a href="es.html" hreflang="es" lang="es">Español</a>
+<a href="pt-br.html" hreflang="pt-BR" lang="pt-BR">Português (BR)</a>
+<a href="de.html" hreflang="de" lang="de">Deutsch</a>
+<a href="fr.html" hreflang="fr" lang="fr">Français</a>
+<a href="ja.html" hreflang="ja" lang="ja">日本語</a>
+<a href="ko.html" hreflang="ko" lang="ko">한국어</a></nav>
       </div>
     </header>
 
@@ -144,7 +219,7 @@
 
     <div class="footer">
       <div>Сделано для практической оценки локальных моделей. Канонический контент — на английском; переводы даны для удобства.</div>
-      <div class="links"><a href="https://github.com/ildargiv/ai-model-tests">GitHub</a><a href="style.css">CSS</a><span>&copy; ai-model-tests</span></div>
+      <div class="links"><a href="https://github.com/ildargiv/ai-model-tests">GitHub</a><a href="llms.txt">llms.txt</a><a href="sitemap.xml">Sitemap</a><span>&copy; ai-model-tests</span></div>
     </div>
   </div>
 </body>

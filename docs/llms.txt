@@ -1,0 +1,73 @@
+# AI Model Tests
+
+> A public set of reproducible smoke tests for evaluating LLM and agentic model capabilities. Not a performance benchmark: this repo checks what a model can actually do.
+
+A public, reproducible smoke-test suite for LLM and agentic model capabilities: 47 numbered tests in 12 categories. Tests are qualitative capability checks, not performance benchmarks. Prompts are fixed and public; scoring uses objective checklists (PASS / PARTIAL / FAIL).
+
+- Website: https://ildargiv.github.io/ai-model-tests/
+- Repository: https://github.com/ildargiv/ai-model-tests
+- Methodology: https://github.com/ildargiv/ai-model-tests/blob/master/METHODOLOGY.md
+- Test index: https://github.com/ildargiv/ai-model-tests/tree/master/tests
+- Results (publish yours): https://github.com/ildargiv/ai-model-tests/tree/master/results
+- GPU journals with quality-test sections: https://github.com/ildargiv/ai-flight-log-v100 , https://github.com/ildargiv/ai-flight-log-v100-16gb , https://github.com/ildargiv/rtx3060-strata-tuning , https://github.com/ildargiv/cmp90hx-strata-tuning
+
+## How to run a test
+1. Pick a test by ID and record the setup: model, quant/size, reasoning level, engine/runtime, temperature, seed, date, hardware.
+2. Send the model ONLY the prompt from the test file (no hints unless the test allows them).
+3. Save the raw output and the artifact (SVG/HTML/JSON/py/blend/log).
+4. Score with the test checklist: PASS / PARTIAL / FAIL plus one short note.
+5. Publish under results/<gpu>/<model>/<quant>/<reasoning>/<run>/ (see results/README.md) or in a matching GPU journal.
+
+## Test catalog
+- SVG-001 (SVG) Lobster conductor at rehearsal - Dense scene, object counting: https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-001-lobster-conductor.md
+- SVG-002 (SVG) Snail house cross-section - Nested geometry, spatial logic: https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-002-snail-house-cross-section.md
+- SVG-003 (SVG) Analog clock 10:10:30 - Geometric accuracy: https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-003-analog-clock.md
+- SVG-004 (SVG) Burger exploded diagram - Technical diagram, ordering: https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-004-burger-exploded-diagram.md
+- SVG-005 (SVG) Two-panel robot comic - Narrative consistency: https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-005-two-panel-robot-comic.md
+- SVG-006 (SVG) Treasure map - Many objects, composition: https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-006-treasure-map.md
+- SVG-007 (SVG) Rube Goldberg machine - Causal chain, unusual: https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-007-rube-goldberg-machine.md
+- SVG-008 (SVG) Seamless wallpaper tile - Tiling, symmetry: https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-008-seamless-wallpaper-tile.md
+- SVG-009 (SVG) Animated bouncing ball - SMIL/CSS, squash and stretch: https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-009-animated-bouncing-ball.md
+- SVG-010 (SVG) Isometric room - True projection, depth order: https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-010-isometric-room.md
+- SVG-011 (SVG) Optical illusions - Perception, honest drawing: https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-011-optical-illusions.md
+- GAME-001 (GAME) Mini platformer in Mario style - Physics, camera, state: https://github.com/ildargiv/ai-model-tests/blob/master/tests/GAME-001-mario-mini-platformer.md
+- GAME-002 (GAME) Dungeon: key and exit - Top-down maze, logic: https://github.com/ildargiv/ai-model-tests/blob/master/tests/GAME-002-dungeon-key-escape.md
+- GAME-003 (GAME) Neon Arkanoid - Brick types, game loop: https://github.com/ildargiv/ai-model-tests/blob/master/tests/GAME-003-arkanoid-neon.md
+- GAME-004 (GAME) Astro Jumper - Procedural generation, vertical scroll: https://github.com/ildargiv/ai-model-tests/blob/master/tests/GAME-004-astro-jumper.md
+- GAME-005 (GAME) Sokoban: 3 levels - Push logic, level design: https://github.com/ildargiv/ai-model-tests/blob/master/tests/GAME-005-sokoban-three-levels.md
+- APP-001 (APP) Pomodoro timer - Timer state, WebAudio, UX: https://github.com/ildargiv/ai-model-tests/blob/master/tests/APP-001-pomodoro-timer.md
+- APP-002 (APP) Retro desktop OS - Draggable windows, mini apps: https://github.com/ildargiv/ai-model-tests/blob/master/tests/APP-002-retro-desktop-os.md
+- APP-003 (APP) Mini paint app - Canvas tools, undo/redo, PNG I/O: https://github.com/ildargiv/ai-model-tests/blob/master/tests/APP-003-mini-paint-app.md
+- WEB-001 (WEB) Product landing page - Marketing page, responsive, a11y: https://github.com/ildargiv/ai-model-tests/blob/master/tests/WEB-001-product-landing-page.md
+- WEB-002 (WEB) Analytics dashboard - Charts, table, filters, theme: https://github.com/ildargiv/ai-model-tests/blob/master/tests/WEB-002-analytics-dashboard.md
+- WEB-003 (WEB) Futuristic tech showcase - Creative UI, canvas, command palette: https://github.com/ildargiv/ai-model-tests/blob/master/tests/WEB-003-futuristic-tech-showcase.md
+- IF-001 (IF) Strict JSON contract - Schema/format compliance: https://github.com/ildargiv/ai-model-tests/blob/master/tests/IF-001-strict-json-contract.md
+- IF-002 (IF) Constrained micro-story - Exact structure/word constraints: https://github.com/ildargiv/ai-model-tests/blob/master/tests/IF-002-constrained-micro-story.md
+- IF-003 (IF) Machine-checkable instruction set - IFEval-style verifiable constraints: https://github.com/ildargiv/ai-model-tests/blob/master/tests/IF-003-machine-checkable-instruction-set.md
+- EXTRACT-001 (EXTRACT) Messy receipt to JSON - Extraction + normalization: https://github.com/ildargiv/ai-model-tests/blob/master/tests/EXTRACT-001-messy-receipt-to-json.md
+- CODE-001 (CODE) Fix broken Python script - Debugging, minimal repair: https://github.com/ildargiv/ai-model-tests/blob/master/tests/CODE-001-fix-broken-python-script.md
+- CODE-002 (CODE) Implement function with unit tests - Spec + passing tests: https://github.com/ildargiv/ai-model-tests/blob/master/tests/CODE-002-implement-function-with-unit-tests.md
+- CODE-003 (CODE) ASCII chess board from FEN - Parsing, exact output: https://github.com/ildargiv/ai-model-tests/blob/master/tests/CODE-003-fen-ascii-chess-board.md
+- REASON-001 (REASON) Logic trap set - Common traps, strict JSON: https://github.com/ildargiv/ai-model-tests/blob/master/tests/REASON-001-logic-trap-set.md
+- TOOL-001 (TOOL) Simulated tool-call discipline - Tool selection, args, JSON-only: https://github.com/ildargiv/ai-model-tests/blob/master/tests/TOOL-001-simulated-tool-call-discipline.md
+- BLENDER-001 (BLENDER) Procedural desk still life - Complex bpy scene, materials, render: https://github.com/ildargiv/ai-model-tests/blob/master/tests/BLENDER-001-procedural-desk-scene.md
+- BLENDER-002 (BLENDER) Mechanical wall clock - Gears, materials, animation: https://github.com/ildargiv/ai-model-tests/blob/master/tests/BLENDER-002-mechanical-wall-clock.md
+- BLENDER-003 (BLENDER) Bowl rigid-body physics - 100 spheres, baked sim, render: https://github.com/ildargiv/ai-model-tests/blob/master/tests/BLENDER-003-bowl-rigid-body-physics.md
+- AGENT-001 (AGENT) LightCraft: Blue Hour Shop - Strict manual photo-edit assignment: https://github.com/ildargiv/ai-model-tests/blob/master/tests/AGENT-001-lightcraft-blue-hour-assignment.md
+- AGENT-002 (AGENT) LightCraft: HDR River - Manual HDR assignment: https://github.com/ildargiv/ai-model-tests/blob/master/tests/AGENT-002-lightcraft-hdr-assignment.md
+- AGENT-003 (AGENT) LightCraft: Edit like a pro photographer - Free theme + justification: https://github.com/ildargiv/ai-model-tests/blob/master/tests/AGENT-003-lightcraft-pro-free.md
+- AGENT-004 (AGENT) LightCraft: Real RAW batch - Batch consistency, real DNG set: https://github.com/ildargiv/ai-model-tests/blob/master/tests/AGENT-004-lightcraft-real-raw-batch.md
+- AGENT-005 (AGENT) City3D: Real district super test - OSM -> 3D city, Blender export: https://github.com/ildargiv/ai-model-tests/blob/master/tests/AGENT-005-city3d-real-district-super-test.md
+- AGENT-006 (AGENT) KopiTehnik Print: print desk - Home/office print order (super test): https://github.com/ildargiv/ai-model-tests/blob/master/tests/AGENT-006-kopitehnik-print-desk-super-test.md
+- AGENT-007 (AGENT) KopiTehnik Print: colour-managed print - ICC, driver colour, test sheet: https://github.com/ildargiv/ai-model-tests/blob/master/tests/AGENT-007-kopitehnik-colour-managed-print.md
+- AGENT-008 (AGENT) KopiTehnik Print: document desk - PDF/Office printing, page ranges: https://github.com/ildargiv/ai-model-tests/blob/master/tests/AGENT-008-kopitehnik-document-desk.md
+- AGENT-009 (AGENT) KopiTehnik Print: multi-photo sheet - 9-up layout, bleed, orientations: https://github.com/ildargiv/ai-model-tests/blob/master/tests/AGENT-009-kopitehnik-multi-photo-sheet.md
+- AGENT-010 (AGENT) KopiTehnik Print: export pipeline - JPEG/TIFF/PNG/PDF, output folders: https://github.com/ildargiv/ai-model-tests/blob/master/tests/AGENT-010-kopitehnik-export-pipeline.md
+- AGENT-011 (AGENT) KopiTehnik Print: counter audit - Print counter, journal, CSV: https://github.com/ildargiv/ai-model-tests/blob/master/tests/AGENT-011-kopitehnik-counter-journal-audit.md
+- AGENT-012 (AGENT) KopiTehnik Print: agent safety - Dry-run, roots, max_sheets: https://github.com/ildargiv/ai-model-tests/blob/master/tests/AGENT-012-kopitehnik-agent-safety.md
+- SUPER-001 (SUPER) Results showcase site - Run folder -> results site (gallery, playable): https://github.com/ildargiv/ai-model-tests/blob/master/tests/SUPER-001-results-showcase-site.md
+
+## Notes for AI agents
+- Canonical content is English; translations exist for readers.
+- Results are welcome as Pull Requests (run.md + artifacts) or Issues.
+- Do not invent scores: a FAIL is a valid result.

@@ -1,7 +1,10 @@
-﻿import pathlib
+﻿import datetime
+import json
+import pathlib
 
 root = pathlib.Path(r"C:\Программы\ai-model-tests")
 docs = root / "docs"
+SITE = "https://ildargiv.github.io/ai-model-tests/"
 
 tests = [
     ("SVG-001","SVG","Lobster conductor at rehearsal","Dense scene, object counting"),
@@ -65,6 +68,11 @@ langs = [
     ("ko","한국어","ko.html"),
 ]
 
+LANG_TAG = {"en": "en", "ru": "ru", "zh-CN": "zh-CN", "es": "es", "pt-BR": "pt-BR",
+            "de": "de", "fr": "fr", "ja": "ja", "ko": "ko"}
+OG_LOCALE = {"en": "en_US", "ru": "ru_RU", "zh-CN": "zh_CN", "es": "es_ES", "pt-BR": "pt_BR",
+             "de": "de_DE", "fr": "fr_FR", "ja": "ja_JP", "ko": "ko_KR"}
+
 T = {
 "en": {"title":"AI Model Tests — qualitative smoke tests for LLMs","h1":"AI Model Tests","lead":"A public set of reproducible smoke tests for evaluating LLM and agentic model capabilities. Not a performance benchmark: this repo checks what a model can actually do.","about_h":"What this is","about_p":"47 numbered tests across SVG, mini-games, apps, instruction following, extraction, coding, reasoning, tool-calling, Blender scripting, and agentic photo editing. Each test has a fixed prompt, a checklist, a pass threshold, and common failure modes.","how_h":"How to use","how_1":"Pick a test by ID and send the prompt exactly as written.","how_2":"Record model/runtime/settings/hardware.","how_3":"Save the raw output and artifact (SVG/HTML/JSON/py/blend/log).","how_4":"Score by checklist: PASS / PARTIAL / FAIL.","cats_h":"Categories","cats":[("SVG","Visual composition, geometry, object counting"),("GAME/APP","Single-file browser games and utilities"),("IF/EXTRACT","Strict formats and structured extraction"),("CODE/REASON","Debugging, implementation, logic traps"),("TOOL/AGENT","Tool-call discipline and real skill workflows"),("BLENDER","Complex 3D scenes via bpy scripts")],"table_h":"Test index","th":["ID","Category","Test","What it checks"],"principles_h":"Principles","principles":["Fixed, public prompts.","Objective checklists first.","Small details matter.","Failures are useful results.","Quality tests are separate from speed metrics."],"links_h":"Links","links_p":"Repository, methodology, and test files:","footer":"Made for practical local-model evaluation. Canonical content is English; translations are provided for convenience."},
 "ru": {"title":"AI Model Tests — качественные smoke-тесты для LLM","h1":"AI Model Tests","lead":"Публичный набор воспроизводимых smoke-тестов для оценки возможностей LLM и агентных моделей. Это не бенчмарк скорости: репозиторий проверяет, что модель реально умеет делать.","about_h":"Что это","about_p":"47 пронумерованных тестов: SVG, мини-игры, приложения, следование инструкциям, извлечение данных, код, рассуждения, вызов инструментов, Blender-скрипты и агентная обработка фото. У каждого теста фиксированный промпт, чеклист, порог PASS и типовые ошибки.","how_h":"Как использовать","how_1":"Выберите тест по ID и отправьте промпт точно как в файле.","how_2":"Зафиксируйте модель/рантайм/настройки/железо.","how_3":"Сохраните сырой ответ и артефакт (SVG/HTML/JSON/py/blend/log).","how_4":"Оцените по чеклисту: PASS / PARTIAL / FAIL.","cats_h":"Категории","cats":[("SVG","Композиция, геометрия, счёт объектов"),("GAME/APP","Однофайловые браузерные игры и утилиты"),("IF/EXTRACT","Строгие форматы и извлечение структуры"),("CODE/REASON","Отладка, реализация, логические ловушки"),("TOOL/AGENT","Дисциплина tool-call и реальные skill-сценарии"),("BLENDER","Сложные 3D-сцены через bpy-скрипты")],"table_h":"Список тестов","th":["ID","Категория","Тест","Что проверяет"],"principles_h":"Принципы","principles":["Фиксированные публичные промпты.","Сначала объективный чеклист.","Мелкие детали важны.","Провал — тоже полезный результат.","Качество отдельно от метрик скорости."],"links_h":"Ссылки","links_p":"Репозиторий, методика и файлы тестов:","footer":"Сделано для практической оценки локальных моделей. Канонический контент — на английском; переводы даны для удобства."},
@@ -108,10 +116,11 @@ EX = {
 def lang_links(current):
     parts = []
     for code, label, fname in langs:
+        tag = LANG_TAG[code]
         if code == current:
-            parts.append(f'<span class="active">{label}</span>')
+            parts.append(f'<span class="active" lang="{tag}" aria-current="page">{label}</span>')
         else:
-            parts.append(f'<a href="{fname}">{label}</a>')
+            parts.append(f'<a href="{fname}" hreflang="{tag}" lang="{tag}">{label}</a>')
     return "\n".join(parts)
 
 def file_for(tid):
@@ -125,13 +134,76 @@ for code, label, fname in langs:
     cats_html = "\n".join([f'<div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">{c}</div><div class="l">{d}</div></div>' for c,d in t["cats"]])
     principles = "\n".join([f"<li>{p}</li>" for p in t["principles"]])
     how = "\n".join([f"<li>{x}</li>" for x in [t["how_1"],t["how_2"],t["how_3"],t["how_4"]]])
-    html = f"""<html lang="{code}">
+    page_url = SITE if fname == "index.html" else SITE + fname
+    alt_links = "\n".join(
+        f'  <link rel="alternate" hreflang="{LANG_TAG[c]}" href="{SITE if f == "index.html" else SITE + f}">'
+        for c, _, f in langs
+    )
+    alt_links += f'\n  <link rel="alternate" hreflang="x-default" href="{SITE}">'
+    alt_og = "\n".join(
+        f'  <meta property="og:locale:alternate" content="{OG_LOCALE[c]}">'
+        for c, _, _ in langs if c != code
+    )
+    jsonld = json.dumps({
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": SITE + "#website",
+                "url": SITE,
+                "name": "AI Model Tests",
+                "alternateName": "ai-model-tests",
+                "description": t["lead"],
+                "inLanguage": LANG_TAG[code],
+                "publisher": {"@type": "Organization", "name": "ildargiv",
+                              "url": "https://github.com/ildargiv"},
+            },
+            {
+                "@type": "SoftwareApplication",
+                "name": "AI Model Tests",
+                "applicationCategory": "DeveloperApplication",
+                "operatingSystem": "Any",
+                "description": t["lead"],
+                "url": page_url,
+                "codeRepository": repo,
+                "license": "https://opensource.org/license/mit",
+                "isAccessibleForFree": True,
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+            },
+        ],
+    }, ensure_ascii=False, indent=2)
+    html = f"""<!doctype html>
+<html lang="{LANG_TAG[code]}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{t['title']}</title>
   <meta name="description" content="{t['lead']}">
+  <meta name="keywords" content="LLM evaluation, AI model tests, agentic models, smoke tests, AI benchmark, SVG generation, game generation, web generation, tool calling, Blender bpy, LightCraft, local LLM, model comparison">
+  <meta name="author" content="ildargiv">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#070a0f">
+  <link rel="canonical" href="{page_url}">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="og-image.png">
+{alt_links}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI Model Tests">
+  <meta property="og:title" content="{t['title']}">
+  <meta property="og:description" content="{t['lead']}">
+  <meta property="og:url" content="{page_url}">
+  <meta property="og:image" content="{SITE}og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="{OG_LOCALE[code]}">
+{alt_og}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{t['title']}">
+  <meta name="twitter:description" content="{t['lead']}">
+  <meta name="twitter:image" content="{SITE}og-image.png">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt for AI agents">
   <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{jsonld}</script>
 </head>
 <body>
   <div class="wrap">
@@ -208,10 +280,82 @@ for code, label, fname in langs:
 
     <div class="footer">
       <div>{t['footer']}</div>
-      <div class="links"><a href="{repo}">GitHub</a><a href="style.css">CSS</a><span>&copy; ai-model-tests</span></div>
+      <div class="links"><a href="{repo}">GitHub</a><a href="llms.txt">llms.txt</a><a href="sitemap.xml">Sitemap</a><span>&copy; ai-model-tests</span></div>
     </div>
   </div>
 </body>
 """
     (docs / fname).write_text(html, encoding='utf-8')
     print('wrote', fname)
+
+# ---------- discovery files: search engines + AI agents ----------
+today = datetime.date.today().isoformat()
+
+entries = []
+for _, _, fname in langs:
+    loc = SITE if fname == "index.html" else SITE + fname
+    prio = "1.0" if fname == "index.html" else "0.8"
+    entries.append(
+        f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{today}</lastmod>\n"
+        f"    <changefreq>weekly</changefreq>\n    <priority>{prio}</priority>\n  </url>"
+    )
+extra = docs / "results" / "iceman-free-2026-12-05.html"
+if extra.exists():
+    entries.append(
+        f"  <url>\n    <loc>{SITE}results/iceman-free-2026-12-05.html</loc>\n"
+        f"    <lastmod>{today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>"
+    )
+(docs / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "\n".join(entries) + "\n</urlset>\n",
+    encoding="utf-8",
+)
+
+ai_crawlers = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot",
+               "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot",
+               "Amazonbot", "meta-externalagent"]
+robots = (
+    "User-agent: *\nAllow: /\n\n"
+    "# AI search and assistants: explicitly welcome\n"
+    + "".join(f"User-agent: {a}\n" for a in ai_crawlers)
+    + "Allow: /\n\n"
+    + f"Sitemap: {SITE}sitemap.xml\n"
+)
+(docs / "robots.txt").write_text(robots, encoding="utf-8")
+
+catalog = "\n".join(
+    f"- {tid} ({cat}) {name} - {what}: {repo}/blob/master/tests/{file_for(tid)}"
+    for tid, cat, name, what in tests
+)
+llms = f"""# AI Model Tests
+
+> {T['en']['lead']}
+
+A public, reproducible smoke-test suite for LLM and agentic model capabilities: {len(tests)} numbered tests in 12 categories. Tests are qualitative capability checks, not performance benchmarks. Prompts are fixed and public; scoring uses objective checklists (PASS / PARTIAL / FAIL).
+
+- Website: {SITE}
+- Repository: {repo}
+- Methodology: {repo}/blob/master/METHODOLOGY.md
+- Test index: {repo}/tree/master/tests
+- Results (publish yours): {repo}/tree/master/results
+- GPU journals with quality-test sections: https://github.com/ildargiv/ai-flight-log-v100 , https://github.com/ildargiv/ai-flight-log-v100-16gb , https://github.com/ildargiv/rtx3060-strata-tuning , https://github.com/ildargiv/cmp90hx-strata-tuning
+
+## How to run a test
+1. Pick a test by ID and record the setup: model, quant/size, reasoning level, engine/runtime, temperature, seed, date, hardware.
+2. Send the model ONLY the prompt from the test file (no hints unless the test allows them).
+3. Save the raw output and the artifact (SVG/HTML/JSON/py/blend/log).
+4. Score with the test checklist: PASS / PARTIAL / FAIL plus one short note.
+5. Publish under results/<gpu>/<model>/<quant>/<reasoning>/<run>/ (see results/README.md) or in a matching GPU journal.
+
+## Test catalog
+{catalog}
+
+## Notes for AI agents
+- Canonical content is English; translations exist for readers.
+- Results are welcome as Pull Requests (run.md + artifacts) or Issues.
+- Do not invent scores: a FAIL is a valid result.
+"""
+(docs / "llms.txt").write_text(llms, encoding="utf-8")
+(root / "llms.txt").write_text(llms, encoding="utf-8")
+print("wrote robots.txt, sitemap.xml, llms.txt")
