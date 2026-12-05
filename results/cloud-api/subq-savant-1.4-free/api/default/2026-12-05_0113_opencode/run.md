@@ -55,6 +55,7 @@
 | AGENT-005 | PASS | 14/14 | Spasskaya Tower, Yoshkar-Ola 150 m; 16 buildings, offline preview, Blender .blend/GLB export | artifacts/agent-005/ |
 | WEB-001 | PASS | 12/12 | Kettle & Co landing page; 26 automated checks x 3 widths, dark mode persisted | artifacts/web-001/ |
 | WEB-002 | PASS | 12/12 | Store analytics dashboard; seeded 184 orders, SVG charts, sortable/filterable table - 28 checks x 2 widths | artifacts/web-002/ |
+| WEB-003 | PASS | 12/12 | HELIOS DYNAMICS 2140 showcase; boot, canvas constellation, quantum core, holo cards, palette - 22/22 checks in a real browser | artifacts/web-003/ |
 
 ## Run notes
 
