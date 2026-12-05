@@ -23,3 +23,10 @@
 - No real print sent (dry-run only).
 - Human should verify on paper: borderless margins/crop, skin/neutral tones, shadow lift, no over-saturation, printer ICC/ICM not double-corrected.
 - Status: **PARTIAL** (core manual edit + layout + dry-run done; ICC/driver/preflight/test-sheet/counter blocked by MCP surface).
+
+## CLI agent follow-up (solved gaps)
+Used photo_crop.py agent (v1.2) with PHOTOCROP_AGENT_DRYRUN=1.
+- list_icc_profiles: 75 profiles listed (Epson/RGB/CMYK). Selected SP1400 1410 Epson PGPP (RGB) via set_color_profile on=true intent=relative bpc=true embed=true.
+- driver_capabilities: papers/bins/media types/resolutions/copies returned.
+- preflight: reports profile_on + warning to disable driver color management (Epson "No Color Adjustment"); also flags low-res photo. 
+- Remaining: dd_edge_test command not present in this CLI build; print counter/journal not exposed.

@@ -94,3 +94,17 @@
 - Done automatically by tool: sheet composition/render, PDF info, dry-run calculation.
 - Not used (forbidden/not requested): auto/enhance/auto_levels/auto_crop/smart frame/auto WB.
 - Human should confirm before real printing: face framing on 03, accept low-res on 06, accept 2-per-sheet physical layout for 10x15 on A4, confirm printer/paper/profile.
+
+## 12) CLI agent follow-up (solved gaps)
+Used photo_crop.py agent (v1.2) with PHOTOCROP_AGENT_DRYRUN=1.
+- open_folder loaded 8 photos.
+- set_format 10x15, set_mode crop, set_print_options A4/multi/borderless (margin 0).
+- Manual crop for off-center face: set_crop photo=2 cx=0.64 cy=0.50 scale=0.75 (no auto crop).
+- Manual dark fix in agent: set_adjust photo=3 bright=35 gamma=1.4 contrast=10 sat=5.
+- Best photo copies: set_copies photo=7 copies=2.
+- plan_print: 8 sheets; photo_dpi reported (06 = 100 dpi).
+- preflight: **ready=false**, error low_resolution_critical for 06_portrait_lowres.jpg (<100 dpi). Warning reported honestly.
+- ender_sheet index=0 rendered sheet preview.
+- print dry_run=true allow_low_res=true: dry-run confirmed, sheets_to_print=8, low-res warning still reported. No real job sent.
+
+Remaining limits: physical 10x15 on A4 gives 2-3 per sheet (not 4); print counter GUI/journal not exposed by CLI.
