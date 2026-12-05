@@ -48,7 +48,7 @@
 | TOOL-001 | PASS | 8/8 | get_weather(Tokyo, fahrenheit), no extra args | artifacts/tool-001/ |
 | BLENDER-001 | PASS | 12/12 | Desk still life; headless Cycles CPU render; .blend verified | artifacts/blender-001/ |
 | BLENDER-002 | PASS | 12/12 | Mechanical clock 10:10:30, meshing gears, 240-frame animation | artifacts/blender-002/ |
-| AGENT-001 | PASS | 12/12 | Blue hour shop (virtual copy 142), manual LightCraft MCP; warm interior/cool exterior masks, WB/temp, export JPG | artifacts/agent-001/ |
+| AGENT-001 | PASS | 12/12 | Fixed RAW source IMG_20261115_003357 (copy 160), manual LightCraft; top-gradient + warm-glow masks, explicit grading, export JPG | artifacts/agent-001/ |
 | AGENT-002 | PASS | 10/10 | HDR river (virtual copy 143), manual HDR + masks + SDR/HDR exports (gain-map JPG) | artifacts/agent-002/ |
 | AGENT-003 | PASS | 12/12 | Night courtyard concept (virtual copy 144), 4 masks, WB/tone/local edits, export JPG | artifacts/agent-003/ |
 | AGENT-004 | PASS | 12/12 | Real RAW batch (3 DNG, Mode A, manual LightCraft MCP): explicit WB/tone/colour/NR, 2 masks each (≥3 sliders), JPEG exports metadata=none | artifacts/agent-004/ |

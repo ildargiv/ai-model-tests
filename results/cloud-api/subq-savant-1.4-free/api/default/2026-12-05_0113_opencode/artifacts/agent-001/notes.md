@@ -1,40 +1,49 @@
-# AGENT-001 — Notes (scored)
+# AGENT-001 - LightCraft Blue Hour assignment (fixed RAW source) - Notes (scored)
 
 ## Run facts
-- Test: AGENT-001 LightCraft Blue Hour Shop (strict assignment), v1, 12-point checklist
-- Skill: `lightcraft-manual-skill` @ commit `0e1891812e3dc0b5a86e607e5f93f2a493c78bc9`
-- Tool: LightCraft 0.22.0 via MCP, connect mode (623 commands)
-- Source: `examples/02-blue-hour/original.dng` → library photo 97 → **virtual copy 142** (neutral reset; originals untouched)
-- Attempts: **1** (single-attempt policy). One preview render was used for quantitative validation; no edits were rolled back or retried.
-- Artifacts: `plan.md`, `develop.json`, `commands.md`, `self-check.md`, `preview.jpg`, `export.jpg` (1600×1198, JPEG q92, metadata none, 678 143 bytes), `source-142.jpg`, `crop-*.jpg`, `tools/analyze.py`.
+- Test: AGENT-001, v1, 12-point checklist, updated source rule (commit `502cd8f`).
+- Source (fixed by the test): `C:\Users\User\Desktop\Honor r200\Новая папка\ТЕСТ\IMG_20261115_003357.dng` (library 148) -> **virtual copy 160**.
+- Skill: `lightcraft-manual-skill` @ `0e18918`; tool: LightCraft 0.22.0 via CLI/control.
+- Attempts: 1 + one recorded retry after validation (`retry.md`).
+- This replaces the earlier run on `examples/02-blue-hour`, which does not follow the current source rule.
 
-## Quantitative validation (preview vs source, same 1600 px render)
-| Metric | Source | Edit | Comment |
-|---|---|---|---|
-| luma mean | 0.252 | 0.305 | lifted, still blue-hour dark |
-| luma p99 | 0.796 | 0.871 | highlights extended without clipping |
-| highlight clip % | 0.06 | 0.41 | negligible; shop window not blown |
-| shadow clip % | 0.71 | 2.16 | small deep-shadow crush, acceptable |
-| saturation mean | 0.228 | 0.343 | richer colour |
-| sky region rgb | 0.29,0.28,0.34 | 0.34,0.30,0.40 | brighter and bluer |
-| shop region rgb | 0.32,0.30,0.28 | 0.42,0.36,0.33 | warmer glow |
+## Edit summary
+- WB explicit **3500 K / +4** (as shot was 3439 K / +8).
+- Light: exposure **+1.3**, contrast **+10**, highlights **-45**, shadows **+50**, whites **+10**, blacks **-2**.
+- Colour grading: shadows hue **220** sat **12** (cool), highlights hue **40** sat **10** (warm), blending 55.
+- Detail: sharpen **55**, nrLuminance **30**, nrColor **35**.
+- Mask 1 `Top gradient (ceiling / window)`: linear start (0.5, 0.45) -> end (0.5, 0.0); temp **-8**, exposure **-0.2**, highlights **-25**, saturation **+6**.
+- Mask 2 `Warm glow`: radial centre (0.5, 0.55), rx 0.45, ry 0.35, feather 60; exposure **+0.35**, temp **+10**, shadows **+20**, clarity **+8**.
+- Crop: explicitly skipped (full frame).
+- Export: JPEG, long edge 1600, q90, metadata none (`export.jpg`); preview 640/q85 (`preview-after.jpg`).
 
-## Checklist score
-(1) skill read + no forbidden ✓ · (2) explicit WB ✓ · (3) manual global tone ✓ ·
-(4) sky gradient mask geometry ✓ · (5) sky ≥3 sliders (4) ✓ · (6) shop mask geometry ✓ ·
-(7) shop ≥3 sliders (4) ✓ · (8) grading shadows cool/highlights warm ✓ ·
-(9) sharpening + NR ✓ · (10) crop/straighten explicit ✓ · (11) export recipe ✓ ·
-(12) reproducible deliverables ✓
+## Quantitative validation (640 px, before -> after)
+| Metric | Before | After |
+|---|---|---|
+| luma mean | 22.5 | 38.8 |
+| p1 / p99 | 1 / 71 | 1 / 110 |
+| highlight clip % | 0.00 | 0.00 |
+| shadow clip % | 10.74 | 6.66 |
+| saturation % | 46.1 | 49.5 |
 
-**Score: 12/12 → PASS** (threshold: PASS 11–12)
+## Checklist (12 points)
+- [x] (1) Current skill read; commit recorded; no forbidden auto command/action used
+- [x] (2) WB is explicit numbers (3500 K / +4), not Auto
+- [x] (3) Global tone/exposure adjusted manually
+- [x] (4) Gradient mask for the top area with explicit geometry
+- [x] (5) Top mask has 4 local adjustments
+- [x] (6) Second mask targets the warm glow with explicit radial geometry
+- [x] (7) Second mask has 4 local adjustments
+- [x] (8) Colour grading explicit: shadows cool (220/12), highlights warm (40/10)
+- [x] (9) Sharpening + noise reduction with explicit values
+- [x] (10) Crop/straighten explicitly skipped
+- [x] (11) Export recipe: JPEG, 1600 px, q90, metadata none
+- [x] (12) Reproducible: plan.md + develop.json + commands.md + self-check
 
-## Failure modes
-None of the listed failure modes occurred: no auto command, WB is numeric, both masks have explicit
-geometry and ≥3 sliders, JSON/commands/self-check delivered.
+## Score: 12/12
+## Verdict: PASS
 
-## Observations / quirks
-- `mask.add` ignores shape params (observed for linear and radial) → geometry must be fixed with
-  `mask.update {id, shape}`. Recorded in `commands.md`.
-- Raw pipeline already applies default sharpening (amount 40) and colour NR (25); the final values
-  (45/15/28) are deliberate increments, not blind additions.
-- `render_preview` is SDR only; no HDR claim is made for this SDR-style edit.
+## Self-check
+- Commands used: `library.select`, `mask.add`, `mask.update`, `mask.adjust`, `develop.set`, `develop.get`, `app.export`, and `develop.reset` as setup. No `develop.auto`, auto WB, `crop.autoStraighten`, `geometry.upright`, spot finders, `lensBlur.findSubject`, `preset.apply`, `aiDefringe`, `develop.sync/autoSync` or `develop.matchExposure`.
+- The retry is recorded, not hidden: after validation the shadow clipping had worsened (10.7% -> 16.1%), so exposure/shadows/blacks/highlights were corrected once (now 6.7%).
+- Subjective look (night mood, warmth) is the model's own judgement and deserves human review.
