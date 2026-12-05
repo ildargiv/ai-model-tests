@@ -1,31 +1,45 @@
-# AGENT-002 — Notes (scored)
+# AGENT-002 - LightCraft HDR assignment (fixed RAW source) - Notes (scored)
 
 ## Run facts
-- Test: AGENT-002 LightCraft HDR River, v1, 10-point checklist
-- Skill: `lightcraft-manual-skill` @ commit `0e1891812e3dc0b5a86e607e5f93f2a493c78bc9`
-- Tool: LightCraft 0.22.0 via MCP, connect mode
-- Source: `examples/01-river-hdr/original.dng` → library photo 90 → **virtual copy 143** (neutral; originals untouched)
-- Attempts: **1** (single-attempt policy). One preview render for quantitative validation; no edits rolled back or retried.
-- Artifacts: `plan.md`, `develop.json`, `commands.md`, `self-check.md`, `preview.jpg`, `export-hdr-gainmap.jpg` (4080×3056, 5 187 805 B), `export-sdr.jpg` (4080×3056, 4 626 574 B), `source-143.jpg`
+- Test: AGENT-002, v1, 10-point checklist, updated source rule (commit `502cd8f`).
+- Source (fixed by the test): `C:\Users\User\Desktop\Honor r200\Новая папка\ТЕСТ\IMG_20261115_162848.dng` (library 155) -> **virtual copy 161**.
+- Skill: `lightcraft-manual-skill` @ `0e18918`; tool: LightCraft 0.22.0 (CLI/control).
+- Attempts: 1 edit pass + recorded tool retries (commands.md). The edit values were set once; retries fixed export parameters.
+- Replaces the earlier run on `examples/01-river-hdr`.
 
-## Checklist score
-(1) skill read + HDR enabled + maxEv ✓ · (2) sdrWhites/maxEv/sdrBrightness manual ✓ ·
-(3) sky gradient geometry ✓ · (4) sky ≥3 sliders (5) ✓ · (5) foreground ≥3 sliders (5) ✓ ·
-(6) water natural + explicit vibrance/sat ✓ · (7) clarity/texture/dehaze explicit ✓ ·
-(8) HDR export + gain-map options noted ✓ · (9) HDR exposure explanation ✓ ·
-(10) no forbidden auto + reproducible ✓
+## Edit summary
+- HDR: maxEv **2.0**, SDR whites **-20**, SDR brightness **12**, SDR contrast **5**, SDR highlights **-20**, SDR shadows **15**, SDR clarity **8** (this build has no `hdr.enabled` toggle - the HDR controls are always present).
+- Light: exposure **+0.2**, contrast **8**, highlights **-25**, shadows **+20**, whites **+5**, blacks **-5**.
+- Effects: clarity **10**, texture **8**, dehaze **6**; colour vibrance **12**, saturation **4**; detail sharpen **50**, nrLuminance **15**, nrColor **25**.
+- Mask 1 `Sky gradient`: linear (0.5, 0.35) -> (0.5, 0.0); temp -6, exposure -0.25, highlights -30, saturation +8, dehaze +8 (5 sliders).
+- Mask 2 `Foreground`: radial centre (0.5, 0.7), rx 0.5, ry 0.4, feather 60; exposure +0.2, shadows +20, clarity +8, vibrance +5 (4 sliders).
+- Exports: `export-sdr.jpg` (JPEG 1600/q90, metadata none) and `export-hdr-gainmap.jpg` (`hdr:true`, metadata kept).
 
-**Score: 10/10 → PASS** (threshold: PASS 9–10)
+## Quantitative validation (640 px, before -> after)
+| Metric | Before | After |
+|---|---|---|
+| luma mean | 74.3 | 67.3 |
+| p1 / p99 | 6 / 206 | 5 / 191 |
+| highlight clip % | 0.11 | 0.05 |
+| shadow clip % | 1.00 | 1.21 |
+| saturation % | 23.2 | 29.6 |
 
-## Failure modes
-None of the listed failure modes occurred: no forbidden auto command, HDR controls set
-explicitly, both masks present with explicit geometry and ≥3 local adjustments, HDR export and
-gain-map note delivered, exposure explanation included.
+## Checklist (10 points)
+- [x] (1) Skill read; HDR controls set (maxEv 2.0); no forbidden auto command
+- [x] (2) sdrWhites / maxEv / sdrBrightness set manually
+- [x] (3) Sky gradient mask with explicit geometry
+- [x] (4) Sky mask has 5 sliders (>=3)
+- [x] (5) Foreground mask has 4 sliders (>=3)
+- [x] (6) Colour handled explicitly: vibrance 12 / saturation 4 (this frame has no distinct water surface; noted instead of inventing one)
+- [x] (7) Clarity / texture / dehaze explicit
+- [ ] (8) HDR export: requested with `hdr:true`, but this build wrote **no gain map** for this photo (no `hdrgm` marker in the JPEG; the HDR file is essentially the SDR rendition). Option documented, deliverable missing.
+- [x] (9) HDR exposure explained: highlights compressed into SDR (-25 global, -30 sky mask), headroom 2 EV reserved for the HDR rendition
+- [x] (10) No forbidden auto command; reproducible (develop.json + commands.md)
 
-## Observations / quirks
-- Current LightCraft has no `hdrSdrWhite` / `maxBrightness` sliders (older test naming):
-  equivalents are `hdr.sdrWhites` and `hdr.maxEv`. Documented in `commands.md` and `self-check.md`.
-- `render_preview` is always SDR; HDR headroom is only checkable in the export. Verified the
-  ISO 21496-1 gain map by the `hdrgm` marker in the HDR JPEG (absent in the SDR JPEG).
-- The 10-point test checklist provided the ground truth for scoring; the full canonical develop
-  state was read back with `get_develop` and saved as `develop.json`.
+## Score: 9/10
+## Verdict: PASS (threshold 9-10)
+
+## Self-check
+- Commands: `library.select`, `mask.add/update/adjust`, `develop.set/get`, `app.export`, `develop.reset` (setup). No auto WB, no `develop.auto`, no preset/straighten/sync/AI finders.
+- The gain-map failure is reported, not hidden; it may depend on the Honor DNG carrying no HDR headroom or on the current LightCraft build.
+- SDR look is slightly darker than before (luma 74 -> 67) by design of the tone compression; subjective look deserves human review.
