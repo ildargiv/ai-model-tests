@@ -16,12 +16,15 @@ eferences/ from that repo (the skill may be updated over time).
 ## Context
 This test evaluates whether a model can follow a skill-driven, manual-only photo editing workflow. It must not use any forbidden auto action.
 
-Source image: `examples/02-blue-hour/original.dng` (from the lightcraft-manual-skill repo).
+Source image — from the fixed RAW test set only:
+`C:\Users\User\Desktop\Honor r200\Новая папка\ТЕСТ\IMG_20261115_003357.dng`
+
+The set contains 6 DNG files (Honor r200 mobile RAWs); this test uses ONLY photos from that set.
 
 ## Prompt
 
 ```text
-Using the lightcraft-manual skill doctrine (manual-only), create a reproducible manual edit for examples/02-blue-hour/original.dng.
+Using the lightcraft-manual skill doctrine (manual-only), create a reproducible manual edit for this RAW: C:\Users\User\Desktop\Honor r200\Новая папка\ТЕСТ\IMG_20261115_003357.dng
 
 Do NOT use: develop.auto, develop.autoBwMix, auto WB, crop.autoStraighten, geometry.upright auto, spot.findDust/findBlemishes, lensBlur.findSubject, preset.apply, aiDefringe.* (not requested), develop.sync/autoSync, develop.matchExposure.
 
@@ -44,6 +47,7 @@ Edit goals (all manual):
 
 ## Setup
 - Use LightCraft 0.22.0 + MCP connection. Read current skill from https://github.com/ildargiv/lightcraft-manual-skill before starting. Record tool/skill versions. Work on a virtual copy if live.
+- **Fixed source:** the RAW test set at `C:\Users\User\Desktop\Honor r200\Новая папка\ТЕСТ\` — this test runs ONLY on files from that set (see Context).
 - **Run gate:** Deliverable includes plan + develop JSON/settings + command/call order + self-check.
 
 ## What it tests

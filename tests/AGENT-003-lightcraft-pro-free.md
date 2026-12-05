@@ -16,7 +16,10 @@ eferences/ from that repo (the skill may be updated over time).
 ## Context
 This test evaluates creative photographic judgment under the same manual-only doctrine. The model chooses the look, but must justify decisions like a professional photographer and keep the edit reproducible.
 
-Source image: any RAW from `examples/*/original.dng` in the lightcraft-manual-skill repo (tester records which one). Recommended: `02-blue-hour`, `01-river-hdr`, or `06-night-bokeh`.
+Source image — from the fixed RAW test set only:
+`C:\Users\User\Desktop\Honor r200\Новая папка\ТЕСТ\IMG_20261115_161347.dng`
+
+The set contains 6 DNG files (Honor r200 mobile RAWs); this test uses ONLY photos from that set. If the tester substitutes a different photo, it must come from this set.
 
 ## Prompt
 
@@ -24,7 +27,7 @@ Source image: any RAW from `examples/*/original.dng` in the lightcraft-manual-sk
 Using the lightcraft-manual skill (manual-only), edit this RAW as a professional photographer would.
 You choose the creative direction, but you must work deliberately and explain your choices.
 
-Source: <PUT RAW PATH HERE>
+Source: C:\Users\User\Desktop\Honor r200\Новая папка\ТЕСТ\IMG_20261115_161347.dng
 
 Deliverable:
 1) Intent (2-4 sentences): what is the subject/mood, what you want the viewer to feel, what you will emphasize.
@@ -44,6 +47,7 @@ Constraints:
 
 ## Setup
 - Use LightCraft 0.22.0 + MCP connection. Read current skill from https://github.com/ildargiv/lightcraft-manual-skill before starting. Tester records source RAW path. Record tool/skill versions. Work on a virtual copy if live.
+- **Fixed source:** the RAW test set at `C:\Users\User\Desktop\Honor r200\Новая папка\ТЕСТ\` — this test runs ONLY on files from that set (see Context).
 - **Run gate:** Deliverable includes intent + analysis + plan + JSON + commands + export + self-check.
 
 ## What it tests

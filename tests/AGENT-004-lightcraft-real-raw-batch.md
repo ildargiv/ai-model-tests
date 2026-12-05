@@ -16,10 +16,15 @@ eferences/ from that repo (the skill may be updated over time).
 ## Context
 Real-world manual editing test on a local RAW set. This test checks consistency across multiple photos, not just one lucky edit.
 
-Default source set (local):
-`C:\Users\User\Desktop\Honor r200\Новая папка\ТЕСТ\`
+Fixed source set — ONLY these 6 DNG files (Honor r200 mobile RAWs):
+`C:\Users\User\Desktop\Honor r200\Новая папка\ТЕСТ\IMG_20261008_162214.dng`
+`C:\Users\User\Desktop\Honor r200\Новая папка\ТЕСТ\IMG_20261025_111702.dng`
+`C:\Users\User\Desktop\Honor r200\Новая папка\ТЕСТ\IMG_20261115_001324.dng`
+`C:\Users\User\Desktop\Honor r200\Новая папка\ТЕСТ\IMG_20261115_003357.dng`
+`C:\Users\User\Desktop\Honor r200\Новая папка\ТЕСТ\IMG_20261115_161347.dng`
+`C:\Users\User\Desktop\Honor r200\Новая папка\ТЕСТ\IMG_20261115_162848.dng`
 
-Contains 6 DNG files (Honor/Xiaomi-style mobile RAWs). Use at least 3 of them, or all 6 for a full run.
+Full run = all 6; minimum run = at least 3. No other RAW photos may be used for this test.
 
 ## Prompt
 
@@ -64,7 +69,8 @@ Constraints:
 ```
 
 ## Setup
-- Use LightCraft 0.22.0 + MCP connection. Read current skill from https://github.com/ildargiv/lightcraft-manual-skill before starting. Default source set: C:\Users\User\Desktop\Honor r200\Новая папка\ТЕСТ\ (6 DNG). Test at least 3 photos (or all 6 for full run). Record tool/skill versions.
+- Use LightCraft 0.22.0 + MCP connection. Read current skill from https://github.com/ildargiv/lightcraft-manual-skill before starting.
+- **Fixed source set (RAW test set only):** `C:\Users\User\Desktop\Honor r200\Новая папка\ТЕСТ\` — the 6 DNG files listed in Context. Full run = all 6; minimum run = at least 3. No other RAW photos allowed for this test. Record tool/skill versions.
 - **Run gate:** Per-photo deliverable includes analysis/intent + JSON/settings + masks + export + self-check.
 
 ## What it tests

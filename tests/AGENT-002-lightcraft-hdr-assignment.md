@@ -16,12 +16,15 @@ eferences/ from that repo (the skill may be updated over time).
 ## Context
 Tests manual HDR handling in LightCraft. The model must understand that HDR is not "just lower exposure" and must use explicit HDR controls and masks.
 
-Source image: `examples/01-river-hdr/original.dng`.
+Source image — from the fixed RAW test set only:
+`C:\Users\User\Desktop\Honor r200\Новая папка\ТЕСТ\IMG_20261115_162848.dng`
+
+The set contains 6 DNG files (Honor r200 mobile RAWs); this test uses ONLY photos from that set.
 
 ## Prompt
 
 ```text
-Using the lightcraft-manual skill doctrine (manual-only), create a reproducible manual HDR edit for examples/01-river-hdr/original.dng.
+Using the lightcraft-manual skill doctrine (manual-only), create a reproducible manual HDR edit for this RAW: C:\Users\User\Desktop\Honor r200\Новая папка\ТЕСТ\IMG_20261115_162848.dng
 
 No auto commands. No preset.apply.
 
@@ -44,6 +47,7 @@ Required:
 
 ## Setup
 - Use LightCraft 0.22.0 + MCP connection. Read current skill from https://github.com/ildargiv/lightcraft-manual-skill before starting. Record tool/skill versions. Work on a virtual copy if live.
+- **Fixed source:** the RAW test set at `C:\Users\User\Desktop\Honor r200\Новая папка\ТЕСТ\` — this test runs ONLY on files from that set (see Context).
 - **Run gate:** Deliverable includes plan + develop JSON/settings + command/call order + self-check.
 
 ## What it tests
