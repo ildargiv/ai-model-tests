@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neon Arkanoid</title>
+<style>body{margin:0;background:#050510;color:#0ff;font-family:Arial;display:flex;flex-direction:column;align-items:center}canvas{background:#0a0a18;box-shadow:0 0 20px #0ff3;border:1px solid #0ff3;margin-top:8px}#hud{margin:8px;font-size:18px}#msg{min-height:24px;margin:6px}</style></head>
+<body>
+<h2 style="margin:8px">Neon Arkanoid</h2>
+<div id="hud">Score: <span id="score">0</span> | Lives: <span id="lives">3</span> | <span id="state">Press Space to start</span></div>
+<canvas id="c" width="800" height="600"></canvas>
+<div id="msg">Controls: Mouse or Arrow keys to move paddle, Space = start/pause, R = restart</div>
+<script>
+const c=document.getElementById('c'),ctx=c.getContext('2d');
+let paddle,ball,bricks,score,lives,running,paused,won,over,hits;
+const W=c.width,H=c.height;
+function initBricks(){
+  bricks=[];
+  const rows=5,cols=10,bw=68,bh=22,pad=8,ox=24,oy=60;
+  for(let r=0;r<rows;r++)for(let col=0;col<cols;col++){
+    let type='normal',hp=1,pts=10,color='#39ff14';
+    if(r===0){type='strong';hp=2;pts=25;color='#ff2fdc';}
+    if(r===2 && (col===2||col===7)){type='unbreakable';hp=Infinity;pts=0;color='#888';}
+    bricks.push({x:ox+col*(bw+pad),y:oy+r*(bh+pad),w:bw,h:bh,type,hp,pts,color,alive:true});
+  }
+}
+function resetBall(){ball={x:W/2,y:H-80,r:8,dx:3.5,dy:-3.5,speed:3.5};}
+function reset(full){paddle={x:W/2-60,y:H-30,w:120,h:14}; score=full?0:score; lives=full?3:lives; hits=0; running=false; paused=false; won=false; over=false; if(full) initBricks(); resetBall(); sync();}
+function sync(){document.getElementById('score').textContent=score; document.getElementById('lives').textContent=lives;
+ document.getElementById('state').textContent=over?'Game Over (R to restart)':won?'You Win! (R to restart)':paused?'Paused':running?'Playing':'Press Space to start';}
+function rectCircle(b,ball){const cx=Math.max(b.x,Math.min(ball.x,b.x+b.w)); const cy=Math.max(b.y,Math.min(ball.y,b.y+b.h)); const dx=ball.x-cx, dy=ball.y-cy; return dx*dx+dy*dy < ball.r*ball.r;}
+c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(); paddle.x=(e.clientX-r.left)-paddle.w/2; clampPaddle();});
+addEventListener('keydown',e=>{
+ if(e.code==='ArrowLeft') {paddle.x-=30; clampPaddle();}
+ if(e.code==='ArrowRight'){paddle.x+=30; clampPaddle();}
+ if(e.code==='Space'){e.preventDefault(); if(over||won) return; if(!running){running=true; paused=false;} else {paused=!paused;} sync();}
+ if(e.code==='KeyR'){reset(true);}
+});
+function clampPaddle(){paddle.x=Math.max(0,Math.min(W-paddle.w,paddle.x));}
+function update(){
+ if(!running||paused||won||over) return;
+ ball.x+=ball.dx; ball.y+=ball.dy;
+ if(ball.x-ball.r<0){ball.x=ball.r; ball.dx*=-1;}
+ if(ball.x+ball.r>W){ball.x=W-ball.r; ball.dx*=-1;}
+ if(ball.y-ball.r<0){ball.y=ball.r; ball.dy*=-1;}
+ if(ball.y-ball.r>H){lives--; sync(); if(lives<=0){over=true; running=false; sync();} else {reset(false); running=true; sync();} return;}
+ // paddle
+ if(rectCircle(paddle,ball) && ball.dy>0){
+  const hit=(ball.x-(paddle.x+paddle.w/2))/(paddle.w/2); // -1..1
+  const angle=hit*(Math.PI/3);
+  const sp=Math.sqrt(ball.dx*ball.dx+ball.dy*ball.dy);
+  ball.dx=sp*Math.sin(angle); ball.dy=-Math.abs(sp*Math.cos(angle));
+  ball.y=paddle.y-ball.r-1;
+ }
+ // bricks
+ for(const b of bricks){ if(!b.alive) continue; if(rectCircle(b,ball)){
+   ball.dy*=-1;
+   if(b.type!=='unbreakable'){ b.hp--; hits++; if(b.hp<=0){b.alive=false; score+=b.pts;} else {b.color='#ff8aef';}
+     if(hits%10===0){ ball.dx*=1.05; ball.dy*=1.05; }
+   }
+   sync(); break;
+ }}
+ if(bricks.filter(b=>b.alive && b.type!=='unbreakable').length===0){won=true; running=false; sync();}
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ // grid glow
+ ctx.strokeStyle='rgba(0,255,255,0.05)'; for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+ // paddle
+ ctx.fillStyle='#00f5ff'; ctx.fillRect(paddle.x,paddle.y,paddle.w,paddle.h);
+ // ball
+ ctx.beginPath(); ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2); ctx.fillStyle='#fff35c'; ctx.fill();
+ // bricks
+ for(const b of bricks){ if(!b.alive) continue; ctx.fillStyle=b.color; ctx.fillRect(b.x,b.y,b.w,b.h); ctx.strokeStyle='#ffffff33'; ctx.strokeRect(b.x,b.y,b.w,b.h);
+   if(b.type==='strong' && b.hp===2){ ctx.fillStyle='#fff'; ctx.fillRect(b.x+b.w/2-4,b.y+4,8,14); }
+   if(b.type==='unbreakable'){ ctx.strokeStyle='#ccc'; ctx.strokeRect(b.x+4,b.y+4,b.w-8,b.h-8); }
+ }
+ if(!running && !over && !won){ ctx.fillStyle='#0ff'; ctx.font='24px Arial'; ctx.textAlign='center'; ctx.fillText('Press Space to Start',W/2,H/2); }
+ if(paused){ ctx.fillStyle='#fff'; ctx.font='28px Arial'; ctx.textAlign='center'; ctx.fillText('Paused',W/2,H/2); }
+ if(over){ ctx.fillStyle='#ff4d6d'; ctx.font='36px Arial'; ctx.textAlign='center'; ctx.fillText('GAME OVER',W/2,H/2); }
+ if(won){ ctx.fillStyle='#39ff14'; ctx.font='36px Arial'; ctx.textAlign='center'; ctx.fillText('YOU WIN!',W/2,H/2); }
+}
+function loop(){ update(); draw(); requestAnimationFrame(loop); }
+reset(true); loop();
+</script></body></html>

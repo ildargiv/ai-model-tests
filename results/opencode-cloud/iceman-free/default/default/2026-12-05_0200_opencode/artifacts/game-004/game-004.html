@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astro Jumper</title>
+<style>body{margin:0;background:#0b1026;color:#fff;font-family:Arial;display:flex;flex-direction:column;align-items:center}canvas{background:linear-gradient(#0b1026,#1a2455);border:2px solid #445}#hud{margin:8px}</style></head>
+<body>
+<h3 style="margin:8px">Astro Jumper</h3>
+<div id="hud">Score: <span id="score">0</span> | Best: <span id="best">0</span></div>
+<canvas id="c" width="480" height="700"></canvas>
+<div style="margin:8px;font-size:14px">Move: Arrow keys / A,D. Start: press any key. Jump is automatic on platforms.</div>
+<script>
+const c=document.getElementById('c'),ctx=c.getContext('2d');
+const W=c.width,H=c.height;
+let player,platforms,stars,score,best,camY,running,over;
+best=Number(localStorage.getItem('astrojumper_best')||0); document.getElementById('best').textContent=best;
+const keys={}; addEventListener('keydown',e=>{keys[e.code]=true; if(!running && !over){running=true;} if(over && e.code==='KeyR') init();});
+addEventListener('keyup',e=>keys[e.code]=false);
+function rnd(a,b){return Math.random()*(b-a)+a;}
+function makePlatform(y){ 
+  const types=['normal','moving','breakable','spring'];
+  const t=types[Math.floor(Math.random()*types.length)];
+  const w=90; return {x:rnd(20,W-w-20),y,w,h:16,type:t,dx:t==='moving'?(Math.random()<0.5?-1.5:1.5):0,broken:false};
+}
+function init(){
+  player={x:W/2-20,y:H-120,w:40,h:40,vy:-10}; platforms=[]; stars=[]; score=0; camY=0; running=false; over=false;
+  for(let y=H-40;y>-2000;y-=80){ platforms.push(makePlatform(y)); if(Math.random()<0.3) stars.push({x:rnd(30,W-30),y:y-40,r:8,got:false}); }
+  platforms[0]={x:W/2-60,y:H-60,w:120,h:16,type:'normal',dx:0,broken:false};
+  document.getElementById('score').textContent=0;
+}
+function update(){
+  if(!running||over) return;
+  const left=keys['ArrowLeft']||keys['KeyA']; const right=keys['ArrowRight']||keys['KeyD'];
+  if(left) player.x-=5; if(right) player.x+=5;
+  if(player.x<-40) player.x=W; if(player.x>W) player.x=-40;
+  player.vy += 0.4; player.y += player.vy;
+  // platform collision when falling
+  if(player.vy>0){
+    for(const p of platforms){
+      if(p.broken) continue;
+      if(player.x+player.w>p.x && player.x<p.x+p.w && player.y+player.h>p.y && player.y+player.h<p.y+p.h+10){
+        if(p.type==='breakable'){ p.broken=true; }
+        else if(p.type==='spring'){ player.vy=-18; }
+        else { player.vy=-11; }
+      }
+    }
+  }
+  for(const p of platforms){ if(p.type==='moving'){ p.x+=p.dx; if(p.x<10||p.x+p.w>W-10) p.dx*=-1; } }
+  // camera
+  if(player.y < H/2){ const dy = H/2 - player.y; player.y = H/2; camY += dy; score=Math.max(score, Math.floor(camY)); document.getElementById('score').textContent=score; 
+    for(const p of platforms) p.y += dy; for(const s of stars) s.y += dy;
+  }
+  // remove below screen and generate above
+  platforms = platforms.filter(p=>p.y < H+60);
+  stars = stars.filter(s=>s.y < H+60 && !s.got);
+  const topY = Math.min(...platforms.map(p=>p.y));
+  if(topY > -20){
+    for(let y=topY-80; y>-120; y-=80){ platforms.push(makePlatform(y)); if(Math.random()<0.25) stars.push({x:rnd(30,W-30),y:y-40,r:8,got:false}); }
+  }
+  // stars
+  for(const s of stars){ if(!s.got){ const dx=(player.x+player.w/2)-s.x, dy=(player.y+player.h/2)-s.y; if(Math.sqrt(dx*dx+dy*dy)<26){ s.got=true; score+=50; document.getElementById('score').textContent=score; } } }
+  // fall
+  if(player.y > H+80){ over=true; running=false; if(score>best){best=score; localStorage.setItem('astrojumper_best',String(best)); document.getElementById('best').textContent=best;} }
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  // stars bg
+  ctx.fillStyle='#fff'; for(let i=0;i<60;i++){ ctx.fillRect((i*73)%W,(i*97 + (camY*0.2)%H)%H,2,2); }
+  // platforms
+  for(const p of platforms){ if(p.broken) continue;
+    if(p.type==='normal') ctx.fillStyle='#4cd964';
+    else if(p.type==='moving') ctx.fillStyle='#4aa3ff';
+    else if(p.type==='breakable') ctx.fillStyle='#c97a4a';
+    else if(p.type==='spring') ctx.fillStyle='#ff6bd6';
+    ctx.fillRect(p.x,p.y,p.w,p.h);
+    if(p.type==='spring'){ ctx.fillStyle='#fff'; ctx.fillRect(p.x+30,p.y-6,30,6); }
+  }
+  // stars collectible
+  for(const s of stars){ if(s.got) continue; ctx.fillStyle='#ffd700'; ctx.beginPath(); for(let i=0;i<5;i++){ const a=-Math.PI/2+i*2*Math.PI/5; const a2=a+Math.PI/5; ctx.lineTo(s.x+Math.cos(a)*s.r,s.y+Math.sin(a)*s.r); ctx.lineTo(s.x+Math.cos(a2)*s.r*0.5,s.y+Math.sin(a2)*s.r*0.5);} ctx.closePath(); ctx.fill(); }
+  // player astronaut
+  ctx.fillStyle='#e6e6e6'; ctx.fillRect(player.x+6,player.y+10,28,28);
+  ctx.fillStyle='#9ad1ff'; ctx.beginPath(); ctx.arc(player.x+20,player.y+10,12,Math.PI,0); ctx.fill();
+  ctx.fillStyle='#333'; ctx.fillRect(player.x+10,player.y+22,8,4); ctx.fillRect(player.x+22,player.y+22,8,4);
+  if(!running && !over){ ctx.fillStyle='#fff'; ctx.font='22px Arial'; ctx.textAlign='center'; ctx.fillText('ASTRO JUMPER',W/2,220); ctx.font='16px Arial'; ctx.fillText('Press any key to start',W/2,260); }
+  if(over){ ctx.fillStyle='rgba(0,0,0,0.5)'; ctx.fillRect(0,0,W,H); ctx.fillStyle='#fff'; ctx.font='32px Arial'; ctx.textAlign='center'; ctx.fillText('Game Over',W/2,H/2-10); ctx.font='18px Arial'; ctx.fillText('Score: '+score+'  Best: '+best,W/2,H/2+30); ctx.fillText('Press R to restart',W/2,H/2+60); }
+}
+function loop(){ update(); draw(); requestAnimationFrame(loop); }
+init(); loop();
+</script></body></html>

@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dungeon Key Escape</title>
+<style>body{margin:0;background:#111;color:#eee;font-family:Arial;display:flex;flex-direction:column;align-items:center}#hud{margin:10px;font-size:18px}canvas{background:#1b1b1b;border:3px solid #555;image-rendering:pixelated}#msg{margin:10px;font-size:20px;min-height:28px}button{padding:8px 14px;margin:4px}</style></head>
+<body>
+<h2 style="margin:10px 0 0">Dungeon: Key &amp; Exit</h2>
+<div id="hud">Keys: <span id="keys">0</span>/3 | Lives: <span id="lives">3</span> | Time: <span id="time">0.0</span>s</div>
+<canvas id="c" width="600" height="440"></canvas>
+<div id="msg">Move with Arrow keys / WASD. Collect 3 keys, then reach the exit door.</div>
+<div><button onclick="restart()">Restart</button></div>
+<script>
+const mapStr=[
+"####################",
+"#P....#......#....K#",
+"#.##..#..##..#..##.#",
+"#..#.....#......#..#",
+"##.#.####..####.#.##",
+"#..#....#..#....#..#",
+"#.####..#..#..####.#",
+"#....#.....K#....#.#",
+"#.##.####.#####.##.#",
+"#K.#....E......#...#",
+"####################"
+];
+const rows=mapStr.length, cols=mapStr[0].length, T=40;
+const c=document.getElementById('c'),ctx=c.getContext('2d');
+c.width=cols*T; c.height=rows*T;
+let grid,player,keys,lives,startTime,won,over,enemies;
+function load(){
+ grid=mapStr.map(r=>r.split('')); keys=0;lives=3;won=false;over=false;startTime=performance.now();enemies=[];
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+  if(grid[y][x]=='P'){player={x,y,sx:x,sy:y}; grid[y][x]='.';}
+  if(grid[y][x]=='E'){exitPos={x,y};}
+ }
+ // 2 patrolling enemies on loops
+ enemies=[
+  {x:8,y:1,dir:1,axis:'x',min:6,max:12},
+  {x:14,y:7,dir:1,axis:'y',min:5,max:9}
+ ];
+ sync();
+}
+function sync(){document.getElementById('keys').textContent=keys;document.getElementById('lives').textContent=lives;}
+function restart(){load(); document.getElementById('msg').textContent='Move with Arrow keys / WASD. Collect 3 keys, then reach the exit door.';}
+function tile(x,y){return (grid[y]&&grid[y][x])||'#';}
+function canMove(x,y){const t=tile(x,y); return t!='#' && !(t=='E' && keys<3);}
+function move(dx,dy){
+ if(won||over) return;
+ const nx=player.x+dx, ny=player.y+dy;
+ if(!canMove(nx,ny)) return;
+ player.x=nx; player.y=ny;
+ const t=tile(nx,ny);
+ if(t=='K'){grid[ny][nx]='.'; keys++; sync(); if(keys===3) document.getElementById('msg').textContent='All keys collected! Go to the exit.';}
+ if(t=='E' && keys>=3){won=true; const tsec=((performance.now()-startTime)/1000).toFixed(1); document.getElementById('msg').textContent='You Win! Time: '+tsec+'s. Press Restart to play again.';}
+ checkEnemy();
+}
+function checkEnemy(){
+ for(const e of enemies){ if(e.x===player.x && e.y===player.y){ hitPlayer(); break; } }
+}
+function hitPlayer(){ lives--; sync(); player.x=player.sx; player.y=player.sy; if(lives<=0){over=true; document.getElementById('msg').textContent='Game Over. Press Restart.';} else {document.getElementById('msg').textContent='Ouch! You lost a life and returned to start.';} }
+addEventListener('keydown',e=>{
+ const k=e.key.toLowerCase();
+ if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k)) e.preventDefault();
+ if(k==='arrowup'||k==='w') move(0,-1);
+ if(k==='arrowdown'||k==='s') move(0,1);
+ if(k==='arrowleft'||k==='a') move(-1,0);
+ if(k==='arrowright'||k==='d') move(1,0);
+});
+function tick(){
+ if(!won && !over){
+  for(const e of enemies){
+    const nx=e.x+(e.axis==='x'?e.dir:0); const ny=e.y+(e.axis==='y'?e.dir:0);
+    if(nx<e.min||nx>e.max||ny<e.min||ny>e.max) e.dir*=-1;
+    e.x += (e.axis==='x'?e.dir:0); e.y += (e.axis==='y'?e.dir:0);
+  }
+  checkEnemy();
+  document.getElementById('time').textContent=((performance.now()-startTime)/1000).toFixed(1);
+ }
+ draw();
+}
+function draw(){
+ ctx.clearRect(0,0,c.width,c.height);
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+  const t=grid[y][x];
+  ctx.fillStyle=(t=='#')?'#555':'#222';
+  ctx.fillRect(x*T,y*T,T,T);
+  ctx.strokeStyle='#333'; ctx.strokeRect(x*T,y*T,T,T);
+  if(t=='K'){ ctx.fillStyle='#f5d742'; ctx.fillRect(x*T+12,y*T+14,16,10); ctx.strokeStyle='#f5d742'; ctx.beginPath(); ctx.arc(x*T+26,y*T+19,5,0,Math.PI*2); ctx.stroke(); }
+  if(t=='E'){ ctx.fillStyle=keys>=3?'#2ecc71':'#8b4513'; ctx.fillRect(x*T+8,y*T+6,24,28); ctx.fillStyle='#000'; ctx.fillRect(x*T+26,y*T+20,3,3); if(keys<3){ctx.strokeStyle='#f1c40f'; ctx.beginPath(); ctx.arc(x*T+20,y*T+14,5,Math.PI,0); ctx.stroke();}}
+ }
+ // enemies
+ for(const e of enemies){ ctx.fillStyle='#e74c3c'; ctx.beginPath(); ctx.arc(e.x*T+T/2,e.y*T+T/2,14,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#000'; ctx.fillRect(e.x*T+14,e.y*T+14,4,4); ctx.fillRect(e.x*T+22,e.y*T+14,4,4); }
+ // player
+ ctx.fillStyle='#4aa3ff'; ctx.fillRect(player.x*T+8,player.y*T+8,24,24);
+ ctx.fillStyle='#fff'; ctx.fillRect(player.x*T+13,player.y*T+14,4,4); ctx.fillRect(player.x*T+23,player.y*T+14,4,4);
+}
+load(); setInterval(tick,250); draw();
+</script></body></html>
