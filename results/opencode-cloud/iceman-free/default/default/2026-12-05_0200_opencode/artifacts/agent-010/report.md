@@ -29,3 +29,8 @@
 ## Self-check
 - No printing. No auto commands. Originals not modified.
 - Status: **PARTIAL/PASS for MCP scope** (exports done; out_mode=orig toggle not exposed in MCP).
+
+## CLI follow-up (solved out_mode gap)
+- save_files with out_mode=custom outdir=.../agent-010/cli_custom -> saved to custom dir.
+- save_files with out_mode=orig subfolder=true out_name=Готовые -> saved to .../order/photos/Готовые/10x15/01_landscape_park_10x15.jpg.
+- Both modes verified; originals untouched.
