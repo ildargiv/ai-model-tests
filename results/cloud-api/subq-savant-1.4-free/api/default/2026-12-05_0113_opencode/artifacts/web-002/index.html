@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fern &amp; Field - Store analytics</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --panel-2: #f0f2f5;
+    --ink: #1c2430;
+    --muted: #6b7787;
+    --line: #e3e7ec;
+    --accent: #2563eb;
+    --accent-soft: #dbeafe;
+    --pos: #0f9d58;
+    --neg: #d93025;
+    --chart: #2563eb;
+    --bar: #f59e0b;
+    --shadow: 0 8px 24px rgba(20, 30, 45, .07);
+    color-scheme: light;
+  }
+  html[data-theme="dark"] {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --panel-2: #1c232c;
+    --ink: #e6edf3;
+    --muted: #8b98a5;
+    --line: #29323c;
+    --accent: #58a6ff;
+    --accent-soft: #17263a;
+    --pos: #3fb950;
+    --neg: #f85149;
+    --chart: #58a6ff;
+    --bar: #d29922;
+    --shadow: 0 8px 24px rgba(0, 0, 0, .5);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 14px;
+  }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  button, select, input { font: inherit; color: inherit; }
+  .shell { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+  aside {
+    background: var(--panel); border-right: 1px solid var(--line); padding: 18px 12px;
+    display: flex; flex-direction: column; gap: 4px; position: sticky; top: 0; height: 100vh;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 4px 10px 18px; font-weight: 700; font-size: 16px; letter-spacing: -.01em; }
+  .brand svg { flex: none; color: var(--accent); }
+  aside a {
+    display: flex; align-items: center; gap: 11px; padding: 9px 11px; border-radius: 9px;
+    color: var(--muted); text-decoration: none; font-weight: 500;
+  }
+  aside a svg { flex: none; width: 18px; height: 18px; }
+  aside a:hover { background: var(--panel-2); color: var(--ink); }
+  aside a.active { background: var(--accent-soft); color: var(--accent); }
+  main { min-width: 0; display: flex; flex-direction: column; }
+  .topbar {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    padding: 14px 22px; border-bottom: 1px solid var(--line); background: var(--panel);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .topbar h1 { font-size: 17px; margin: 0; letter-spacing: -.01em; }
+  .topbar .sub { color: var(--muted); font-size: 12.5px; }
+  .spacer { flex: 1; }
+  .seg { display: inline-flex; background: var(--panel-2); border-radius: 9px; padding: 3px; gap: 2px; }
+  .seg button {
+    border: 0; background: transparent; padding: 6px 12px; border-radius: 7px; cursor: pointer;
+    color: var(--muted); font-weight: 600; font-size: 13px;
+  }
+  .seg button[aria-pressed="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .icon-btn {
+    display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px;
+    border: 1px solid var(--line); background: var(--panel); cursor: pointer;
+  }
+  .icon-btn:hover { border-color: var(--accent); }
+  .icon-btn .moon { display: none; }
+  html[data-theme="dark"] .icon-btn .moon { display: block; }
+  html[data-theme="dark"] .icon-btn .sun { display: none; }
+  .content { padding: 20px 22px 34px; display: flex; flex-direction: column; gap: 18px; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 14px; box-shadow: var(--shadow); }
+  .card .label { color: var(--muted); font-size: 12.5px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; }
+  .card .value { font-size: 26px; font-weight: 700; letter-spacing: -.02em; margin: 6px 0 6px; font-variant-numeric: tabular-nums; }
+  .delta { font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+  .delta.up { color: var(--pos); }
+  .delta.down { color: var(--neg); }
+  .delta span { color: var(--muted); font-weight: 500; }
+  .charts { display: grid; grid-template-columns: 3fr 2fr; gap: 14px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+  .panel h2 { font-size: 14px; margin: 0; padding: 14px 16px 0; }
+  .panel .hint { color: var(--muted); font-size: 12px; padding: 2px 16px 10px; }
+  .chart-wrap { position: relative; padding: 4px 10px 10px; }
+  #lineChart { width: 100%; height: 230px; display: block; }
+  #barChart { width: 100%; height: 230px; display: block; }
+  svg text { font-family: inherit; }
+  .tooltip {
+    position: absolute; pointer-events: none; background: var(--panel); color: var(--ink);
+    border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 8px;
+    padding: 6px 9px; font-size: 12px; white-space: nowrap; transform: translate(-50%, -110%);
+    display: none; z-index: 5;
+  }
+  .tooltip b { display: block; }
+  .table-panel { overflow: hidden; }
+  .table-tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding: 14px 16px; }
+  .table-tools input[type="search"] {
+    flex: 1; min-width: 160px; max-width: 320px; padding: 8px 12px; border-radius: 9px;
+    border: 1px solid var(--line); background: var(--panel-2);
+  }
+  .table-tools select, .table-tools button {
+    padding: 8px 11px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel-2);
+  }
+  .table-tools button { cursor: pointer; }
+  .count { color: var(--muted); font-size: 12.5px; margin-left: auto; }
+  .table-scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 680px; }
+  th, td { text-align: left; padding: 10px 16px; border-top: 1px solid var(--line); white-space: nowrap; }
+  th { background: var(--panel-2); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  th button {
+    all: unset; cursor: pointer; display: inline-flex; gap: 5px; align-items: center;
+    font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit;
+  }
+  th button:hover { color: var(--ink); }
+  th .arrow { opacity: .35; }
+  th[aria-sort="ascending"] .arrow, th[aria-sort="descending"] .arrow { opacity: 1; color: var(--accent); }
+  tbody tr:hover { background: var(--panel-2); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .pill.paid { background: color-mix(in srgb, var(--pos) 16%, transparent); color: var(--pos); }
+  .pill.pending { background: color-mix(in srgb, var(--bar) 18%, transparent); color: var(--bar); }
+  .pill.refunded { background: color-mix(in srgb, var(--neg) 15%, transparent); color: var(--neg); }
+  .pager { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .pager button { padding: 6px 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .pager .pages { color: var(--muted); font-size: 12.5px; }
+  @media (max-width: 1100px) { .cards { grid-template-columns: repeat(2, 1fr); } .charts { grid-template-columns: 1fr; } }
+  @media (max-width: 768px) {
+    .shell { grid-template-columns: 64px 1fr; }
+    aside { padding: 14px 8px; align-items: center; }
+    .brand span, aside a span { display: none; }
+    .brand { padding: 4px 0 14px; }
+    aside a { justify-content: center; padding: 10px; }
+    .content { padding: 14px 12px 26px; }
+    .topbar { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside aria-label="Sections">
+    <div class="brand">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19c0-7 5-12 16-13-1 11-6 15-13 15" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 19c3-5 7-8 12-9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Fern &amp; Field</span>
+    </div>
+    <a href="#" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z" fill="currentColor"/></svg><span>Overview</span></a>
+    <a href="#orders"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h9l4 4v14H6V3Z" stroke="currentColor" stroke-width="2"/><path d="M9 12h7M9 16h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Orders</span></a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="2"/><path d="M5 20c.8-4 3.4-6 7-6s6.2 2 7 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Customers</span></a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 4 8-4M12 11v10" stroke="currentColor" stroke-width="2"/></svg><span>Products</span></a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Settings</span></a>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div>
+        <h1>Overview</h1>
+        <div class="sub">Fern &amp; Field online store · data window: last 90 days</div>
+      </div>
+      <div class="spacer"></div>
+      <div class="seg" role="group" aria-label="Date range">
+        <button data-range="7" aria-pressed="false">7 days</button>
+        <button data-range="30" aria-pressed="true">30 days</button>
+        <button data-range="90" aria-pressed="false">90 days</button>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Switch to dark theme" title="Toggle theme">
+        <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4 8.3 8.3 0 1 0 20 14.5Z" fill="currentColor"/></svg>
+      </button>
+    </div>
+
+    <div class="content">
+      <section class="cards" id="kpis" aria-label="Key numbers">
+        <div class="card"><div class="label">Revenue</div><div class="value" id="kpi-revenue">-</div><div class="delta" id="kpi-revenue-d">-</div></div>
+        <div class="card"><div class="label">Orders</div><div class="value" id="kpi-orders">-</div><div class="delta" id="kpi-orders-d">-</div></div>
+        <div class="card"><div class="label">Avg order value</div><div class="value" id="kpi-aov">-</div><div class="delta" id="kpi-aov-d">-</div></div>
+        <div class="card"><div class="label">Conversion</div><div class="value" id="kpi-conv">-</div><div class="delta" id="kpi-conv-d">-</div></div>
+      </section>
+
+      <section class="charts">
+        <div class="panel">
+          <h2>Revenue per day</h2>
+          <div class="hint">paid orders only · hover the chart for exact values</div>
+          <div class="chart-wrap" id="lineWrap">
+            <svg id="lineChart" role="img" aria-label="Revenue per day line chart"></svg>
+            <div class="tooltip" id="lineTip"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Top 5 products</h2>
+          <div class="hint">by revenue in the selected range</div>
+          <div class="chart-wrap">
+            <svg id="barChart" role="img" aria-label="Top 5 products by revenue bar chart"></svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel table-panel" id="orders" aria-label="Orders table">
+        <div class="table-tools">
+          <label for="search" style="position:absolute;left:-9999px">Search orders</label>
+          <input type="search" id="search" placeholder="Search customer, product or id…">
+          <label for="status" style="position:absolute;left:-9999px">Filter by status</label>
+          <select id="status">
+            <option value="all">All statuses</option>
+            <option value="paid">Paid</option>
+            <option value="pending">Pending</option>
+            <option value="refunded">Refunded</option>
+          </select>
+          <span class="count" id="table-count">-</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" aria-sort="descending" data-key="date"><button data-sort="date">Date <span class="arrow">▼</span></button></th>
+                <th scope="col" data-key="customer"><button data-sort="customer">Customer <span class="arrow">↕</span></button></th>
+                <th scope="col" data-key="product"><button data-sort="product">Product <span class="arrow">↕</span></button></th>
+                <th scope="col" data-key="amount" aria-sort="none"><button data-sort="amount">Amount <span class="arrow">↕</span></button></th>
+                <th scope="col" data-key="status"><button data-sort="status">Status <span class="arrow">↕</span></button></th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <button id="prev" aria-label="Previous page">← Prev</button>
+          <span class="pages" id="pages">-</span>
+          <button id="next" aria-label="Next page">Next →</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+/* ---------------- seeded data ---------------- */
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const rand = mulberry32(20261205);
+const pick = (arr) => arr[Math.floor(rand() * arr.length)];
+const CUSTOMERS = ["Mira Kovács", "Tomas Řehák", "June Aalbers", "Pavel Novák", "Anna Weiss", "Luca Rossi", "Sofia Marin", "Elias Berg", "Hana Dvořák", "Oskar Lind", "Nina Petrova", "Jakub Wójcik"];
+const PRODUCTS = [
+  ["Kettle & Co", 89], ["Tea box - 12", 24], ["Ceramic cup", 18], ["Glass teapot", 39],
+  ["Brew timer", 15], ["Family kettle", 149], ["Matcha set", 34], ["Travel jug", 29],
+];
+const STATUSES = ["paid", "paid", "paid", "pending", "refunded"];
+const TODAY = new Date(2026, 11, 5);
+const DAY = 86400000;
+const ORDERS = Array.from({ length: 184 }, (_, i) => {
+  const dayBack = Math.floor(rand() * 90);
+  const [product, base] = pick(PRODUCTS);
+  const qty = rand() < 0.22 ? 2 : 1;
+  return {
+    id: "FF-" + String(1000 + i),
+    date: new Date(TODAY.getTime() - dayBack * DAY),
+    customer: pick(CUSTOMERS),
+    product,
+    amount: Math.round(base * qty * (0.9 + rand() * 0.2) * 100) / 100,
+    status: pick(STATUSES),
+  };
+});
+window.dashboardOrders = ORDERS;
+
+/* ---------------- state ---------------- */
+const state = { range: 30, sortKey: "date", sortDir: "desc", search: "", status: "all", page: 1, perPage: 10 };
+
+const money = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const moneyShort = (n) => "$" + (n >= 1000 ? (n / 1000).toFixed(1) + "k" : n.toFixed(0));
+const dt = (d) => d.toISOString().slice(0, 10);
+
+function rangeOrders(days) {
+  const from = new Date(TODAY.getTime() - (days - 1) * DAY);
+  return ORDERS.filter((o) => o.date >= from);
+}
+function prevRangeOrders(days) {
+  const from = new Date(TODAY.getTime() - (2 * days - 1) * DAY);
+  const to = new Date(TODAY.getTime() - days * DAY);
+  return ORDERS.filter((o) => o.date >= from && o.date < to);
+}
+function kpis(orders) {
+  const paid = orders.filter((o) => o.status === "paid");
+  const revenue = paid.reduce((s, o) => s + o.amount, 0);
+  const conv = orders.length ? (paid.length / orders.length) * 100 : 0;
+  return { revenue, orders: orders.length, aov: paid.length ? revenue / paid.length : 0, conv };
+}
+function delta(cur, prev) {
+  if (!prev) return 0;
+  return ((cur - prev) / prev) * 100;
+}
+function setDelta(el, value) {
+  const up = value >= 0;
+  el.className = "delta " + (up ? "up" : "down");
+  el.innerHTML = (up ? "▲ " : "▼ ") + Math.abs(value).toFixed(1) + "% <span>vs previous period</span>";
+}
+
+/* ---------------- KPI cards ---------------- */
+function renderKpis() {
+  const cur = kpis(rangeOrders(state.range));
+  const prev = kpis(prevRangeOrders(state.range));
+  document.getElementById("kpi-revenue").textContent = money(cur.revenue);
+  document.getElementById("kpi-orders").textContent = cur.orders;
+  document.getElementById("kpi-aov").textContent = money(cur.aov);
+  document.getElementById("kpi-conv").textContent = cur.conv.toFixed(1) + "%";
+  setDelta(document.getElementById("kpi-revenue-d"), delta(cur.revenue, prev.revenue));
+  setDelta(document.getElementById("kpi-orders-d"), delta(cur.orders, prev.orders));
+  setDelta(document.getElementById("kpi-aov-d"), delta(cur.aov, prev.aov));
+  setDelta(document.getElementById("kpi-conv-d"), delta(cur.conv, prev.conv));
+}
+
+/* ---------------- line chart ---------------- */
+const NS = "http://www.w3.org/2000/svg";
+function el(name, attrs, text) {
+  const node = document.createElementNS(NS, name);
+  for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, v);
+  if (text != null) node.textContent = text;
+  return node;
+}
+function dailyRevenue(orders, days) {
+  const map = new Map();
+  for (let i = days - 1; i >= 0; i--) {
+    const d = new Date(TODAY.getTime() - i * DAY);
+    map.set(dt(d), 0);
+  }
+  orders.filter((o) => o.status === "paid").forEach((o) => {
+    const k = dt(o.date);
+    if (map.has(k)) map.set(k, map.get(k) + o.amount);
+  });
+  return [...map.entries()].map(([date, value]) => ({ date, value }));
+}
+
+let lineData = [];
+function renderLine() {
+  const svg = document.getElementById("lineChart");
+  svg.innerHTML = "";
+  const W = 640, H = 230, padL = 48, padR = 14, padT = 14, padB = 28;
+  const iw = W - padL - padR, ih = H - padT - padB;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const data = dailyRevenue(rangeOrders(state.range), state.range);
+  lineData = data;
+  const max = Math.max(1, ...data.map((d) => d.value)) * 1.1;
+  const x = (i) => padL + (data.length === 1 ? iw / 2 : (i / (data.length - 1)) * iw);
+  const y = (v) => padT + ih - (v / max) * ih;
+
+  for (let g = 0; g <= 4; g++) {
+    const gy = padT + (ih / 4) * g;
+    svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: gy, y2: gy, stroke: "var(--line)", "stroke-width": 1 }));
+    svg.appendChild(el("text", { x: padL - 8, y: gy + 4, "text-anchor": "end", "font-size": 10.5, fill: "var(--muted)" }, moneyShort(max * (1 - g / 4))));
+  }
+  const ticks = Math.min(6, data.length);
+  for (let t = 0; t < ticks; t++) {
+    const i = Math.round((t / (ticks - 1 || 1)) * (data.length - 1));
+    svg.appendChild(el("text", { x: x(i), y: H - 8, "text-anchor": "middle", "font-size": 10.5, fill: "var(--muted)" }, data[i].date.slice(5)));
+  }
+  const pts = data.map((d, i) => `${x(i).toFixed(1)},${y(d.value).toFixed(1)}`).join(" ");
+  const area = `M ${x(0)},${padT + ih} L ${pts.replace(/ /g, " L ")} L ${x(data.length - 1)},${padT + ih} Z`;
+  svg.appendChild(el("path", { d: area, fill: "var(--chart)", opacity: 0.12 }));
+  svg.appendChild(el("polyline", { points: pts, fill: "none", stroke: "var(--chart)", "stroke-width": 2.2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+  data.forEach((d, i) => {
+    svg.appendChild(el("circle", { cx: x(i), cy: y(d.value), r: 2.6, fill: "var(--chart)" }));
+    const hit = el("rect", { x: x(i) - iw / (2 * Math.max(1, data.length - 1)), y: padT, width: iw / Math.max(1, data.length - 1), height: ih, fill: "transparent" });
+    hit.addEventListener("mouseenter", () => showTip(i, x(i), y(d.value), d));
+    hit.addEventListener("mousemove", () => showTip(i, x(i), y(d.value), d));
+    hit.addEventListener("mouseleave", hideTip);
+    svg.appendChild(hit);
+  });
+}
+function showTip(i, x, y, d) {
+  const tip = document.getElementById("lineTip");
+  const wrap = document.getElementById("lineWrap");
+  const rect = wrap.getBoundingClientRect();
+  const svg = document.getElementById("lineChart");
+  const scale = rect.width / 640;
+  tip.style.display = "block";
+  tip.style.left = x * scale + rect.left - rect.left + "px";
+  tip.style.top = y * (svg.getBoundingClientRect().height / 230) + "px";
+  tip.innerHTML = `<b>${d.date}</b>${money(d.value)}`;
+}
+function hideTip() { document.getElementById("lineTip").style.display = "none"; }
+
+/* ---------------- bar chart ---------------- */
+function renderBars() {
+  const svg = document.getElementById("barChart");
+  svg.innerHTML = "";
+  const W = 420, H = 230, padL = 118, padR = 40, padT = 12, padB = 12;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const totals = new Map();
+  rangeOrders(state.range).filter((o) => o.status === "paid").forEach((o) => totals.set(o.product, (totals.get(o.product) || 0) + o.amount));
+  const top = [...totals.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const max = Math.max(1, ...top.map((t) => t[1]));
+  const rowH = (H - padT - padB) / 5;
+  top.forEach(([name, value], i) => {
+    const y = padT + i * rowH;
+    const bw = ((value / max) * (W - padL - padR));
+    svg.appendChild(el("text", { x: padL - 8, y: y + rowH / 2 + 4, "text-anchor": "end", "font-size": 11, fill: "var(--ink)" }, name.length > 15 ? name.slice(0, 14) + "…" : name));
+    svg.appendChild(el("rect", { x: padL, y: y + rowH * 0.22, width: Math.max(2, bw), height: rowH * 0.56, rx: 5, fill: "var(--bar)" }));
+    svg.appendChild(el("text", { x: padL + bw + 6, y: y + rowH / 2 + 4, "font-size": 10.5, fill: "var(--muted)" }, moneyShort(value)));
+  });
+}
+
+/* ---------------- table ---------------- */
+function filtered() {
+  const q = state.search.trim().toLowerCase();
+  let rows = ORDERS.filter((o) => {
+    if (state.status !== "all" && o.status !== state.status) return false;
+    if (!q) return true;
+    return o.customer.toLowerCase().includes(q) || o.product.toLowerCase().includes(q) || o.id.toLowerCase().includes(q);
+  });
+  const dir = state.sortDir === "asc" ? 1 : -1;
+  rows.sort((a, b) => {
+    let va = a[state.sortKey], vb = b[state.sortKey];
+    if (state.sortKey === "date") { va = va.getTime(); vb = vb.getTime(); }
+    if (typeof va === "number") return (va - vb) * dir;
+    return String(va).localeCompare(String(vb)) * dir;
+  });
+  return rows;
+}
+function renderTable() {
+  const rows = filtered();
+  const pages = Math.max(1, Math.ceil(rows.length / state.perPage));
+  if (state.page > pages) state.page = pages;
+  const slice = rows.slice((state.page - 1) * state.perPage, state.page * state.perPage);
+  const tbody = document.getElementById("tbody");
+  tbody.innerHTML = "";
+  slice.forEach((o) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${dt(o.date)}</td><td>${o.customer}</td><td>${o.product}</td><td class="num">${money(o.amount)}</td><td><span class="pill ${o.status}">${o.status}</span></td>`;
+    tbody.appendChild(tr);
+  });
+  document.getElementById("table-count").textContent = `${rows.length} orders`;
+  document.getElementById("pages").textContent = `Page ${state.page} of ${pages}`;
+  document.getElementById("prev").disabled = state.page <= 1;
+  document.getElementById("next").disabled = state.page >= pages;
+  document.querySelectorAll("th[data-key]").forEach((th) => {
+    th.setAttribute("aria-sort", th.dataset.key === state.sortKey ? (state.sortDir === "asc" ? "ascending" : "descending") : "none");
+    const arrow = th.querySelector(".arrow");
+    if (arrow) arrow.textContent = th.dataset.key === state.sortKey ? (state.sortDir === "asc" ? "▲" : "▼") : "↕";
+  });
+}
+
+/* ---------------- render all ---------------- */
+function renderAll() {
+  renderKpis();
+  renderLine();
+  renderBars();
+  renderTable();
+}
+
+/* ---------------- events ---------------- */
+document.querySelectorAll("[data-range]").forEach((b) => {
+  b.addEventListener("click", () => {
+    state.range = Number(b.dataset.range);
+    state.page = 1;
+    document.querySelectorAll("[data-range]").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+    renderAll();
+  });
+});
+document.querySelectorAll("[data-sort]").forEach((b) => {
+  b.addEventListener("click", () => {
+    const key = b.dataset.sort;
+    if (state.sortKey === key) state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+    else { state.sortKey = key; state.sortDir = key === "date" || key === "amount" ? "desc" : "asc"; }
+    renderTable();
+  });
+});
+document.getElementById("search").addEventListener("input", (e) => { state.search = e.target.value; state.page = 1; renderTable(); });
+document.getElementById("status").addEventListener("change", (e) => { state.status = e.target.value; state.page = 1; renderTable(); });
+document.getElementById("prev").addEventListener("click", () => { state.page = Math.max(1, state.page - 1); renderTable(); });
+document.getElementById("next").addEventListener("click", () => { state.page += 1; renderTable(); });
+
+/* theme */
+const root = document.documentElement;
+const themeBtn = document.getElementById("theme-toggle");
+let theme = null;
+try { theme = localStorage.getItem("ff-theme"); } catch (e) {}
+if (!theme) theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+function applyTheme(t) {
+  root.dataset.theme = t;
+  themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light theme" : "Switch to dark theme");
+}
+applyTheme(theme);
+themeBtn.addEventListener("click", () => {
+  theme = root.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(theme);
+  try { localStorage.setItem("ff-theme", theme); } catch (e) {}
+});
+
+renderAll();
+window.dashboardRender = renderAll;
+</script>
+</body>
+</html>

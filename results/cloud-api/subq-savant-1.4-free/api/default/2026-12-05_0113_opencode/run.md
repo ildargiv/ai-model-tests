@@ -35,6 +35,8 @@
 | APP-001 | PASS | 10/10 | Pomodoro: presets, clamping 1-120, ring, title, beep, shortcuts | artifacts/app-001/ |
 | APP-002 | PASS | 12/12 | Retro OS: draggable windows, calculator, Notes localStorage; 1 fix | artifacts/app-002/ |
 | APP-003 | PASS | 10/10 | Canvas paint: brush/eraser/line/rect/fill, 12 swatches, 30-step undo, PNG save/load, shortcuts | artifacts/app-003/ |
+| WEB-001 | PASS | 12/12 | Product landing page (Kettle & Co): sticky header, hero, 3 features/pricing tiers, FAQ accordion, newsletter; headless browser 26 checks x3 widths | artifacts/web-001/ |
+| WEB-002 | PASS | 12/12 | Analytics dashboard: 120-order dataset, 4 KPIs (consistency verified vs data), line/bar charts, sorting, pagination, filters, theme, a11y; headless browser 28 checks x2 widths | artifacts/web-002/ |
 | IF-001 | PASS | 8/8 | Valid JSON, exact schema, no extra prose | artifacts/if-001/ |
 | IF-002 | PASS | 10/10 | 5 paragraphs, 129 words, all 6 required words, 3rd para one sentence | artifacts/if-002/ |
 | IF-003 | PASS | 10/10 | Exact keys, 4-word headline, kebab slug, 2 sentences / 30 words body | artifacts/if-003/ |
@@ -51,6 +53,8 @@
 | AGENT-003 | PASS | 12/12 | Night courtyard concept (virtual copy 144), 4 masks, WB/tone/local edits, export JPG | artifacts/agent-003/ |
 | AGENT-004 | PASS | 12/12 | Real RAW batch (3 DNG, Mode A, manual LightCraft MCP): explicit WB/tone/colour/NR, 2 masks each (≥3 sliders), JPEG exports metadata=none | artifacts/agent-004/ |
 | AGENT-005 | PASS | 14/14 | Spasskaya Tower, Yoshkar-Ola 150 m; 16 buildings, offline preview, Blender .blend/GLB export | artifacts/agent-005/ |
+| WEB-001 | PASS | 12/12 | Kettle & Co landing page; 26 automated checks x 3 widths, dark mode persisted | artifacts/web-001/ |
+| WEB-002 | PASS | 12/12 | Store analytics dashboard; seeded 184 orders, SVG charts, sortable/filterable table - 28 checks x 2 widths | artifacts/web-002/ |
 
 ## Run notes
 
