@@ -1,50 +1,49 @@
-# AGENT-004 / IMG_20261008_162214.dng (copy 145) — Mode A analysis
+# AGENT-004 / IMG_20261008_162214 (Mode A)
 
-- Source: `IMG_20261008_162214.dng` (HONOR ELI-NX9, library id 54, worked on virtual copy 145)
-- Camera RAW, 4016×3008; as-shot WB 5223 K / −7; default raw sharpening 40, color NR 25
-- Skill commit `0e1891812e3dc0b5a86e607e5f93f2a493c78bc9`
+- Source: `C:\Users\User\Desktop\Honor r200\Новая папка\ТЕСТ\IMG_20261008_162214.dng`
+- Library photo id 145 → **virtual copy 151** (originals untouched)
+- Tool: LightCraft 0.22.0 via control protocol (127.0.0.1:7980)
+- Skill: `lightcraft-manual-skill` @ commit `0e1891812e3dc0b5a86e607e5f93f2a493c78bc9`
+- Attempts: 1 (one edit pass; mask geometry was corrected with `mask.update` inside the same pass, see commands.md)
 
 ## 1) Shot analysis
+- **Light**: daylight interior with a bright window on the upper left (zone colours: top-left `#547193` cool blue, centre `#a19073` warm, bottom `#242724` dark). Mixed cool daylight vs warm interior light.
+- **WB**: as shot 5223 K / tint −7; set explicitly to **5600 K / −3**, keeping the interior warm while taking green out.
+- **Dynamic range**: 640 px preview before edit: luma mean 96.3/255, p1 17, p99 214, highlight clipping 0.01 %, shadow clipping 0.1 %. Highlights are close to the ceiling, the lower third is dark.
+- **Subject**: the warm mid-ground in the centre/lower half.
+- **Distractions**: dark bottom edge and the cool/bright window competing with the subject.
 
-- **Light**: dusk/evening scene; a bright blue-ish sky band at the top (mean 0.36/0.45/0.55), warm artificial light in the middle of the frame, and a very dark foreground at the bottom (≈0.15 luma). Low overall contrast, but a large spread between sky and shadows.
-- **WB**: as shot 5223 K/−7 reads neutral-to-slightly-green overall (global cast r−g −0.006, b−g −0.001), but the sky pulls cool and the warm lights pull orange in separate regions.
-- **Dynamic range**: neutral p99 0.839, p1 0.076, no clipping in the neutral render; sky highlights are the risk when lifting contrast.
-- **Main subject**: the warm scene against the fading sky; the eye should go to the warm band.
-- **Distractions**: slightly flat midtones, the sky's cyan cast competing with the warm lights.
-- **What to protect**: sky highlights (no burn-out) and the dark foreground (keep it low-key, no daylight-style lift).
+## 2) Exact develop settings (manual values only, full JSON in `develop.json`)
+| Group | Values |
+|---|---|
+| WB | temp **5600**, tint **−3** |
+| Light | exposure **+0.15**, contrast **+8**, highlights **−20**, shadows **+25**, whites **+5**, blacks **−8** |
+| Color | vibrance **+12**, saturation **+3** |
+| Detail | sharpenAmount **55**, nrLuminance **15**, nrColor **25** |
+| Crop | explicitly skipped: angle 0, full frame (`x0 0, y0 0, x1 1, y1 1`) |
 
-## 2) Masks (geometry + purpose, each ≥3 sliders)
+## 3) Local masks (2)
+1. **Sky / window cool** (`id 1`) — linear, start `(0.5, 0.42)` → end `(0.5, 0.0)` (strongest at the top edge). Purpose: cool and tame the bright window/daylight without touching the interior.
+   Sliders (4): `temp −18`, `exposure −0.15`, `highlights −25`, `saturation +8`.
+2. **Warm subject lift** (`id 2`) — radial, centre `(0.5, 0.62)`, `rx 0.42`, `ry 0.38`, angle 0°, feather 60. Purpose: open up the warm mid-ground subject.
+   Sliders (4): `exposure +0.25`, `shadows +20`, `temp +8`, `clarity +10`.
 
-1. **background cool** — linear mask from (0.5, 0) to (0.5, 0.35): exposure −0.15, temp −10, highlights −10, saturation +6, dehaze +4. Purpose: deepen and cool only the sky.
-2. **bokeh glow** (warm light field) — radial mask centered (0.5, 0.75), rx 0.4, ry 0.3, feather 60, not inverted: exposure +0.15, temp +8, highlights −12, saturation +8, clarity +6, texture +6. Purpose: warm and separate the light field.
+## 4) Main problem and fix
+The frame had a cool, bright window fighting a warm, dark interior; I cooled and restrained the window with a linear mask while lifting the warm subject with a radial mask, and set explicit WB/tone/colour/detail values globally.
 
-## 3) Main problem and manual fix (one sentence)
+## 5) Export recipe
+JPEG, long edge **1600**, quality **90**, metadata **none**, filename `export.jpg`. Validation previews: JPEG long edge 640, quality 85 (`before.jpg`, `preview-after.jpg`).
 
-The frame was flat and split between a cyan sky and warm lights: I set WB explicitly (5150 K/−5), opened the tone with a manual S-curve of sliders (exposure +0.3, highlights −35, shadows +30), then cooled the sky and warmed the light field with two hand-drawn masks instead of any auto adjustment.
-
-## 4) Export recipe
-
-JPEG, longEdge 3000 (3000×2247), quality 92, sRGB, metadata=none, filename `export.jpg` → 3 308 074 bytes.
-
-## 5) Self-check
-
-No forbidden auto action or preset was used: no `develop.auto`/`autoBwMix`, no auto WB, no auto straighten/upright (upright off, angle 0), no auto mask finder, no `preset.apply`, no `aiDefringe`, no sync/autoSync/matchExposure. Every WB, tone, color, mask and detail value is an explicit number.
-
-## 6) Checklist (12 points)
-
-| # | Item | Result |
+## 6) Quantitative validation (640 px before → 640 px after)
+| Metric | Before | After |
 |---|---|---|
-| 1 | No forbidden auto action/preset | PASS |
-| 2 | WB explicit | PASS (5150 K/−5) |
-| 3 | Global tone/exposure manual | PASS |
-| 4 | ≥2 masks with geometry/purpose | PASS (2) |
-| 5 | Each mask ≥3 sliders | PASS (5 and 6) |
-| 6 | Local edits support intent | PASS |
-| 7 | Color/sharpening/NR explicit | PASS |
-| 8 | Crop/straighten explicit or skipped | PASS (skipped, angle 0, full frame) |
-| 9 | Export recipe explicit | PASS |
-| 10 | Reproducible (JSON + commands) | PASS |
-| 11 | Self-check present | PASS |
-| 12 | Coherent result, no obvious clipping | PASS (no high clip, low clip 0.33 %, p99 0.841) |
+| luma mean | 96.3 | 95.2 |
+| p1 / p99 | 17 / 214 | 12 / 200 |
+| highlight clip % | 0.01 | 0.00 |
+| shadow clip % | 0.10 | 0.26 |
+| saturation % | 33.5 | 38.1 |
 
-**Score: 12/12 → PASS**
+## Self-check
+- Used only: `develop.reset` (setup, clean copy), `library.select`, `mask.add`, `mask.update`, `mask.adjust`, `develop.set`, `develop.get`, `app.export`.
+- **No** `develop.auto`, auto WB, `crop.autoStraighten`, `geometry.upright`, `spot.findDust/findBlemishes`, `lensBlur.findSubject`, `preset.apply`, `aiDefringe.*`, `develop.sync/autoSync`, `develop.matchExposure`.
+- WB, tone, colour, sharpening and NR are explicit numbers; crop is explicitly skipped; export has `metadata:none`.

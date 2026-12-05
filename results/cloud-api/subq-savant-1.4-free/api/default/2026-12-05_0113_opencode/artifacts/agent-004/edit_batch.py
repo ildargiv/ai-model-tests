@@ -69,12 +69,12 @@ PHOTOS = [
         "masks": [
             {
                 "name": "Sky / window cool",
-                "shape": {"kind": "linear", "start": {"x": 0.5, "y": 0.0}, "end": {"x": 0.5, "y": 0.42}},
+                "shape": {"kind": "linear", "start": {"x": 0.5, "y": 0.42}, "end": {"x": 0.5, "y": 0.0}},
                 "values": {"temp": -18, "exposure": -0.15, "highlights": -25, "saturation": 8},
             },
             {
                 "name": "Warm subject lift",
-                "shape": {"kind": "radial", "center": {"x": 0.5, "y": 0.62}, "rx": 0.42, "ry": 0.38, "angle": 0, "feather": 0.6},
+                "shape": {"kind": "radial", "center": {"x": 0.5, "y": 0.62}, "rx": 0.42, "ry": 0.38, "angle": 0, "feather": 60},
                 "values": {"exposure": 0.25, "shadows": 20, "temp": 8, "clarity": 10},
             },
         ],
@@ -92,12 +92,12 @@ PHOTOS = [
         "masks": [
             {
                 "name": "Sky top cool-down",
-                "shape": {"kind": "linear", "start": {"x": 0.5, "y": 0.0}, "end": {"x": 0.5, "y": 0.35}},
+                "shape": {"kind": "linear", "start": {"x": 0.5, "y": 0.35}, "end": {"x": 0.5, "y": 0.0}},
                 "values": {"temp": -10, "exposure": -0.2, "highlights": -20, "saturation": 10},
             },
             {
                 "name": "Lower subject lift",
-                "shape": {"kind": "radial", "center": {"x": 0.5, "y": 0.68}, "rx": 0.45, "ry": 0.3, "angle": 0, "feather": 0.55},
+                "shape": {"kind": "radial", "center": {"x": 0.5, "y": 0.68}, "rx": 0.45, "ry": 0.3, "angle": 0, "feather": 55},
                 "values": {"exposure": 0.2, "shadows": 15, "clarity": 8, "saturation": 5},
             },
         ],
@@ -116,7 +116,7 @@ PHOTOS = [
         "masks": [
             {
                 "name": "Night subject glow",
-                "shape": {"kind": "radial", "center": {"x": 0.5, "y": 0.45}, "rx": 0.4, "ry": 0.35, "angle": 0, "feather": 0.7},
+                "shape": {"kind": "radial", "center": {"x": 0.5, "y": 0.45}, "rx": 0.4, "ry": 0.35, "angle": 0, "feather": 70},
                 "values": {"exposure": 0.3, "shadows": 15, "clarity": 10, "temp": -5},
             },
             {
@@ -156,8 +156,12 @@ def edit(photo):
 
     ids = []
     for m in photo["masks"]:
-        res = do([("mask.add", {**m["shape"], "name": m["name"]})])[0]
-        ids.append(mask_id(res["result"]))
+        res = do([("mask.add", {"kind": m["shape"]["kind"], "name": m["name"]})])[0]
+        mid = mask_id(res["result"])
+        shape = dict(m["shape"])
+        shape.setdefault("invert", False)
+        do([("mask.update", {"id": mid, "shape": shape})])
+        ids.append(mid)
 
     adjust_cmds = []
     for m, mid in zip(photo["masks"], ids):

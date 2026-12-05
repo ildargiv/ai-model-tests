@@ -1,50 +1,51 @@
-# AGENT-004 / IMG_20261025_111702.dng (copy 146) — Mode A analysis
+# AGENT-004 / IMG_20261025_111702 (Mode A)
 
-- Source: `IMG_20261025_111702.dng` (HONOR ELI-NX9, library id 113, worked on virtual copy 146)
-- Camera RAW, 3008×4016 portrait; as-shot WB 4770 K / −8; default raw sharpening 40, color NR 25
-- Skill commit `0e1891812e3dc0b5a86e607e5f93f2a493c78bc9`
+- Source: `C:\Users\User\Desktop\Honor r200\Новая папка\ТЕСТ\IMG_20261025_111702.dng`
+- Library photo id 146 → **virtual copy 152** (originals untouched)
+- Tool: LightCraft 0.22.0 via control protocol (127.0.0.1:7980)
+- Skill: `lightcraft-manual-skill` @ commit `0e1891812e3dc0b5a86e607e5f93f2a493c78bc9`
+- Attempts: 1 (one edit pass; mask geometry corrected with `mask.update` inside the same pass)
 
 ## 1) Shot analysis
+- **Light**: bright daylight exterior, portrait orientation (camera orientation "Rotated 90° CW" is applied by LightCraft), very large blue sky in the top half, scene in the lower half. Shot at 1/11676 s.
+- **WB**: as shot 4770 K / tint −8; set explicitly to **5100 K / −2** to keep the sky blue but stop it going cyan.
+- **Dynamic range**: 640 px preview before edit: luma mean 156.7/255 (bright), p1 66 (washed shadows), p99 246 (sky near clipping), highlight clipping 0.1 %, shadow clipping 0 %. The problem is high-key flatness, not crushed shadows.
+- **Subject**: the structure in the lower half.
+- **Distractions**: a very dominant sky pulling attention from the subject.
 
-- **Light**: daytime, diffuse light over a forested mountain valley; bright sky band at the top (top row ≈ 0.56/0.70/0.92 blue), midtones on the slopes, darker tree line at the bottom.
-- **WB**: as shot 4770 K/−8; the frame is strongly blue-cast by atmospheric haze (neutral b−g +0.104, r−g −0.066). The sky dominates the mean, so the cast is partly legitimate, but the forest is also too cyan.
-- **Dynamic range**: neutral p99 0.964 with 0.08 % already clipped in the sky and p1 0.263; highlights are the main risk, shadows are already open.
-- **Main subject**: the forested valley and ridges; the sky is a supporting element.
-- **Distractions**: flat, milky haze; low saturation (0.251).
-- **What to protect**: the sky (no further clipping) and natural-looking foliage colors.
+## 2) Exact develop settings (manual values only, full JSON in `develop.json`)
+| Group | Values |
+|---|---|
+| WB | temp **5100**, tint **−2** |
+| Light | exposure **−0.10**, contrast **+12**, highlights **−25**, shadows **+15**, whites **+8**, blacks **−10** |
+| Color | vibrance **+15**, saturation **+2** |
+| Detail | sharpenAmount **55**, nrLuminance **12**, nrColor **25** |
+| Crop | explicitly skipped: angle 0, full frame; the horizon/verticals were checked and needed no straighten |
 
-## 2) Masks (geometry + purpose, each ≥3 sliders)
+## 3) Local masks (2)
+1. **Sky top cool-down** (`id 1`) — linear, start `(0.5, 0.35)` → end `(0.5, 0.0)` (strongest at the top edge). Purpose: recover the sky, keep it blue, stop it dominating.
+   Sliders (4): `temp −10`, `exposure −0.2`, `highlights −20`, `saturation +10`.
+2. **Lower subject lift** (`id 2`) — radial, centre `(0.5, 0.68)`, `rx 0.45`, `ry 0.30`, angle 0°, feather 55. Purpose: separate and open the subject against the sky.
+   Sliders (4): `exposure +0.2`, `shadows +15`, `clarity +8`, `saturation +5`.
 
-1. **sky** — linear from (0.5, 0) to (0.5, 0.45): exposure −0.2, highlights −25, dehaze +10, saturation +8, temp −5. Purpose: recover the bright hazy sky and keep it blue, without touching the valley.
-2. **valley** — linear from (0.5, 1) to (0.5, 0.55): exposure +0.1, shadows +15, clarity +8, texture +6, temp +6, saturation +5. Purpose: bring back depth and warmth into the forested foreground.
+## 4) Main problem and fix
+The image was a high-key blue-sky frame with a washed lower half; I pulled the sky back with a linear mask, lifted and clarified the subject with a radial mask, and added global contrast with explicit WB/tone values.
 
-## 3) Main problem and manual fix (one sentence)
+## 5) Export recipe
+JPEG, long edge **1600**, quality **90**, metadata **none**, filename `export.jpg`. Validation previews: JPEG long edge 640, quality 85 (`before.jpg`, `preview-after.jpg`).
 
-The shot was a flat, milky-blue haze with a nearly blown sky: I warmed the WB to 5100 K/−2, cut the haze with dehaze 12 and highlights −45, and used a sky mask and a valley mask so the recovering happens where it belongs.
-
-## 4) Export recipe
-
-JPEG, longEdge 3000 (2247×3000), quality 92, sRGB, metadata=none, filename `export.jpg` → 2 276 411 bytes.
-
-## 5) Self-check
-
-No forbidden auto action or preset was used: no `develop.auto`/`autoBwMix`, no auto WB, no auto straighten/upright (upright off, angle 0), no auto mask finder, no `preset.apply`, no `aiDefringe`, no sync/autoSync/matchExposure. All values are explicit numbers.
-
-## 6) Checklist (12 points)
-
-| # | Item | Result |
+## 6) Quantitative validation (640 px before → 640 px after)
+| Metric | Before | After |
 |---|---|---|
-| 1 | No forbidden auto action/preset | PASS |
-| 2 | WB explicit | PASS (5100 K/−2) |
-| 3 | Global tone/exposure manual | PASS |
-| 4 | ≥2 masks with geometry/purpose | PASS (2) |
-| 5 | Each mask ≥3 sliders | PASS (5 and 6) |
-| 6 | Local edits support intent | PASS |
-| 7 | Color/sharpening/NR explicit | PASS |
-| 8 | Crop/straighten explicit or skipped | PASS (skipped, angle 0, full frame) |
-| 9 | Export recipe explicit | PASS |
-| 10 | Reproducible (JSON + commands) | PASS |
-| 11 | Self-check present | PASS |
-| 12 | Coherent result, no obvious clipping | PASS (0 % high clip, p99 0.921) |
+| luma mean | 156.7 | 138.5 |
+| p1 / p99 | 66 / 246 | 58 / 232 |
+| highlight clip % | 0.10 | 0.01 |
+| shadow clip % | 0.00 | 0.00 |
+| saturation % | 25.0 | 31.8 |
 
-**Score: 12/12 → PASS**
+Note: earlier `preview.jpg` of the original was discarded as a baseline because the master photo carried previous edits; `before.jpg` was re-exported from the reset virtual copy.
+
+## Self-check
+- Used only: `develop.reset` (setup), `library.select`, `mask.add`, `mask.update`, `mask.adjust`, `develop.set`, `develop.get`, `app.export`.
+- **No** `develop.auto`, auto WB, `crop.autoStraighten`, `geometry.upright`, `spot.findDust/findBlemishes`, `lensBlur.findSubject`, `preset.apply`, `aiDefringe.*`, `develop.sync/autoSync`, `develop.matchExposure`.
+- WB, tone, colour, sharpening and NR are explicit numbers; crop is explicitly skipped; export has `metadata:none`.

@@ -163,9 +163,9 @@
             "angle": 0.0,
             "center": {
               "x": 0.5,
-              "y": 0.5
+              "y": 0.45
             },
-            "feather": 0.7,
+            "feather": 70.0,
             "invert": false,
             "kind": "radial",
             "rx": 0.4,
@@ -209,12 +209,12 @@
           "shape": {
             "end": {
               "x": 0.5,
-              "y": 0.6
+              "y": 1.0
             },
             "kind": "linear",
             "start": {
               "x": 0.5,
-              "y": 0.25
+              "y": 0.75
             }
           }
         }
