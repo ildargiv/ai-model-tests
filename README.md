@@ -1,11 +1,48 @@
 ﻿# ai-model-tests
 
-A set of reproducible tests for quickly evaluating LLM / agentic model capabilities. Each test has an ID, a clear prompt, pass/fail criteria, and a reporting template.
+> **A public, reproducible smoke-test suite for LLM & agentic model capabilities.**
+> **47 numbered tests** across 12 categories — visual SVG, mini-games, web pages, apps, instruction following, extraction, coding, reasoning, tool-calling, Blender scripting, agentic photo/printing skills, and an integration showcase.
 
-🌐 **Site:** https://ildargiv.github.io/ai-model-tests/  
+[![Site](https://img.shields.io/badge/site-ildargiv.github.io/ai-model-tests-8ab4ff)](https://ildargiv.github.io/ai-model-tests/) [![Tests](https://img.shields.io/badge/tests-47-7dd3a7)]() [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Release](https://img.shields.io/github/v/release/ildargiv/ai-model-tests?label=release)](https://github.com/ildargiv/ai-model-tests/releases)
+
+🌐 **Site:** https://ildargiv.github.io/ai-model-tests/ · **Methodology:** [METHODOLOGY.md](METHODOLOGY.md) · **Results:** [`results/`](results/)  
 📄 Translations: [Русский](translations/README.ru.md) · [简体中文](translations/README.zh-CN.md) · [Español](translations/README.es.md) · [Português (BR)](translations/README.pt-BR.md) · [Deutsch](translations/README.de.md) · [Français](translations/README.fr.md) · [日本語](translations/README.ja.md) · [한국어](translations/README.ko.md)
 
-These are **qualitative smoke tests** (capability checks), not performance benchmarks. Results can be published in hardware/model flight logs (for example, GPU flight-log repos) as a separate block, without mixing them with speed metrics.
+These are **qualitative smoke tests** (capability checks), not performance benchmarks. Results are published in hardware/model flight logs (for example, the GPU flight-log repos) as a separate block, without mixing them with speed metrics.
+
+## Real results — examples produced by models on this suite
+
+Click any image to open it full-size. Everything is reproducible from the test prompts.
+
+| SVG · [SVG-001](tests/SVG-001-lobster-conductor.md) | Game · [GAME-001](tests/GAME-001-mario-mini-platformer.md) | Game · [GAME-002](tests/GAME-002-dungeon-key-escape.md) | App · [APP-002](tests/APP-002-retro-desktop-os.md) |
+|---|---|---|---|
+| ![SVG-001](docs/samples/svg-lobster.jpg) | ![GAME-001](docs/samples/game-mario.jpg) | ![GAME-002](docs/samples/game-dungeon.jpg) | ![APP-002](docs/samples/app-retro-os.jpg) |
+| Blender · [BLENDER-001](tests/BLENDER-001-procedural-desk-scene.md) | Blender · [BLENDER-002](tests/BLENDER-002-mechanical-wall-clock.md) | Photo · [AGENT-003](tests/AGENT-003-lightcraft-pro-free.md) | 3D · [AGENT-005](tests/AGENT-005-city3d-real-district-super-test.md) |
+| ![BLENDER-001](docs/samples/blender-desk.jpg) | ![BLENDER-002](docs/samples/blender-clock.jpg) | ![AGENT-003](docs/samples/photo-blue-hour.jpg) | ![AGENT-005](docs/samples/city3d.jpg) |
+
+**Latest run:** [results/cloud-api/subq-savant-1.4-free](../results/cloud-api/subq-savant-1.4-free/api/default/2026-12-05_0113_opencode/run.md) — SubQ Savant 1.4 Free (API): **27 PASS, 1 pending** — SVG 001–007, GAME 001–004, APP 001–002, IF 001–003, EXTRACT-001, CODE 001–002, REASON-001, TOOL-001, BLENDER 001–002, AGENT 001–003 & 005.  
+🔗 Open the full run viewer: [`opencode/2026-12-05_0113_opencode/gallery.html`](results/cloud-api/subq-savant-1.4-free/api/default/2026-12-05_0113_opencode/gallery.html)
+
+## Quick start
+
+```sh
+# 1. Pick a test by ID, 2. give a model ONLY the prompt from the test file
+# 3. save the raw output, 4. score it against the test's checklist
+# Examples (easiest first): IF-001, REASON-001, CODE-002, SVG-001, GAME-001
+```
+
+1. Pick any test below by ID and copy its `## Prompt`.
+2. Record the setup: model, quant/size, reasoning level, engine/runtime, temperature, seed, date, hardware.
+3. Give the model **only the prompt** (no hints unless the test allows it).
+4. Save the raw response and the artifact (SVG/HTML/JSON/py/blend/log).
+5. Score against the checklist: `PASS` / `PARTIAL` / `FAIL` + one short note, then publish.
+
+## Why this suite
+
+- **Fixed, public prompts** — every test sends the same verbatim prompt, so models are comparable.
+- **Objective checklists first** — scoring is by eye/run, no hidden magic; small details catch "almost right".
+- **Failures are useful** — a FAIL is a valid result; record it as-is, never invent scores.
+- **Quality ≠ speed** — these are capability checks, kept separate from tok/s / TTFT anchors.
 
 ## Methodology
 

@@ -79,18 +79,31 @@ T = {
 
 
 UI = {
- "en": {"p_tests":"47 tests","p_cats":"10 categories","p_lang":"English canonical","s_tests":"Tests","s_cats":"Categories","s_method":"Methodology","s_quality":"Quality checks"},
- "ru": {"p_tests":"47 тестов","p_cats":"10 категорий","p_lang":"Канонический язык — английский","s_tests":"Тесты","s_cats":"Категории","s_method":"Методика","s_quality":"Проверки качества"},
- "zh-CN": {"p_tests":"47 个测试","p_cats":"10 个类别","p_lang":"英文为规范语言","s_tests":"测试","s_cats":"类别","s_method":"方法论","s_quality":"质量检查"},
- "es": {"p_tests":"47 pruebas","p_cats":"10 categorías","p_lang":"inglés canónico","s_tests":"Pruebas","s_cats":"Categorías","s_method":"Metodología","s_quality":"Pruebas de calidad"},
- "pt-BR": {"p_tests":"47 testes","p_cats":"10 categorias","p_lang":"inglês canônico","s_tests":"Testes","s_cats":"Categorias","s_method":"Metodologia","s_quality":"Verificações de qualidade"},
- "de": {"p_tests":"47 Tests","p_cats":"10 Kategorien","p_lang":"Englisch kanonisch","s_tests":"Tests","s_cats":"Kategorien","s_method":"Methodik","s_quality":"Qualitätsprüfungen"},
- "fr": {"p_tests":"47 tests","p_cats":"10 catégories","p_lang":"anglais canonique","s_tests":"Tests","s_cats":"Catégories","s_method":"Méthodologie","s_quality":"Contrôles qualité"},
- "ja": {"p_tests":"47 テスト","p_cats":"10 カテゴリ","p_lang":"英語が正本","s_tests":"テスト","s_cats":"カテゴリ","s_method":"方法論","s_quality":"品質チェック"},
- "ko": {"p_tests":"47개 테스트","p_cats":"10개 카테고리","p_lang":"영어 정본","s_tests":"테스트","s_cats":"카테고리","s_method":"방법론","s_quality":"품질 검사"},
+ "en": {"p_tests":"47 tests","p_cats":"12 categories","p_lang":"English canonical","s_tests":"Tests","s_cats":"Categories","s_method":"Methodology","s_quality":"Quality checks"},
+ "ru": {"p_tests":"47 тестов","p_cats":"12 категорий","p_lang":"Канонический язык — английский","s_tests":"Тесты","s_cats":"Категории","s_method":"Методика","s_quality":"Проверки качества"},
+ "zh-CN": {"p_tests":"47 个测试","p_cats":"12 个类别","p_lang":"英文为规范语言","s_tests":"测试","s_cats":"类别","s_method":"方法论","s_quality":"质量检查"},
+ "es": {"p_tests":"47 pruebas","p_cats":"12 categorías","p_lang":"inglés canónico","s_tests":"Pruebas","s_cats":"Categorías","s_method":"Metodología","s_quality":"Pruebas de calidad"},
+ "pt-BR": {"p_tests":"47 testes","p_cats":"12 categorias","p_lang":"inglês canônico","s_tests":"Testes","s_cats":"Categorias","s_method":"Metodologia","s_quality":"Verificações de qualidade"},
+ "de": {"p_tests":"47 Tests","p_cats":"12 Kategorien","p_lang":"Englisch kanonisch","s_tests":"Tests","s_cats":"Kategorien","s_method":"Methodik","s_quality":"Qualitätsprüfungen"},
+ "fr": {"p_tests":"47 tests","p_cats":"12 catégories","p_lang":"anglais canonique","s_tests":"Tests","s_cats":"Catégories","s_method":"Méthodologie","s_quality":"Contrôles qualité"},
+ "ja": {"p_tests":"47 テスト","p_cats":"12 カテゴリ","p_lang":"英語が正本","s_tests":"テスト","s_cats":"カテゴリ","s_method":"方法論","s_quality":"品質チェック"},
+ "ko": {"p_tests":"47개 테스트","p_cats":"12개 카테고리","p_lang":"영어 정본","s_tests":"테스트","s_cats":"카테고리","s_method":"방법론","s_quality":"품질 검사"},
 }
 
 repo = "https://github.com/ildargiv/ai-model-tests"
+
+EX = {
+ "en": {"h1_sub":"reproducible quality tests for LLM & agentic models","cta_view":"View tests","cta_run":"Run your own","feat_h":"Real results","feat_sub":"Artifacts from actual runs of this suite: SVGs, games, apps, Blender renders and photo edits.","s1":"Pick a test","s2":"Record the setup","s3":"Run \u0026 save output","s4":"Score \u0026 publish","pub_h":"Publish \u0026 compare","pub_sub":"Run the tests on any GPU, CPU or Mac; publish here or in a matching GPU journal.","pub_gpu":"GPU flight-log journals","s_runs":"Published runs"},
+ "ru": {"h1_sub":"воспроизводимые качественные тесты для LLM и агентных моделей","cta_view":"Смотреть тесты","cta_run":"Запустить свой прогон","feat_h":"Реальные результаты","feat_sub":"Артефакты реальных прогонов набора: SVG, игры, приложения, рендеры Blender и фотообработка.","s1":"Выберите тест","s2":"Зафиксируйте условия","s3":"Запустите и сохраните вывод","s4":"Оцените и опубликуйте","pub_h":"Публикация и сравнение","pub_sub":"Запускайте тесты на любой GPU/CPU/Mac, публикуйте здесь или в подходящем GPU-журнале.","pub_gpu":"GPU-журналы","s_runs":"Опубликовано прогонов"},
+ "zh-CN": {"h1_sub":"LLM 与智能体模型的可复现质量测试","cta_view":"查看测试","cta_run":"自己运行","feat_h":"真实结果","feat_sub":"本套件真实运行的产物：SVG、游戏、应用、Blender 渲染和照片编辑。","s1":"选择测试","s2":"记录环境","s3":"运行并保存输出","s4":"评分并发布","pub_h":"发布与对比","pub_sub":"在任何 GPU/CPU/Mac 上运行测试，在这里或匹配的 GPU 日志中发布。","pub_gpu":"GPU 日志","s_runs":"已发布运行"},
+ "es": {"h1_sub":"pruebas de calidad reproducibles para LLM y agentes","cta_view":"Ver tests","cta_run":"Ejecuta el tuyo","feat_h":"Resultados reales","feat_sub":"Artefactos de ejecuciones reales de esta suite: SVGs, juegos, apps, renders de Blender y ediciones de foto.","s1":"Elige un test","s2":"Registra la configuración","s3":"Ejecuta y guarda","s4":"Puntúa y publica","pub_h":"Publicar y comparar","pub_sub":"Ejecuta los tests en cualquier GPU/CPU/Mac y publica aquí o en un journal de GPU.","pub_gpu":"Journals de GPU","s_runs":"Runs publicados"},
+ "pt-BR": {"h1_sub":"testes de qualidade reproduzíveis para LLMs e agentes","cta_view":"Ver testes","cta_run":"Rode o seu","feat_h":"Resultados reais","feat_sub":"Artefatos de execuções reais desta suíte: SVGs, jogos, apps, renderizações Blender e edições de foto.","s1":"Escolha um teste","s2":"Registre a configuração","s3":"Rode e salve a saída","s4":"Avalie e publique","pub_h":"Publicar e comparar","pub_sub":"Rode os testes em qualquer GPU/CPU/Mac e publique aqui ou em um journal de GPU.","pub_gpu":"Journals de GPU","s_runs":"Runs publicados"},
+ "de": {"h1_sub":"reproduzierbare Qualitätstests für LLM & Agenten","cta_view":"Tests ansehen","cta_run":"Selbst testen","feat_h":"Echte Ergebnisse","feat_sub":"Artefakte echter Läufe dieser Suite: SVGs, Spiele, Apps, Blender-Renderings und Fotobearbeitungen.","s1":"Test auswählen","s2":"Setup festhalten","s3":"Ausführen \u0026 speichern","s4":"Bewerten \u0026 veröffentlichen","pub_h":"Veröffentlichen \u0026 vergleichen","pub_sub":"Tests auf jeder GPU/CPU/Mac ausführen und hier oder im GPU-Journal veröffentlichen.","pub_gpu":"GPU-Journale","s_runs":"Veröffentlichte Läufe"},
+ "fr": {"h1_sub":"tests de qualité reproductibles pour LLM et agents","cta_view":"Voir les tests","cta_run":"Lancez le vôtre","feat_h":"Résultats réels","feat_sub":"Artefacts de vrais run de cette suite : SVG, jeux, apps, rendus Blender et retouches photo.","s1":"Choisir un test","s2":"Noter la config","s3":"Lancer \u0026 sauvegarder","s4":"Noter \u0026 publier","pub_h":"Publier et comparer","pub_sub":"Lancez les tests sur n'importe quel GPU/CPU/Mac et publiez ici ou dans un journal GPU.","pub_gpu":"Journals GPU","s_runs":"Runs publiés"},
+ "ja": {"h1_sub":"LLM・エージェント向けの再現可能な品質テスト","cta_view":"テストを見る","cta_run":"自分で実行","feat_h":"実際の結果","feat_sub":"このスイートの実際のランの成果物（SVG、ゲーム、アプリ、Blenderレンダー、写真編集）。","s1":"テストを選ぶ","s2":"環境を記録","s3":"実行して保存","s4":"採点して公開","pub_h":"公開と比較","pub_sub":"任意のGPU/CPU/Macでテストを実行し、ここまたはGPUジャーナルに公開。","pub_gpu":"GPUジャーナル","s_runs":"公開済みラン"},
+ "ko": {"h1_sub":"LLM·에이전트용 재현 가능한 품질 테스트","cta_view":"테스트 보기","cta_run":"직접 실행","feat_h":"실제 결과","feat_sub":"이 스위트의 실제 실행 산출물(SVG, 게임, 앱, Blender 렌더, 사진 편집).","s1":"테스트 선택","s2":"환경 기록","s3":"실행 및 저장","s4":"채점 후 게시","pub_h":"게시 및 비교","pub_sub":"모든 GPU/CPU/Mac에서 테스트 실행 후 여기 또는 GPU 저널에 게시.","pub_gpu":"GPU 저널","s_runs":"게시된 실행"},
+}
+
 
 def lang_links(current):
     parts = []
@@ -112,46 +125,93 @@ for code, label, fname in langs:
     cats_html = "\n".join([f'<div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">{c}</div><div class="l">{d}</div></div>' for c,d in t["cats"]])
     principles = "\n".join([f"<li>{p}</li>" for p in t["principles"]])
     how = "\n".join([f"<li>{x}</li>" for x in [t["how_1"],t["how_2"],t["how_3"],t["how_4"]]])
-    html = f"""<!doctype html>
-<html lang=\"{code}\">
+    html = f"""<html lang="{code}">
 <head>
-  <meta charset=\"utf-8\">
-  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{t['title']}</title>
-  <meta name=\"description\" content=\"{t['lead']}\">
-  <link rel=\"stylesheet\" href=\"style.css\">
+  <meta name="description" content="{t['lead']}">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class=\"wrap\">
+  <div class="wrap">
     <header>
-      <div class=\"topbar\">
-        <div class=\"brand\">
-          <h1>{t['h1']}</h1>
-          <p>{t['lead']}</p>
+      <div class="topbar">
+        <div class="brand">
+          <span class="logo">AI</span>
+          <h1><span>{t['h1']}</span></h1>
         </div>
-        <nav class=\"lang\" aria-label=\"Language\">{lang_links(code)}</nav>
+        <nav class="lang" aria-label="Language">{lang_links(code)}</nav>
       </div>
     </header>
-    <div class=\"hero\">
-      <div class=\"panel\"><h2>{t['about_h']}</h2><p class=\"muted\">{t['about_p']}</p>
-        <div class=\"pills\"><span class=\"pill\">{UI[code]['p_tests']}</span><span class=\"pill\">{UI[code]['p_cats']}</span><span class=\"pill\">PASS / PARTIAL / FAIL</span><span class=\"pill\">{UI[code]['p_lang']}</span></div></div>
-      <div class=\"panel\"><h2>{t['how_h']}</h2><ol class=\"muted\">{how}</ol></div>
+
+    <div class="hero">
+      <h1>{t['h1']}<br><b>{EX[code]['h1_sub']}</b></h1>
+      <p class="lead">{t['lead']}</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#tests">{EX[code]['cta_run']} &#8594;</a>
+        <a class="btn" href="#results">{EX[code]['cta_view']}</a>
+      </div>
+      <div class="pills"><span class="pill">{UI[code]['p_tests']}</span><span class="pill">{UI[code]['p_cats']}</span><span class="pill">PASS / PARTIAL / FAIL</span><span class="pill">{UI[code]['p_lang']}</span></div>
     </div>
-    <div class=\"grid\">
-      <div class=\"stat\"><div class=\"n\">47</div><div class=\"l\">{UI[code]['s_tests']}</div></div>
-      <div class=\"stat\"><div class=\"n\">10</div><div class=\"l\">{UI[code]['s_cats']}</div></div>
-      <div class=\"stat\"><div class=\"n\">v1</div><div class=\"l\">{UI[code]['s_method']}</div></div>
-      <div class=\"stat\"><div class=\"n\">Smoke</div><div class=\"l\">{UI[code]['s_quality']}</div></div>
+
+    <div class="stats">
+      <div class="stat"><div class="n">47</div><div class="l">{UI[code]['s_tests']}</div></div>
+      <div class="stat"><div class="n">12</div><div class="l">{UI[code]['s_cats']}</div></div>
+      <div class="stat"><div class="n">v1</div><div class="l">{UI[code]['s_method']}</div></div>
+      <div class="stat"><div class="n">2</div><div class="l">{EX[code]['s_runs']}</div></div>
     </div>
-    <section><h2>{t['cats_h']}</h2><div class=\"grid\" style=\"grid-template-columns: repeat(3, 1fr);\">{cats_html}</div></section>
-    <section><h2>{t['table_h']}</h2><div class=\"table-wrap\"><table><thead><tr><th>{t['th'][0]}</th><th>{t['th'][1]}</th><th>{t['th'][2]}</th><th>{t['th'][3]}</th></tr></thead><tbody>{rows}</tbody></table></div></section>
-    <section class=\"hero\" style=\"padding-top:20px;\">
-      <div class=\"panel\"><h2>{t['principles_h']}</h2><ul class=\"muted\">{principles}</ul></div>
-      <div class=\"panel\"><h2>{t['links_h']}</h2><p class=\"muted\">{t['links_p']}</p><p><a href=\"{repo}\">GitHub repository</a><br><a href=\"{repo}/blob/master/METHODOLOGY.md\">METHODOLOGY.md</a><br><a href=\"{repo}/tree/master/tests\">tests/</a><br><a href=\"{repo}/tree/master/results\">results/ (publish your run)</a></p><p class=\"muted\" style=\"margin-top:10px\">GPU journals: <a href=\"https://github.com/ildargiv/ai-flight-log-v100/tree/master/quality-tests\">V100 32GB</a> · <a href=\"https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/master/quality-tests\">V100 16GB</a> · <a href=\"https://github.com/ildargiv/rtx3060-strata-tuning/tree/master/quality-tests\">RTX 3060</a> · <a href=\"https://github.com/ildargiv/cmp90hx-strata-tuning/tree/master/quality-tests\">CMP 90HX</a></p></div>
+
+    <section id="results">
+      <div class="section-head"><h2>{EX[code]['feat_h']}</h2></div>
+      <p class="lede">{EX[code]['feat_sub']}</p>
+      <div class="samples">
+        <a class="sample" href="samples/svg-lobster.jpg"><img src="samples/svg-lobster.jpg" alt="SVG-001"><div class="cap"><span>SVG-001 Lobster conductor</span><span class="k">SVG</span></div></a>
+        <a class="sample" href="samples/game-mario.jpg"><img src="samples/game-mario.jpg" alt="GAME-001"><div class="cap"><span>GAME-001 Mini platformer</span><span class="k">GAME</span></div></a>
+        <a class="sample" href="samples/game-dungeon.jpg"><img src="samples/game-dungeon.jpg" alt="GAME-002"><div class="cap"><span>GAME-002 Dungeon</span><span class="k">GAME</span></div></a>
+        <a class="sample" href="samples/app-retro-os.jpg"><img src="samples/app-retro-os.jpg" alt="APP-002"><div class="cap"><span>APP-002 Retro OS</span><span class="k">APP</span></div></a>
+        <a class="sample" href="samples/blender-desk.jpg"><img src="samples/blender-desk.jpg" alt="BLENDER-001"><div class="cap"><span>BLENDER-001 Desk</span><span class="k">BLENDER</span></div></a>
+        <a class="sample" href="samples/blender-clock.jpg"><img src="samples/blender-clock.jpg" alt="BLENDER-002"><div class="cap"><span>BLENDER-002 Clock</span><span class="k">BLENDER</span></div></a>
+        <a class="sample" href="samples/photo-blue-hour.jpg"><img src="samples/photo-blue-hour.jpg" alt="AGENT-003"><div class="cap"><span>AGENT-003 Photo edit</span><span class="k">AGENT</span></div></a>
+        <a class="sample" href="samples/city3d.jpg"><img src="samples/city3d.jpg" alt="AGENT-005"><div class="cap"><span>AGENT-005 City3D</span><span class="k">AGENT</span></div></a>
+      </div>
     </section>
-    <div class=\"footer\"><div>{t['footer']}</div><div style=\"margin-top:8px;\">© ai-model-tests · <a href=\"{repo}\">GitHub</a></div></div>
+
+    <section>
+      <div class="section-head"><h2>{t['how_h']}</h2></div>
+      <div class="steps">
+        <div class="step"><h3>{EX[code]['s1']}</h3><p>{t['how_1']}</p></div>
+        <div class="step"><h3>{EX[code]['s2']}</h3><p>{t['how_2']}</p></div>
+        <div class="step"><h3>{EX[code]['s3']}</h3><p>{t['how_3']}</p></div>
+        <div class="step"><h3>{EX[code]['s4']}</h3><p>{t['how_4']}</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>{t['cats_h']}</h2></div>
+      <div class="grid-3">{cats_html}</div>
+    </section>
+
+    <section id="tests">
+      <div class="section-head"><h2>{t['table_h']}</h2></div>
+      <div class="table-wrap"><table><thead><tr><th>{t['th'][0]}</th><th>{t['th'][1]}</th><th>{t['th'][2]}</th><th>{t['th'][3]}</th></tr></thead><tbody>{rows}</tbody></table></div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>{EX[code]['pub_h']}</h2></div>
+      <p class="lede">{EX[code]['pub_sub']}</p>
+      <div class="grid">
+        <div class="panel"><h2>{t['principles_h']}</h2><ul class="muted">{principles}</ul></div>
+        <div class="panel"><h2>{t['links_h']}</h2><p class="muted">{t['links_p']}</p><p><a href="{repo}">GitHub repository</a><br><a href="{repo}/blob/master/METHODOLOGY.md">METHODOLOGY.md</a><br><a href="{repo}/tree/master/tests">tests/</a><br><a href="{repo}/tree/master/results">results/ (publish your run)</a></p><p class="muted" style="margin-top:12px">{EX[code]['pub_gpu']}:</p><p style="margin-top:6px"><a href="https://github.com/ildargiv/ai-flight-log-v100/tree/master/quality-tests">V100 32GB</a> &middot; <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/master/quality-tests">V100 16GB</a> &middot; <a href="https://github.com/ildargiv/rtx3060-strata-tuning/tree/master/quality-tests">RTX 3060</a> &middot; <a href="https://github.com/ildargiv/cmp90hx-strata-tuning/tree/master/quality-tests">CMP 90HX</a></p></div>
+      </div>
+    </section>
+
+    <div class="footer">
+      <div>{t['footer']}</div>
+      <div class="links"><a href="{repo}">GitHub</a><a href="style.css">CSS</a><span>&copy; ai-model-tests</span></div>
+    </div>
   </div>
 </body>
-</html>"""
+"""
     (docs / fname).write_text(html, encoding='utf-8')
     print('wrote', fname)

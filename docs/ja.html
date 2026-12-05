@@ -1,4 +1,3 @@
-<!doctype html>
 <html lang="ja">
 <head>
   <meta charset="utf-8">
@@ -12,8 +11,8 @@
     <header>
       <div class="topbar">
         <div class="brand">
-          <h1>AI Model Tests</h1>
-          <p>LLM/エージェントの能力を評価するための、公開・再現可能なスモークテスト集です。性能ベンチマークではなく、モデルが実際に何をできるかを確認します。</p>
+          <span class="logo">AI</span>
+          <h1><span>AI Model Tests</span></h1>
         </div>
         <nav class="lang" aria-label="Language"><a href="index.html">English</a>
 <a href="ru.html">Русский</a>
@@ -26,27 +25,62 @@
 <a href="ko.html">한국어</a></nav>
       </div>
     </header>
+
     <div class="hero">
-      <div class="panel"><h2>これは何か</h2><p class="muted">SVG、ミニゲーム、アプリ、指示追従、抽出、コード、推論、ツール呼び出し、Blenderスクリプト、エージェント写真編集をカバーする47個の番号付きテスト。各テストには固定プロンプト、チェックリスト、合格基準、よくある失敗があります。</p>
-        <div class="pills"><span class="pill">47 テスト</span><span class="pill">10 カテゴリ</span><span class="pill">PASS / PARTIAL / FAIL</span><span class="pill">英語が正本</span></div></div>
-      <div class="panel"><h2>使い方</h2><ol class="muted"><li>IDでテストを選び、プロンプトをそのまま送る。</li>
-<li>モデル/ランタイム/設定/ハードウェアを記録する。</li>
-<li>生の出力と成果物（SVG/HTML/JSON/py/blend/log）を保存する。</li>
-<li>チェックリストで採点：PASS / PARTIAL / FAIL。</li></ol></div>
+      <h1>AI Model Tests<br><b>LLM・エージェント向けの再現可能な品質テスト</b></h1>
+      <p class="lead">LLM/エージェントの能力を評価するための、公開・再現可能なスモークテスト集です。性能ベンチマークではなく、モデルが実際に何をできるかを確認します。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#tests">自分で実行 &#8594;</a>
+        <a class="btn" href="#results">テストを見る</a>
+      </div>
+      <div class="pills"><span class="pill">47 テスト</span><span class="pill">12 カテゴリ</span><span class="pill">PASS / PARTIAL / FAIL</span><span class="pill">英語が正本</span></div>
     </div>
-    <div class="grid">
+
+    <div class="stats">
       <div class="stat"><div class="n">47</div><div class="l">テスト</div></div>
-      <div class="stat"><div class="n">10</div><div class="l">カテゴリ</div></div>
+      <div class="stat"><div class="n">12</div><div class="l">カテゴリ</div></div>
       <div class="stat"><div class="n">v1</div><div class="l">方法論</div></div>
-      <div class="stat"><div class="n">Smoke</div><div class="l">品質チェック</div></div>
+      <div class="stat"><div class="n">2</div><div class="l">公開済みラン</div></div>
     </div>
-    <section><h2>カテゴリ</h2><div class="grid" style="grid-template-columns: repeat(3, 1fr);"><div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">SVG</div><div class="l">構図、幾何、オブジェクト数</div></div>
+
+    <section id="results">
+      <div class="section-head"><h2>実際の結果</h2></div>
+      <p class="lede">このスイートの実際のランの成果物（SVG、ゲーム、アプリ、Blenderレンダー、写真編集）。</p>
+      <div class="samples">
+        <a class="sample" href="samples/svg-lobster.jpg"><img src="samples/svg-lobster.jpg" alt="SVG-001"><div class="cap"><span>SVG-001 Lobster conductor</span><span class="k">SVG</span></div></a>
+        <a class="sample" href="samples/game-mario.jpg"><img src="samples/game-mario.jpg" alt="GAME-001"><div class="cap"><span>GAME-001 Mini platformer</span><span class="k">GAME</span></div></a>
+        <a class="sample" href="samples/game-dungeon.jpg"><img src="samples/game-dungeon.jpg" alt="GAME-002"><div class="cap"><span>GAME-002 Dungeon</span><span class="k">GAME</span></div></a>
+        <a class="sample" href="samples/app-retro-os.jpg"><img src="samples/app-retro-os.jpg" alt="APP-002"><div class="cap"><span>APP-002 Retro OS</span><span class="k">APP</span></div></a>
+        <a class="sample" href="samples/blender-desk.jpg"><img src="samples/blender-desk.jpg" alt="BLENDER-001"><div class="cap"><span>BLENDER-001 Desk</span><span class="k">BLENDER</span></div></a>
+        <a class="sample" href="samples/blender-clock.jpg"><img src="samples/blender-clock.jpg" alt="BLENDER-002"><div class="cap"><span>BLENDER-002 Clock</span><span class="k">BLENDER</span></div></a>
+        <a class="sample" href="samples/photo-blue-hour.jpg"><img src="samples/photo-blue-hour.jpg" alt="AGENT-003"><div class="cap"><span>AGENT-003 Photo edit</span><span class="k">AGENT</span></div></a>
+        <a class="sample" href="samples/city3d.jpg"><img src="samples/city3d.jpg" alt="AGENT-005"><div class="cap"><span>AGENT-005 City3D</span><span class="k">AGENT</span></div></a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>使い方</h2></div>
+      <div class="steps">
+        <div class="step"><h3>テストを選ぶ</h3><p>IDでテストを選び、プロンプトをそのまま送る。</p></div>
+        <div class="step"><h3>環境を記録</h3><p>モデル/ランタイム/設定/ハードウェアを記録する。</p></div>
+        <div class="step"><h3>実行して保存</h3><p>生の出力と成果物（SVG/HTML/JSON/py/blend/log）を保存する。</p></div>
+        <div class="step"><h3>採点して公開</h3><p>チェックリストで採点：PASS / PARTIAL / FAIL。</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>カテゴリ</h2></div>
+      <div class="grid-3"><div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">SVG</div><div class="l">構図、幾何、オブジェクト数</div></div>
 <div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">GAME/APP</div><div class="l">単一HTMLのゲームとユーティリティ</div></div>
 <div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">IF/EXTRACT</div><div class="l">厳密な形式と構造化抽出</div></div>
 <div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">CODE/REASON</div><div class="l">デバッグ、実装、論理トラップ</div></div>
 <div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">TOOL/AGENT</div><div class="l">ツール呼び出し規律と実際のスキル手順</div></div>
-<div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">BLENDER</div><div class="l">bpyスクリプトによる複雑な3Dシーン</div></div></div></section>
-    <section><h2>テスト一覧</h2><div class="table-wrap"><table><thead><tr><th>ID</th><th>カテゴリ</th><th>テスト</th><th>確認内容</th></tr></thead><tbody><tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-001-lobster-conductor.md'>SVG-001</a></td><td>SVG</td><td>Lobster conductor at rehearsal</td><td>Dense scene, object counting</td></tr>
+<div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">BLENDER</div><div class="l">bpyスクリプトによる複雑な3Dシーン</div></div></div>
+    </section>
+
+    <section id="tests">
+      <div class="section-head"><h2>テスト一覧</h2></div>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th>カテゴリ</th><th>テスト</th><th>確認内容</th></tr></thead><tbody><tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-001-lobster-conductor.md'>SVG-001</a></td><td>SVG</td><td>Lobster conductor at rehearsal</td><td>Dense scene, object counting</td></tr>
 <tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-002-snail-house-cross-section.md'>SVG-002</a></td><td>SVG</td><td>Snail house cross-section</td><td>Nested geometry, spatial logic</td></tr>
 <tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-003-analog-clock.md'>SVG-003</a></td><td>SVG</td><td>Analog clock 10:10:30</td><td>Geometric accuracy</td></tr>
 <tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-004-burger-exploded-diagram.md'>SVG-004</a></td><td>SVG</td><td>Burger exploded diagram</td><td>Technical diagram, ordering</td></tr>
@@ -92,16 +126,25 @@
 <tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/AGENT-010-kopitehnik-export-pipeline.md'>AGENT-010</a></td><td>AGENT</td><td>KopiTehnik Print: export pipeline</td><td>JPEG/TIFF/PNG/PDF, output folders</td></tr>
 <tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/AGENT-011-kopitehnik-counter-journal-audit.md'>AGENT-011</a></td><td>AGENT</td><td>KopiTehnik Print: counter audit</td><td>Print counter, journal, CSV</td></tr>
 <tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/AGENT-012-kopitehnik-agent-safety.md'>AGENT-012</a></td><td>AGENT</td><td>KopiTehnik Print: agent safety</td><td>Dry-run, roots, max_sheets</td></tr>
-<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SUPER-001-results-showcase-site.md'>SUPER-001</a></td><td>SUPER</td><td>Results showcase site</td><td>Run folder -> results site (gallery, playable)</td></tr></tbody></table></div></section>
-    <section class="hero" style="padding-top:20px;">
-      <div class="panel"><h2>原則</h2><ul class="muted"><li>固定・公開プロンプト。</li>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SUPER-001-results-showcase-site.md'>SUPER-001</a></td><td>SUPER</td><td>Results showcase site</td><td>Run folder -> results site (gallery, playable)</td></tr></tbody></table></div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>公開と比較</h2></div>
+      <p class="lede">任意のGPU/CPU/Macでテストを実行し、ここまたはGPUジャーナルに公開。</p>
+      <div class="grid">
+        <div class="panel"><h2>原則</h2><ul class="muted"><li>固定・公開プロンプト。</li>
 <li>まず客観的チェックリスト。</li>
 <li>細部が重要。</li>
 <li>失敗も有用な結果。</li>
 <li>品質テストは速度指標と分離。</li></ul></div>
-      <div class="panel"><h2>リンク</h2><p class="muted">リポジトリ、方法論、テストファイル：</p><p><a href="https://github.com/ildargiv/ai-model-tests">GitHub repository</a><br><a href="https://github.com/ildargiv/ai-model-tests/blob/master/METHODOLOGY.md">METHODOLOGY.md</a><br><a href="https://github.com/ildargiv/ai-model-tests/tree/master/tests">tests/</a><br><a href="https://github.com/ildargiv/ai-model-tests/tree/master/results">results/ (publish your run)</a></p><p class="muted" style="margin-top:10px">GPU journals: <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/master/quality-tests">V100 32GB</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/master/quality-tests">V100 16GB</a> · <a href="https://github.com/ildargiv/rtx3060-strata-tuning/tree/master/quality-tests">RTX 3060</a> · <a href="https://github.com/ildargiv/cmp90hx-strata-tuning/tree/master/quality-tests">CMP 90HX</a></p></div>
+        <div class="panel"><h2>リンク</h2><p class="muted">リポジトリ、方法論、テストファイル：</p><p><a href="https://github.com/ildargiv/ai-model-tests">GitHub repository</a><br><a href="https://github.com/ildargiv/ai-model-tests/blob/master/METHODOLOGY.md">METHODOLOGY.md</a><br><a href="https://github.com/ildargiv/ai-model-tests/tree/master/tests">tests/</a><br><a href="https://github.com/ildargiv/ai-model-tests/tree/master/results">results/ (publish your run)</a></p><p class="muted" style="margin-top:12px">GPUジャーナル:</p><p style="margin-top:6px"><a href="https://github.com/ildargiv/ai-flight-log-v100/tree/master/quality-tests">V100 32GB</a> &middot; <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/master/quality-tests">V100 16GB</a> &middot; <a href="https://github.com/ildargiv/rtx3060-strata-tuning/tree/master/quality-tests">RTX 3060</a> &middot; <a href="https://github.com/ildargiv/cmp90hx-strata-tuning/tree/master/quality-tests">CMP 90HX</a></p></div>
+      </div>
     </section>
-    <div class="footer"><div>ローカルモデルの実用評価のために作成。正本は英語、翻訳は便宜のため提供。</div><div style="margin-top:8px;">© ai-model-tests · <a href="https://github.com/ildargiv/ai-model-tests">GitHub</a></div></div>
+
+    <div class="footer">
+      <div>ローカルモデルの実用評価のために作成。正本は英語、翻訳は便宜のため提供。</div>
+      <div class="links"><a href="https://github.com/ildargiv/ai-model-tests">GitHub</a><a href="style.css">CSS</a><span>&copy; ai-model-tests</span></div>
+    </div>
   </div>
 </body>
-</html>

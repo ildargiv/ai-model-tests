@@ -1,4 +1,3 @@
-<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -12,8 +11,8 @@
     <header>
       <div class="topbar">
         <div class="brand">
-          <h1>AI Model Tests</h1>
-          <p>A public set of reproducible smoke tests for evaluating LLM and agentic model capabilities. Not a performance benchmark: this repo checks what a model can actually do.</p>
+          <span class="logo">AI</span>
+          <h1><span>AI Model Tests</span></h1>
         </div>
         <nav class="lang" aria-label="Language"><span class="active">English</span>
 <a href="ru.html">Русский</a>
@@ -26,27 +25,62 @@
 <a href="ko.html">한국어</a></nav>
       </div>
     </header>
+
     <div class="hero">
-      <div class="panel"><h2>What this is</h2><p class="muted">47 numbered tests across SVG, mini-games, apps, instruction following, extraction, coding, reasoning, tool-calling, Blender scripting, and agentic photo editing. Each test has a fixed prompt, a checklist, a pass threshold, and common failure modes.</p>
-        <div class="pills"><span class="pill">47 tests</span><span class="pill">10 categories</span><span class="pill">PASS / PARTIAL / FAIL</span><span class="pill">English canonical</span></div></div>
-      <div class="panel"><h2>How to use</h2><ol class="muted"><li>Pick a test by ID and send the prompt exactly as written.</li>
-<li>Record model/runtime/settings/hardware.</li>
-<li>Save the raw output and artifact (SVG/HTML/JSON/py/blend/log).</li>
-<li>Score by checklist: PASS / PARTIAL / FAIL.</li></ol></div>
+      <h1>AI Model Tests<br><b>reproducible quality tests for LLM & agentic models</b></h1>
+      <p class="lead">A public set of reproducible smoke tests for evaluating LLM and agentic model capabilities. Not a performance benchmark: this repo checks what a model can actually do.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#tests">Run your own &#8594;</a>
+        <a class="btn" href="#results">View tests</a>
+      </div>
+      <div class="pills"><span class="pill">47 tests</span><span class="pill">12 categories</span><span class="pill">PASS / PARTIAL / FAIL</span><span class="pill">English canonical</span></div>
     </div>
-    <div class="grid">
+
+    <div class="stats">
       <div class="stat"><div class="n">47</div><div class="l">Tests</div></div>
-      <div class="stat"><div class="n">10</div><div class="l">Categories</div></div>
+      <div class="stat"><div class="n">12</div><div class="l">Categories</div></div>
       <div class="stat"><div class="n">v1</div><div class="l">Methodology</div></div>
-      <div class="stat"><div class="n">Smoke</div><div class="l">Quality checks</div></div>
+      <div class="stat"><div class="n">2</div><div class="l">Published runs</div></div>
     </div>
-    <section><h2>Categories</h2><div class="grid" style="grid-template-columns: repeat(3, 1fr);"><div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">SVG</div><div class="l">Visual composition, geometry, object counting</div></div>
+
+    <section id="results">
+      <div class="section-head"><h2>Real results</h2></div>
+      <p class="lede">Artifacts from actual runs of this suite: SVGs, games, apps, Blender renders and photo edits.</p>
+      <div class="samples">
+        <a class="sample" href="samples/svg-lobster.jpg"><img src="samples/svg-lobster.jpg" alt="SVG-001"><div class="cap"><span>SVG-001 Lobster conductor</span><span class="k">SVG</span></div></a>
+        <a class="sample" href="samples/game-mario.jpg"><img src="samples/game-mario.jpg" alt="GAME-001"><div class="cap"><span>GAME-001 Mini platformer</span><span class="k">GAME</span></div></a>
+        <a class="sample" href="samples/game-dungeon.jpg"><img src="samples/game-dungeon.jpg" alt="GAME-002"><div class="cap"><span>GAME-002 Dungeon</span><span class="k">GAME</span></div></a>
+        <a class="sample" href="samples/app-retro-os.jpg"><img src="samples/app-retro-os.jpg" alt="APP-002"><div class="cap"><span>APP-002 Retro OS</span><span class="k">APP</span></div></a>
+        <a class="sample" href="samples/blender-desk.jpg"><img src="samples/blender-desk.jpg" alt="BLENDER-001"><div class="cap"><span>BLENDER-001 Desk</span><span class="k">BLENDER</span></div></a>
+        <a class="sample" href="samples/blender-clock.jpg"><img src="samples/blender-clock.jpg" alt="BLENDER-002"><div class="cap"><span>BLENDER-002 Clock</span><span class="k">BLENDER</span></div></a>
+        <a class="sample" href="samples/photo-blue-hour.jpg"><img src="samples/photo-blue-hour.jpg" alt="AGENT-003"><div class="cap"><span>AGENT-003 Photo edit</span><span class="k">AGENT</span></div></a>
+        <a class="sample" href="samples/city3d.jpg"><img src="samples/city3d.jpg" alt="AGENT-005"><div class="cap"><span>AGENT-005 City3D</span><span class="k">AGENT</span></div></a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>How to use</h2></div>
+      <div class="steps">
+        <div class="step"><h3>Pick a test</h3><p>Pick a test by ID and send the prompt exactly as written.</p></div>
+        <div class="step"><h3>Record the setup</h3><p>Record model/runtime/settings/hardware.</p></div>
+        <div class="step"><h3>Run & save output</h3><p>Save the raw output and artifact (SVG/HTML/JSON/py/blend/log).</p></div>
+        <div class="step"><h3>Score & publish</h3><p>Score by checklist: PASS / PARTIAL / FAIL.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Categories</h2></div>
+      <div class="grid-3"><div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">SVG</div><div class="l">Visual composition, geometry, object counting</div></div>
 <div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">GAME/APP</div><div class="l">Single-file browser games and utilities</div></div>
 <div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">IF/EXTRACT</div><div class="l">Strict formats and structured extraction</div></div>
 <div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">CODE/REASON</div><div class="l">Debugging, implementation, logic traps</div></div>
 <div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">TOOL/AGENT</div><div class="l">Tool-call discipline and real skill workflows</div></div>
-<div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">BLENDER</div><div class="l">Complex 3D scenes via bpy scripts</div></div></div></section>
-    <section><h2>Test index</h2><div class="table-wrap"><table><thead><tr><th>ID</th><th>Category</th><th>Test</th><th>What it checks</th></tr></thead><tbody><tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-001-lobster-conductor.md'>SVG-001</a></td><td>SVG</td><td>Lobster conductor at rehearsal</td><td>Dense scene, object counting</td></tr>
+<div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">BLENDER</div><div class="l">Complex 3D scenes via bpy scripts</div></div></div>
+    </section>
+
+    <section id="tests">
+      <div class="section-head"><h2>Test index</h2></div>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th>Category</th><th>Test</th><th>What it checks</th></tr></thead><tbody><tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-001-lobster-conductor.md'>SVG-001</a></td><td>SVG</td><td>Lobster conductor at rehearsal</td><td>Dense scene, object counting</td></tr>
 <tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-002-snail-house-cross-section.md'>SVG-002</a></td><td>SVG</td><td>Snail house cross-section</td><td>Nested geometry, spatial logic</td></tr>
 <tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-003-analog-clock.md'>SVG-003</a></td><td>SVG</td><td>Analog clock 10:10:30</td><td>Geometric accuracy</td></tr>
 <tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-004-burger-exploded-diagram.md'>SVG-004</a></td><td>SVG</td><td>Burger exploded diagram</td><td>Technical diagram, ordering</td></tr>
@@ -92,16 +126,25 @@
 <tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/AGENT-010-kopitehnik-export-pipeline.md'>AGENT-010</a></td><td>AGENT</td><td>KopiTehnik Print: export pipeline</td><td>JPEG/TIFF/PNG/PDF, output folders</td></tr>
 <tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/AGENT-011-kopitehnik-counter-journal-audit.md'>AGENT-011</a></td><td>AGENT</td><td>KopiTehnik Print: counter audit</td><td>Print counter, journal, CSV</td></tr>
 <tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/AGENT-012-kopitehnik-agent-safety.md'>AGENT-012</a></td><td>AGENT</td><td>KopiTehnik Print: agent safety</td><td>Dry-run, roots, max_sheets</td></tr>
-<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SUPER-001-results-showcase-site.md'>SUPER-001</a></td><td>SUPER</td><td>Results showcase site</td><td>Run folder -> results site (gallery, playable)</td></tr></tbody></table></div></section>
-    <section class="hero" style="padding-top:20px;">
-      <div class="panel"><h2>Principles</h2><ul class="muted"><li>Fixed, public prompts.</li>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SUPER-001-results-showcase-site.md'>SUPER-001</a></td><td>SUPER</td><td>Results showcase site</td><td>Run folder -> results site (gallery, playable)</td></tr></tbody></table></div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Publish & compare</h2></div>
+      <p class="lede">Run the tests on any GPU, CPU or Mac; publish here or in a matching GPU journal.</p>
+      <div class="grid">
+        <div class="panel"><h2>Principles</h2><ul class="muted"><li>Fixed, public prompts.</li>
 <li>Objective checklists first.</li>
 <li>Small details matter.</li>
 <li>Failures are useful results.</li>
 <li>Quality tests are separate from speed metrics.</li></ul></div>
-      <div class="panel"><h2>Links</h2><p class="muted">Repository, methodology, and test files:</p><p><a href="https://github.com/ildargiv/ai-model-tests">GitHub repository</a><br><a href="https://github.com/ildargiv/ai-model-tests/blob/master/METHODOLOGY.md">METHODOLOGY.md</a><br><a href="https://github.com/ildargiv/ai-model-tests/tree/master/tests">tests/</a><br><a href="https://github.com/ildargiv/ai-model-tests/tree/master/results">results/ (publish your run)</a></p><p class="muted" style="margin-top:10px">GPU journals: <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/master/quality-tests">V100 32GB</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/master/quality-tests">V100 16GB</a> · <a href="https://github.com/ildargiv/rtx3060-strata-tuning/tree/master/quality-tests">RTX 3060</a> · <a href="https://github.com/ildargiv/cmp90hx-strata-tuning/tree/master/quality-tests">CMP 90HX</a></p></div>
+        <div class="panel"><h2>Links</h2><p class="muted">Repository, methodology, and test files:</p><p><a href="https://github.com/ildargiv/ai-model-tests">GitHub repository</a><br><a href="https://github.com/ildargiv/ai-model-tests/blob/master/METHODOLOGY.md">METHODOLOGY.md</a><br><a href="https://github.com/ildargiv/ai-model-tests/tree/master/tests">tests/</a><br><a href="https://github.com/ildargiv/ai-model-tests/tree/master/results">results/ (publish your run)</a></p><p class="muted" style="margin-top:12px">GPU flight-log journals:</p><p style="margin-top:6px"><a href="https://github.com/ildargiv/ai-flight-log-v100/tree/master/quality-tests">V100 32GB</a> &middot; <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/master/quality-tests">V100 16GB</a> &middot; <a href="https://github.com/ildargiv/rtx3060-strata-tuning/tree/master/quality-tests">RTX 3060</a> &middot; <a href="https://github.com/ildargiv/cmp90hx-strata-tuning/tree/master/quality-tests">CMP 90HX</a></p></div>
+      </div>
     </section>
-    <div class="footer"><div>Made for practical local-model evaluation. Canonical content is English; translations are provided for convenience.</div><div style="margin-top:8px;">© ai-model-tests · <a href="https://github.com/ildargiv/ai-model-tests">GitHub</a></div></div>
+
+    <div class="footer">
+      <div>Made for practical local-model evaluation. Canonical content is English; translations are provided for convenience.</div>
+      <div class="links"><a href="https://github.com/ildargiv/ai-model-tests">GitHub</a><a href="style.css">CSS</a><span>&copy; ai-model-tests</span></div>
+    </div>
   </div>
 </body>
-</html>

@@ -1,4 +1,3 @@
-<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
@@ -12,8 +11,8 @@
     <header>
       <div class="topbar">
         <div class="brand">
-          <h1>AI Model Tests</h1>
-          <p>Публичный набор воспроизводимых smoke-тестов для оценки возможностей LLM и агентных моделей. Это не бенчмарк скорости: репозиторий проверяет, что модель реально умеет делать.</p>
+          <span class="logo">AI</span>
+          <h1><span>AI Model Tests</span></h1>
         </div>
         <nav class="lang" aria-label="Language"><a href="index.html">English</a>
 <span class="active">Русский</span>
@@ -26,27 +25,62 @@
 <a href="ko.html">한국어</a></nav>
       </div>
     </header>
+
     <div class="hero">
-      <div class="panel"><h2>Что это</h2><p class="muted">47 пронумерованных тестов: SVG, мини-игры, приложения, следование инструкциям, извлечение данных, код, рассуждения, вызов инструментов, Blender-скрипты и агентная обработка фото. У каждого теста фиксированный промпт, чеклист, порог PASS и типовые ошибки.</p>
-        <div class="pills"><span class="pill">47 тестов</span><span class="pill">10 категорий</span><span class="pill">PASS / PARTIAL / FAIL</span><span class="pill">Канонический язык — английский</span></div></div>
-      <div class="panel"><h2>Как использовать</h2><ol class="muted"><li>Выберите тест по ID и отправьте промпт точно как в файле.</li>
-<li>Зафиксируйте модель/рантайм/настройки/железо.</li>
-<li>Сохраните сырой ответ и артефакт (SVG/HTML/JSON/py/blend/log).</li>
-<li>Оцените по чеклисту: PASS / PARTIAL / FAIL.</li></ol></div>
+      <h1>AI Model Tests<br><b>воспроизводимые качественные тесты для LLM и агентных моделей</b></h1>
+      <p class="lead">Публичный набор воспроизводимых smoke-тестов для оценки возможностей LLM и агентных моделей. Это не бенчмарк скорости: репозиторий проверяет, что модель реально умеет делать.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#tests">Запустить свой прогон &#8594;</a>
+        <a class="btn" href="#results">Смотреть тесты</a>
+      </div>
+      <div class="pills"><span class="pill">47 тестов</span><span class="pill">12 категорий</span><span class="pill">PASS / PARTIAL / FAIL</span><span class="pill">Канонический язык — английский</span></div>
     </div>
-    <div class="grid">
+
+    <div class="stats">
       <div class="stat"><div class="n">47</div><div class="l">Тесты</div></div>
-      <div class="stat"><div class="n">10</div><div class="l">Категории</div></div>
+      <div class="stat"><div class="n">12</div><div class="l">Категории</div></div>
       <div class="stat"><div class="n">v1</div><div class="l">Методика</div></div>
-      <div class="stat"><div class="n">Smoke</div><div class="l">Проверки качества</div></div>
+      <div class="stat"><div class="n">2</div><div class="l">Опубликовано прогонов</div></div>
     </div>
-    <section><h2>Категории</h2><div class="grid" style="grid-template-columns: repeat(3, 1fr);"><div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">SVG</div><div class="l">Композиция, геометрия, счёт объектов</div></div>
+
+    <section id="results">
+      <div class="section-head"><h2>Реальные результаты</h2></div>
+      <p class="lede">Артефакты реальных прогонов набора: SVG, игры, приложения, рендеры Blender и фотообработка.</p>
+      <div class="samples">
+        <a class="sample" href="samples/svg-lobster.jpg"><img src="samples/svg-lobster.jpg" alt="SVG-001"><div class="cap"><span>SVG-001 Lobster conductor</span><span class="k">SVG</span></div></a>
+        <a class="sample" href="samples/game-mario.jpg"><img src="samples/game-mario.jpg" alt="GAME-001"><div class="cap"><span>GAME-001 Mini platformer</span><span class="k">GAME</span></div></a>
+        <a class="sample" href="samples/game-dungeon.jpg"><img src="samples/game-dungeon.jpg" alt="GAME-002"><div class="cap"><span>GAME-002 Dungeon</span><span class="k">GAME</span></div></a>
+        <a class="sample" href="samples/app-retro-os.jpg"><img src="samples/app-retro-os.jpg" alt="APP-002"><div class="cap"><span>APP-002 Retro OS</span><span class="k">APP</span></div></a>
+        <a class="sample" href="samples/blender-desk.jpg"><img src="samples/blender-desk.jpg" alt="BLENDER-001"><div class="cap"><span>BLENDER-001 Desk</span><span class="k">BLENDER</span></div></a>
+        <a class="sample" href="samples/blender-clock.jpg"><img src="samples/blender-clock.jpg" alt="BLENDER-002"><div class="cap"><span>BLENDER-002 Clock</span><span class="k">BLENDER</span></div></a>
+        <a class="sample" href="samples/photo-blue-hour.jpg"><img src="samples/photo-blue-hour.jpg" alt="AGENT-003"><div class="cap"><span>AGENT-003 Photo edit</span><span class="k">AGENT</span></div></a>
+        <a class="sample" href="samples/city3d.jpg"><img src="samples/city3d.jpg" alt="AGENT-005"><div class="cap"><span>AGENT-005 City3D</span><span class="k">AGENT</span></div></a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Как использовать</h2></div>
+      <div class="steps">
+        <div class="step"><h3>Выберите тест</h3><p>Выберите тест по ID и отправьте промпт точно как в файле.</p></div>
+        <div class="step"><h3>Зафиксируйте условия</h3><p>Зафиксируйте модель/рантайм/настройки/железо.</p></div>
+        <div class="step"><h3>Запустите и сохраните вывод</h3><p>Сохраните сырой ответ и артефакт (SVG/HTML/JSON/py/blend/log).</p></div>
+        <div class="step"><h3>Оцените и опубликуйте</h3><p>Оцените по чеклисту: PASS / PARTIAL / FAIL.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Категории</h2></div>
+      <div class="grid-3"><div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">SVG</div><div class="l">Композиция, геометрия, счёт объектов</div></div>
 <div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">GAME/APP</div><div class="l">Однофайловые браузерные игры и утилиты</div></div>
 <div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">IF/EXTRACT</div><div class="l">Строгие форматы и извлечение структуры</div></div>
 <div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">CODE/REASON</div><div class="l">Отладка, реализация, логические ловушки</div></div>
 <div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">TOOL/AGENT</div><div class="l">Дисциплина tool-call и реальные skill-сценарии</div></div>
-<div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">BLENDER</div><div class="l">Сложные 3D-сцены через bpy-скрипты</div></div></div></section>
-    <section><h2>Список тестов</h2><div class="table-wrap"><table><thead><tr><th>ID</th><th>Категория</th><th>Тест</th><th>Что проверяет</th></tr></thead><tbody><tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-001-lobster-conductor.md'>SVG-001</a></td><td>SVG</td><td>Lobster conductor at rehearsal</td><td>Dense scene, object counting</td></tr>
+<div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">BLENDER</div><div class="l">Сложные 3D-сцены через bpy-скрипты</div></div></div>
+    </section>
+
+    <section id="tests">
+      <div class="section-head"><h2>Список тестов</h2></div>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th>Категория</th><th>Тест</th><th>Что проверяет</th></tr></thead><tbody><tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-001-lobster-conductor.md'>SVG-001</a></td><td>SVG</td><td>Lobster conductor at rehearsal</td><td>Dense scene, object counting</td></tr>
 <tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-002-snail-house-cross-section.md'>SVG-002</a></td><td>SVG</td><td>Snail house cross-section</td><td>Nested geometry, spatial logic</td></tr>
 <tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-003-analog-clock.md'>SVG-003</a></td><td>SVG</td><td>Analog clock 10:10:30</td><td>Geometric accuracy</td></tr>
 <tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-004-burger-exploded-diagram.md'>SVG-004</a></td><td>SVG</td><td>Burger exploded diagram</td><td>Technical diagram, ordering</td></tr>
@@ -92,16 +126,25 @@
 <tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/AGENT-010-kopitehnik-export-pipeline.md'>AGENT-010</a></td><td>AGENT</td><td>KopiTehnik Print: export pipeline</td><td>JPEG/TIFF/PNG/PDF, output folders</td></tr>
 <tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/AGENT-011-kopitehnik-counter-journal-audit.md'>AGENT-011</a></td><td>AGENT</td><td>KopiTehnik Print: counter audit</td><td>Print counter, journal, CSV</td></tr>
 <tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/AGENT-012-kopitehnik-agent-safety.md'>AGENT-012</a></td><td>AGENT</td><td>KopiTehnik Print: agent safety</td><td>Dry-run, roots, max_sheets</td></tr>
-<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SUPER-001-results-showcase-site.md'>SUPER-001</a></td><td>SUPER</td><td>Results showcase site</td><td>Run folder -> results site (gallery, playable)</td></tr></tbody></table></div></section>
-    <section class="hero" style="padding-top:20px;">
-      <div class="panel"><h2>Принципы</h2><ul class="muted"><li>Фиксированные публичные промпты.</li>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SUPER-001-results-showcase-site.md'>SUPER-001</a></td><td>SUPER</td><td>Results showcase site</td><td>Run folder -> results site (gallery, playable)</td></tr></tbody></table></div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Публикация и сравнение</h2></div>
+      <p class="lede">Запускайте тесты на любой GPU/CPU/Mac, публикуйте здесь или в подходящем GPU-журнале.</p>
+      <div class="grid">
+        <div class="panel"><h2>Принципы</h2><ul class="muted"><li>Фиксированные публичные промпты.</li>
 <li>Сначала объективный чеклист.</li>
 <li>Мелкие детали важны.</li>
 <li>Провал — тоже полезный результат.</li>
 <li>Качество отдельно от метрик скорости.</li></ul></div>
-      <div class="panel"><h2>Ссылки</h2><p class="muted">Репозиторий, методика и файлы тестов:</p><p><a href="https://github.com/ildargiv/ai-model-tests">GitHub repository</a><br><a href="https://github.com/ildargiv/ai-model-tests/blob/master/METHODOLOGY.md">METHODOLOGY.md</a><br><a href="https://github.com/ildargiv/ai-model-tests/tree/master/tests">tests/</a><br><a href="https://github.com/ildargiv/ai-model-tests/tree/master/results">results/ (publish your run)</a></p><p class="muted" style="margin-top:10px">GPU journals: <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/master/quality-tests">V100 32GB</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/master/quality-tests">V100 16GB</a> · <a href="https://github.com/ildargiv/rtx3060-strata-tuning/tree/master/quality-tests">RTX 3060</a> · <a href="https://github.com/ildargiv/cmp90hx-strata-tuning/tree/master/quality-tests">CMP 90HX</a></p></div>
+        <div class="panel"><h2>Ссылки</h2><p class="muted">Репозиторий, методика и файлы тестов:</p><p><a href="https://github.com/ildargiv/ai-model-tests">GitHub repository</a><br><a href="https://github.com/ildargiv/ai-model-tests/blob/master/METHODOLOGY.md">METHODOLOGY.md</a><br><a href="https://github.com/ildargiv/ai-model-tests/tree/master/tests">tests/</a><br><a href="https://github.com/ildargiv/ai-model-tests/tree/master/results">results/ (publish your run)</a></p><p class="muted" style="margin-top:12px">GPU-журналы:</p><p style="margin-top:6px"><a href="https://github.com/ildargiv/ai-flight-log-v100/tree/master/quality-tests">V100 32GB</a> &middot; <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/master/quality-tests">V100 16GB</a> &middot; <a href="https://github.com/ildargiv/rtx3060-strata-tuning/tree/master/quality-tests">RTX 3060</a> &middot; <a href="https://github.com/ildargiv/cmp90hx-strata-tuning/tree/master/quality-tests">CMP 90HX</a></p></div>
+      </div>
     </section>
-    <div class="footer"><div>Сделано для практической оценки локальных моделей. Канонический контент — на английском; переводы даны для удобства.</div><div style="margin-top:8px;">© ai-model-tests · <a href="https://github.com/ildargiv/ai-model-tests">GitHub</a></div></div>
+
+    <div class="footer">
+      <div>Сделано для практической оценки локальных моделей. Канонический контент — на английском; переводы даны для удобства.</div>
+      <div class="links"><a href="https://github.com/ildargiv/ai-model-tests">GitHub</a><a href="style.css">CSS</a><span>&copy; ai-model-tests</span></div>
+    </div>
   </div>
 </body>
-</html>

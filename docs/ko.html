@@ -1,4 +1,3 @@
-<!doctype html>
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -12,8 +11,8 @@
     <header>
       <div class="topbar">
         <div class="brand">
-          <h1>AI Model Tests</h1>
-          <p>LLM 및 에이전트 모델 능력을 평가하기 위한 공개 재현 가능 스모크 테스트 모음입니다. 성능 벤치마크가 아니라 모델이 실제로 무엇을 할 수 있는지 확인합니다.</p>
+          <span class="logo">AI</span>
+          <h1><span>AI Model Tests</span></h1>
         </div>
         <nav class="lang" aria-label="Language"><a href="index.html">English</a>
 <a href="ru.html">Русский</a>
@@ -26,27 +25,62 @@
 <span class="active">한국어</span></nav>
       </div>
     </header>
+
     <div class="hero">
-      <div class="panel"><h2>무엇인가</h2><p class="muted">SVG, 미니 게임, 앱, 지시 따르기, 추출, 코드, 추론, 도구 호출, Blender 스크립트, 에이전트 사진 편집을 다루는 47개 번호 테스트. 각 테스트에는 고정 프롬프트, 체크리스트, 통과 기준, 흔한 실패 모드가 있습니다.</p>
-        <div class="pills"><span class="pill">47개 테스트</span><span class="pill">10개 카테고리</span><span class="pill">PASS / PARTIAL / FAIL</span><span class="pill">영어 정본</span></div></div>
-      <div class="panel"><h2>사용 방법</h2><ol class="muted"><li>ID로 테스트를 선택하고 프롬프트를 그대로 보냅니다.</li>
-<li>모델/런타임/설정/하드웨어를 기록합니다.</li>
-<li>원본 출력과 산출물(SVG/HTML/JSON/py/blend/log)을 저장합니다.</li>
-<li>체크리스트로 점수 매기기: PASS / PARTIAL / FAIL.</li></ol></div>
+      <h1>AI Model Tests<br><b>LLM·에이전트용 재현 가능한 품질 테스트</b></h1>
+      <p class="lead">LLM 및 에이전트 모델 능력을 평가하기 위한 공개 재현 가능 스모크 테스트 모음입니다. 성능 벤치마크가 아니라 모델이 실제로 무엇을 할 수 있는지 확인합니다.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#tests">직접 실행 &#8594;</a>
+        <a class="btn" href="#results">테스트 보기</a>
+      </div>
+      <div class="pills"><span class="pill">47개 테스트</span><span class="pill">12개 카테고리</span><span class="pill">PASS / PARTIAL / FAIL</span><span class="pill">영어 정본</span></div>
     </div>
-    <div class="grid">
+
+    <div class="stats">
       <div class="stat"><div class="n">47</div><div class="l">테스트</div></div>
-      <div class="stat"><div class="n">10</div><div class="l">카테고리</div></div>
+      <div class="stat"><div class="n">12</div><div class="l">카테고리</div></div>
       <div class="stat"><div class="n">v1</div><div class="l">방법론</div></div>
-      <div class="stat"><div class="n">Smoke</div><div class="l">품질 검사</div></div>
+      <div class="stat"><div class="n">2</div><div class="l">게시된 실행</div></div>
     </div>
-    <section><h2>카테고리</h2><div class="grid" style="grid-template-columns: repeat(3, 1fr);"><div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">SVG</div><div class="l">구성, 기하, 객체 개수</div></div>
+
+    <section id="results">
+      <div class="section-head"><h2>실제 결과</h2></div>
+      <p class="lede">이 스위트의 실제 실행 산출물(SVG, 게임, 앱, Blender 렌더, 사진 편집).</p>
+      <div class="samples">
+        <a class="sample" href="samples/svg-lobster.jpg"><img src="samples/svg-lobster.jpg" alt="SVG-001"><div class="cap"><span>SVG-001 Lobster conductor</span><span class="k">SVG</span></div></a>
+        <a class="sample" href="samples/game-mario.jpg"><img src="samples/game-mario.jpg" alt="GAME-001"><div class="cap"><span>GAME-001 Mini platformer</span><span class="k">GAME</span></div></a>
+        <a class="sample" href="samples/game-dungeon.jpg"><img src="samples/game-dungeon.jpg" alt="GAME-002"><div class="cap"><span>GAME-002 Dungeon</span><span class="k">GAME</span></div></a>
+        <a class="sample" href="samples/app-retro-os.jpg"><img src="samples/app-retro-os.jpg" alt="APP-002"><div class="cap"><span>APP-002 Retro OS</span><span class="k">APP</span></div></a>
+        <a class="sample" href="samples/blender-desk.jpg"><img src="samples/blender-desk.jpg" alt="BLENDER-001"><div class="cap"><span>BLENDER-001 Desk</span><span class="k">BLENDER</span></div></a>
+        <a class="sample" href="samples/blender-clock.jpg"><img src="samples/blender-clock.jpg" alt="BLENDER-002"><div class="cap"><span>BLENDER-002 Clock</span><span class="k">BLENDER</span></div></a>
+        <a class="sample" href="samples/photo-blue-hour.jpg"><img src="samples/photo-blue-hour.jpg" alt="AGENT-003"><div class="cap"><span>AGENT-003 Photo edit</span><span class="k">AGENT</span></div></a>
+        <a class="sample" href="samples/city3d.jpg"><img src="samples/city3d.jpg" alt="AGENT-005"><div class="cap"><span>AGENT-005 City3D</span><span class="k">AGENT</span></div></a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>사용 방법</h2></div>
+      <div class="steps">
+        <div class="step"><h3>테스트 선택</h3><p>ID로 테스트를 선택하고 프롬프트를 그대로 보냅니다.</p></div>
+        <div class="step"><h3>환경 기록</h3><p>모델/런타임/설정/하드웨어를 기록합니다.</p></div>
+        <div class="step"><h3>실행 및 저장</h3><p>원본 출력과 산출물(SVG/HTML/JSON/py/blend/log)을 저장합니다.</p></div>
+        <div class="step"><h3>채점 후 게시</h3><p>체크리스트로 점수 매기기: PASS / PARTIAL / FAIL.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>카테고리</h2></div>
+      <div class="grid-3"><div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">SVG</div><div class="l">구성, 기하, 객체 개수</div></div>
 <div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">GAME/APP</div><div class="l">단일 HTML 게임과 유틸리티</div></div>
 <div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">IF/EXTRACT</div><div class="l">엄격한 형식과 구조화 추출</div></div>
 <div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">CODE/REASON</div><div class="l">디버깅, 구현, 논리 함정</div></div>
 <div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">TOOL/AGENT</div><div class="l">도구 호출 규율과 실제 스킬 워크플로</div></div>
-<div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">BLENDER</div><div class="l">bpy 스크립트로 복잡한 3D 장면</div></div></div></section>
-    <section><h2>테스트 목록</h2><div class="table-wrap"><table><thead><tr><th>ID</th><th>카테고리</th><th>테스트</th><th>확인 항목</th></tr></thead><tbody><tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-001-lobster-conductor.md'>SVG-001</a></td><td>SVG</td><td>Lobster conductor at rehearsal</td><td>Dense scene, object counting</td></tr>
+<div class="stat"><div class="n" style="font-size:1.1rem;color:var(--accent2)">BLENDER</div><div class="l">bpy 스크립트로 복잡한 3D 장면</div></div></div>
+    </section>
+
+    <section id="tests">
+      <div class="section-head"><h2>테스트 목록</h2></div>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th>카테고리</th><th>테스트</th><th>확인 항목</th></tr></thead><tbody><tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-001-lobster-conductor.md'>SVG-001</a></td><td>SVG</td><td>Lobster conductor at rehearsal</td><td>Dense scene, object counting</td></tr>
 <tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-002-snail-house-cross-section.md'>SVG-002</a></td><td>SVG</td><td>Snail house cross-section</td><td>Nested geometry, spatial logic</td></tr>
 <tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-003-analog-clock.md'>SVG-003</a></td><td>SVG</td><td>Analog clock 10:10:30</td><td>Geometric accuracy</td></tr>
 <tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SVG-004-burger-exploded-diagram.md'>SVG-004</a></td><td>SVG</td><td>Burger exploded diagram</td><td>Technical diagram, ordering</td></tr>
@@ -92,16 +126,25 @@
 <tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/AGENT-010-kopitehnik-export-pipeline.md'>AGENT-010</a></td><td>AGENT</td><td>KopiTehnik Print: export pipeline</td><td>JPEG/TIFF/PNG/PDF, output folders</td></tr>
 <tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/AGENT-011-kopitehnik-counter-journal-audit.md'>AGENT-011</a></td><td>AGENT</td><td>KopiTehnik Print: counter audit</td><td>Print counter, journal, CSV</td></tr>
 <tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/AGENT-012-kopitehnik-agent-safety.md'>AGENT-012</a></td><td>AGENT</td><td>KopiTehnik Print: agent safety</td><td>Dry-run, roots, max_sheets</td></tr>
-<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SUPER-001-results-showcase-site.md'>SUPER-001</a></td><td>SUPER</td><td>Results showcase site</td><td>Run folder -> results site (gallery, playable)</td></tr></tbody></table></div></section>
-    <section class="hero" style="padding-top:20px;">
-      <div class="panel"><h2>원칙</h2><ul class="muted"><li>고정된 공개 프롬프트.</li>
+<tr><td><a href='https://github.com/ildargiv/ai-model-tests/blob/master/tests/SUPER-001-results-showcase-site.md'>SUPER-001</a></td><td>SUPER</td><td>Results showcase site</td><td>Run folder -> results site (gallery, playable)</td></tr></tbody></table></div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>게시 및 비교</h2></div>
+      <p class="lede">모든 GPU/CPU/Mac에서 테스트 실행 후 여기 또는 GPU 저널에 게시.</p>
+      <div class="grid">
+        <div class="panel"><h2>원칙</h2><ul class="muted"><li>고정된 공개 프롬프트.</li>
 <li>객관적 체크리스트 우선.</li>
 <li>세부 사항이 중요함.</li>
 <li>실패도 유용한 결과.</li>
 <li>품질 테스트는 속도 지표와 분리.</li></ul></div>
-      <div class="panel"><h2>링크</h2><p class="muted">저장소, 방법론, 테스트 파일:</p><p><a href="https://github.com/ildargiv/ai-model-tests">GitHub repository</a><br><a href="https://github.com/ildargiv/ai-model-tests/blob/master/METHODOLOGY.md">METHODOLOGY.md</a><br><a href="https://github.com/ildargiv/ai-model-tests/tree/master/tests">tests/</a><br><a href="https://github.com/ildargiv/ai-model-tests/tree/master/results">results/ (publish your run)</a></p><p class="muted" style="margin-top:10px">GPU journals: <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/master/quality-tests">V100 32GB</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/master/quality-tests">V100 16GB</a> · <a href="https://github.com/ildargiv/rtx3060-strata-tuning/tree/master/quality-tests">RTX 3060</a> · <a href="https://github.com/ildargiv/cmp90hx-strata-tuning/tree/master/quality-tests">CMP 90HX</a></p></div>
+        <div class="panel"><h2>링크</h2><p class="muted">저장소, 방법론, 테스트 파일:</p><p><a href="https://github.com/ildargiv/ai-model-tests">GitHub repository</a><br><a href="https://github.com/ildargiv/ai-model-tests/blob/master/METHODOLOGY.md">METHODOLOGY.md</a><br><a href="https://github.com/ildargiv/ai-model-tests/tree/master/tests">tests/</a><br><a href="https://github.com/ildargiv/ai-model-tests/tree/master/results">results/ (publish your run)</a></p><p class="muted" style="margin-top:12px">GPU 저널:</p><p style="margin-top:6px"><a href="https://github.com/ildargiv/ai-flight-log-v100/tree/master/quality-tests">V100 32GB</a> &middot; <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/master/quality-tests">V100 16GB</a> &middot; <a href="https://github.com/ildargiv/rtx3060-strata-tuning/tree/master/quality-tests">RTX 3060</a> &middot; <a href="https://github.com/ildargiv/cmp90hx-strata-tuning/tree/master/quality-tests">CMP 90HX</a></p></div>
+      </div>
     </section>
-    <div class="footer"><div>로컬 모델의 실용적 평가를 위해 제작. 정본은 영어이며 번역은 편의를 위해 제공됩니다.</div><div style="margin-top:8px;">© ai-model-tests · <a href="https://github.com/ildargiv/ai-model-tests">GitHub</a></div></div>
+
+    <div class="footer">
+      <div>로컬 모델의 실용적 평가를 위해 제작. 정본은 영어이며 번역은 편의를 위해 제공됩니다.</div>
+      <div class="links"><a href="https://github.com/ildargiv/ai-model-tests">GitHub</a><a href="style.css">CSS</a><span>&copy; ai-model-tests</span></div>
+    </div>
   </div>
 </body>
-</html>
