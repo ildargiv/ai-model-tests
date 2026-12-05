@@ -15,18 +15,29 @@ order = [
     "agent-006", "agent-007", "agent-008", "agent-009", "agent-010", "agent-011", "agent-012",
 ]
 
+# Tests that are not published yet (run pending) are skipped in the gallery.
+pending = {"agent-009"}  # sheet layout run still in progress, no verdict yet
+MAX_BYTES = 900_000  # keep the single-file gallery a sane size
+MAX_PER_TEST = 6
+
 sections = []
 for tid in order:
+    if tid in pending:
+        continue
     folder = artifacts / tid
-    imgs = sorted(folder.glob("*.png")) if folder.is_dir() else []
+    imgs = sorted(p for ext in ("*.png", "*.jpg") for p in folder.rglob(ext)) if folder.is_dir() else []
+    imgs = [p for p in imgs if not ({"photos", "order", "inputs"} & set(p.parts))]
+    imgs = [p for p in imgs if p.stat().st_size <= MAX_BYTES][:MAX_PER_TEST]
     if not imgs:
         continue
     cards = []
     for img in imgs:
         b64 = base64.b64encode(img.read_bytes()).decode()
+        mime = "image/png" if img.suffix == ".png" else "image/jpeg"
+        rel = img.relative_to(folder).as_posix()
         cards.append(
-            f'<figure><img src="data:image/png;base64,{b64}" alt="{img.name}">'
-            f"<figcaption>{tid} / {img.name}</figcaption></figure>"
+            f'<figure><img src="data:image/{mime};base64,{b64}" alt="{rel}">'
+            f"<figcaption>{tid} / {rel}</figcaption></figure>"
         )
     sections.append(f'<h2>{tid}</h2><div class="row">{"".join(cards)}</div>')
 

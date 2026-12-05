@@ -56,8 +56,6 @@
 | AGENT-006 | PASS | 11/12 | KopiTehnik Print desk: 8 photos + invoice, dry-run only; 53 dpi photo flagged; 4 photo sheets + 1 doc sheet | artifacts/agent-006/ |
 | AGENT-007 | PARTIAL | 8/10 | Colour-managed print: ICC Stylus Photo 1400/1410 applied; dry-run blocked by driver 3 mm margin; add_edge_test unavailable | artifacts/agent-007/ |
 | AGENT-008 | PASS | 9/10 | Document desk via converter MCP: 2-page invoice A4, DOCX x2 copies, XLSX A3 - all dry-run; counter API unavailable | artifacts/agent-008/ |
-| WEB-001 | PASS | 12/12 | Kettle & Co landing page; 26 automated checks x 3 widths, dark mode persisted | artifacts/web-001/ |
-| WEB-002 | PASS | 12/12 | Store analytics dashboard; seeded 184 orders, SVG charts, sortable/filterable table - 28 checks x 2 widths | artifacts/web-002/ |
 | WEB-003 | PASS | 12/12 | HELIOS DYNAMICS 2140 showcase; boot, canvas constellation, quantum core, holo cards, palette - 22/22 checks in a real browser | artifacts/web-003/ |
 
 ## Run notes
