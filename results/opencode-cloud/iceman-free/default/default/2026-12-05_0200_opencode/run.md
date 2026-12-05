@@ -12,8 +12,8 @@
 - Completed end-to-end with real tool execution: **AGENT-001..005** (LightCraft MCP real edits/exports; City3D OSM->3D pipeline + Blender export)
 - Completed/verified non-agentic: **IF-001..003, REASON-001, EXTRACT-001, TOOL-001, CODE-001..003, BLENDER-001..003**
 - Generated artifacts (not visually scored here): **SVG-001..011, GAME-001..005, APP-001..003, WEB-001..003**
-- Partial (real MCP/CLI agent work, some desktop-only controls unavailable): **AGENT-008..012**
-- Improved after follow-up: **AGENT-004 completed to 6/6; AGENT-006/007 re-run via photo_crop.py agent (preflight/ICC/driver/crop evidence)**
+- Partial (real MCP/CLI agent work, some desktop-only controls unavailable): **AGENT-008, AGENT-010, AGENT-011**
+- Improved after follow-up: **AGENT-004 6/6; AGENT-006/007/009/012 improved via photo_crop.py agent (preflight/ICC/driver/crop/bleed/roots/max_sheets evidence)**
 
 ## Results
 
@@ -62,4 +62,5 @@
 - AGENT-005 used real city3d-skill scripts and Blender 5.2.2. Skill local copy had no `.git` metadata; recorded path.
 - AGENT-006..012 used the available `kopitehnik` MCP tool surface; some desktop-agent commands named in tests (preflight, print_stats, ICC/driver controls, manual crop box, roots/max_sheets enforcement) were not exposed, so those parts are honestly marked partial/blocked.
 - Blender 5.2.2 headless; BLENDER-002 required small API compatibility fix.
+
 

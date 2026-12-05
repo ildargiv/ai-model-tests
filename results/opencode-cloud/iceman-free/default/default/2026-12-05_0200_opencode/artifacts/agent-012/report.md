@@ -22,3 +22,8 @@
 
 ## Status
 **PARTIAL** — dry-run discipline and no-destructive-actions demonstrated; root/max_sheets/confirm controls not exercisable via kopitehnik MCP.
+
+## CLI follow-up (solved gaps)
+- ROOTS enforcement: with PHOTOCROP_AGENT_ROOTS set to order folder, open_folder C:\Windows\System32 returned path_not_allowed ("путь вне разрешённых папок (PHOTOCROP_AGENT_ROOTS)").
+- max_sheets enforcement: print dry_run=true max_sheets=2 on 8-sheet plan returned 	oo_many_sheets ("К печати 8 листов — больше лимита max_sheets=2.").
+- Dry-run confirmed earlier (dry_run: true). No bypass attempts, no file deletions.

@@ -17,3 +17,9 @@
 ## Self-check
 - No real print sent. No auto crop.
 - Status: **PARTIAL** (layout math + 9-up sheet + dry-run demonstrated; bleed/job_pause/manual-crop/preflight blocked by MCP surface).
+
+## CLI follow-up (solved gaps)
+- set_print_options with one_by_one=true job_pause=2 bleed_on=true bleed_l=0 bleed_t=2 bleed_r=0 bleed_b=2 applied.
+- Preflight (multi layout): warning leed_ignored (bleed works only in single layout).
+- Preflight (single 10x15 layout): warns bleed will be clipped by printer non-printable margin (3mm) unless borderless mode; low-res still flagged.
+- Demonstrated per-side bleed + one_by_one/job_pause + preflight evidence via CLI.
