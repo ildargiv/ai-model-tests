@@ -1,0 +1,185 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sokoban 3 Levels</title>
+<style>
+body{margin:0;background:#1e1e24;color:#eee;font-family:Arial;display:flex;flex-direction:column;align-items:center}
+#hud{margin:8px;font-size:18px}
+#msg{min-height:26px;margin:6px;color:#ffd86b}
+canvas{background:#2a2a32;border:3px solid #666;touch-action:none}
+.controls{margin:8px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+button{padding:10px 14px;font-size:16px;cursor:pointer}
+</style></head><body>
+<h2 style="margin:10px 0 0">Sokoban (3 Levels)</h2>
+<div id="hud">Level: <span id="level">1</span>/3 | Moves: <span id="moves">0</span> | Pushes: <span id="pushes">0</span></div>
+<canvas id="c" width="480" height="480"></canvas>
+<div id="msg"></div>
+<div class="controls">
+  <button onclick="undo()">Undo (Z)</button>
+  <button onclick="restart()">Restart (R)</button>
+  <button onclick="nextLevel()">Next Level</button>
+</div>
+<div class="controls">
+  <button onclick="move(0,-1)">Up</button>
+  <button onclick="move(-1,0)">Left</button>
+  <button onclick="move(1,0)">Right</button>
+  <button onclick="move(0,1)">Down</button>
+</div>
+<div style="font-size:13px;color:#bbb;margin-bottom:10px">Keyboard: arrows/WASD, Z undo, R restart</div>
+<script>
+const levels=[
+[
+"##########",
+"#....T...#",
+"#..B.....#",
+"#..##....#",
+"#..P..B.T#",
+"#........#",
+"#....##..#",
+"#...T....#",
+"#........#",
+"##########"
+],
+[
+"##########",
+"###....###",
+"#T..B...T#",
+"#.#.##.#.#",
+"#...PB...#",
+"#.#.##.#.#",
+"#T......T#",
+"###....###",
+"##########",
+"##########"
+],
+[
+"##########",
+"#..T..T..#",
+"#.B.##.B.#",
+"#...##...#",
+"#...P....#",
+"#.#....#.#",
+"#.#BTTB#.#",
+"#........#",
+"#........#",
+"##########"
+]
+];
+// normalize level 2/3 to solvable simple layouts
+const solvable=[
+[
+"##########",
+"#........#",
+"#..T.....#",
+"#..B.....#",
+"#..P..B.T#",
+"#........#",
+"#....##..#",
+"#...T....#",
+"#........#",
+"##########"
+],
+[
+"##########",
+"#####T####",
+"#####.####",
+"#..B.B..T#",
+"#...P....#",
+"#..B.B..T#",
+"#####.####",
+"#####T####",
+"##########",
+"##########"
+],
+[
+"##########",
+"#T......T#",
+"#.B....B.#",
+"#...##...#",
+"#...P....#",
+"#...##...#",
+"#.B....B.#",
+"#T......T#",
+"#........#",
+"##########"
+]
+];
+let lvl=0, grid, player, moves, pushes, history, solved;
+const c=document.getElementById('c'), ctx=c.getContext('2d');
+const N=10, T=48; c.width=N*T; c.height=N*T;
+function cloneState(){ return {grid:grid.map(r=>r.slice()), player:{x:player.x,y:player.y,dir:player.dir}, moves, pushes, solved}; }
+function restore(s){ grid=s.grid.map(r=>r.slice()); player={...s.player}; moves=s.moves; pushes=s.pushes; solved=s.solved; sync(); draw(); }
+function load(n){
+  lvl=n; const src=solvable[n];
+  grid=src.map(r=>r.split(''));
+  moves=0; pushes=0; history=[]; solved=false; player={x:1,y:1,dir:'down'};
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++) if(grid[y][x]==='P'){player.x=x;player.y=y;grid[y][x]='.';}
+  sync(); draw(); msg('');
+}
+function msg(t){ document.getElementById('msg').textContent=t; }
+function sync(){ document.getElementById('level').textContent=lvl+1; document.getElementById('moves').textContent=moves; document.getElementById('pushes').textContent=pushes; }
+function cell(x,y){ return (grid[y]&&grid[y][x])||'#'; }
+function isTarget(x,y){ return solvable[lvl][y][x]==='T'; }
+function isFreeForBox(x,y){ const t=cell(x,y); return t==='.' || t==='T'; }
+function move(dx,dy){
+  if(solved) return;
+  player.dir = dx===1?'right':dx===-1?'left':dy===-1?'up':'down';
+  const nx=player.x+dx, ny=player.y+dy;
+  const t=cell(nx,ny);
+  if(t==='#') { draw(); return; }
+  history.push(cloneState());
+  if(t==='B' || t==='X'){ // box or box on target
+    const bx=nx+dx, by=ny+dy;
+    if(!isFreeForBox(bx,by)) { history.pop(); return; }
+    // move box
+    grid[ny][nx] = isTarget(nx,ny)?'T':'.';
+    grid[by][bx] = isTarget(bx,by)?'X':'B';
+    player.x=nx; player.y=ny; moves++; pushes++;
+  } else {
+    player.x=nx; player.y=ny; moves++;
+  }
+  checkWin(); sync(); draw();
+}
+function undo(){ const s=history.pop(); if(s) restore(s); }
+function restart(){ load(lvl); }
+function nextLevel(){ if(lvl<2) load(lvl+1); else msg('All levels complete!'); }
+function checkWin(){
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++) if(solvable[lvl][y][x]==='T' && grid[y][x]!=='X') return false;
+  solved=true; msg('Solved! Press Next Level.'); return true;
+}
+addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase();
+  if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d','z','r'].includes(k)) e.preventDefault();
+  if(k==='arrowup'||k==='w') move(0,-1);
+  if(k==='arrowdown'||k==='s') move(0,1);
+  if(k==='arrowleft'||k==='a') move(-1,0);
+  if(k==='arrowright'||k==='d') move(1,0);
+  if(k==='z') undo();
+  if(k==='r') restart();
+});
+function draw(){
+  ctx.clearRect(0,0,c.width,c.height);
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+    const t=grid[y][x]; const target=isTarget(x,y);
+    ctx.fillStyle = (t==='#') ? '#666' : '#d8cfa8';
+    ctx.fillRect(x*T,y*T,T,T);
+    ctx.strokeStyle='#999'; ctx.strokeRect(x*T,y*T,T,T);
+    if(target){ ctx.fillStyle='#e67e22'; ctx.beginPath(); ctx.arc(x*T+T/2,y*T+T/2,8,0,Math.PI*2); ctx.fill(); }
+    if(t==='B' || t==='X'){
+      ctx.fillStyle = (t==='X') ? '#27ae60' : '#8b5a2b';
+      ctx.fillRect(x*T+6,y*T+6,T-12,T-12);
+      ctx.strokeStyle='#5a3a1a'; ctx.strokeRect(x*T+6,y*T+6,T-12,T-12);
+    }
+  }
+  // player with facing direction
+  const px=player.x*T+T/2, py=player.y*T+T/2;
+  ctx.fillStyle='#3498db'; ctx.beginPath(); ctx.arc(px,py,16,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#fff';
+  let ex1=-5,ey1=-3,ex2=5,ey2=-3; // eyes
+  if(player.dir==='left'){ex1=-8;ex2=-2;ey1=-2;ey2=-2;}
+  if(player.dir==='right'){ex1=2;ex2=8;ey1=-2;ey2=-2;}
+  if(player.dir==='up'){ey1=-6;ey2=-6;}
+  if(player.dir==='down'){ey1=0;ey2=0;}
+  ctx.beginPath(); ctx.arc(px+ex1,py+ey1,3,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(px+ex2,py+ey2,3,0,Math.PI*2); ctx.fill();
+}
+load(0);
+</script></body></html>

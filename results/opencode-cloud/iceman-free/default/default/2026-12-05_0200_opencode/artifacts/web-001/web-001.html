@@ -1,0 +1,283 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kettle & Co — Smart Kettle</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2937;--muted:#6b7280;--card:#ffffff;--accent:#c96b3c;--accent2:#f1dccf;--line:#e5e7eb}
+[data-theme="dark"]{--bg:#141414;--fg:#f3f4f6;--muted:#b8bec7;--card:#1f1f1f;--accent:#e08a60;--accent2:#3a2a22;--line:#333}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--fg);line-height:1.5}
+a{color:inherit}button{font:inherit}
+header{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+[data-theme="dark"] header{background:rgba(20,20,20,.92)}
+.nav{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:20px}
+.logo{font-weight:700;font-size:24px;letter-spacing:.5px}
+nav{display:flex;gap:18px;margin-left:auto}
+nav a{text-decoration:none;color:var(--muted)}
+.btn{background:var(--accent);color:#fff;border:none;padding:10px 18px;border-radius:999px;cursor:pointer}
+.btn.outline{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+section{max-width:1100px;margin:0 auto;padding:56px 20px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;min-height:70vh}
+.eyebrow{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:13px}
+h1{font-size:56px;line-height:1.05;margin:10px 0 16px}
+h2{font-size:36px;margin:0 0 12px}
+.lead{font-size:20px;color:var(--muted);max-width:560px}
+.hero-cta{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.proof{background:var(--accent2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.proof-inner{max-width:1100px;margin:0 auto;padding:28px 20px;display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start}
+.rating{font-size:28px;font-weight:700}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.review{font-size:15px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+.icon{width:44px;height:44px;border-radius:10px;background:var(--accent2);display:flex;align-items:center;justify-content:center;margin-bottom:12px;color:var(--accent);font-size:22px}
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+.price{font-size:40px;font-weight:700;margin:10px 0}
+.price span{font-size:16px;color:var(--muted);font-weight:400}
+.tier ul{padding-left:18px;margin:16px 0}
+.tier li{margin:8px 0}
+.popular{border:2px solid var(--accent);position:relative;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.badge{position:absolute;top:-12px;left:20px;background:var(--accent);color:#fff;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+.quote{font-style:italic}
+.faq{margin-top:20px}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:18px 0;font-size:18px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+.faq-a{display:none;padding:0 0 18px;color:var(--muted);max-width:800px}
+.faq-item.open .faq-a{display:block}
+footer{border-top:1px solid var(--line);padding:40px 20px;background:var(--card)}
+.footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
+.newsletter{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.newsletter input{padding:10px 12px;border:1px solid var(--line);border-radius:8px;min-width:220px;background:var(--bg);color:var(--fg)}
+#newsMsg{margin-top:8px;color:var(--accent);min-height:20px}
+.toggle{background:transparent;border:1px solid var(--line);padding:8px 12px;border-radius:999px;cursor:pointer;color:var(--fg)}
+:focus-visible{outline:3px solid #6aa9ff;outline-offset:2px}
+@media (max-width:900px){.hero,.proof-inner,.footer-inner{grid-template-columns:1fr} .features,.pricing,.testimonials,.reviews{grid-template-columns:1fr} h1{font-size:42px} nav{display:none}}
+@media (max-width:500px){h1{font-size:36px}.hero{min-height:auto}}
+.reveal{opacity:0;transform:translateY(10px);transition:all .5s ease}.reveal.show{opacity:1;transform:none}
+</style></head><body>
+<header>
+  <div class="nav">
+    <div class="logo">Kettle &amp; Co</div>
+    <nav aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="toggle" id="themeToggle" aria-label="Toggle dark mode">Dark mode</button>
+    <button class="btn" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Buy</button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <div class="eyebrow">The smarter morning ritual</div>
+    <h1>Tea, held at the perfect temperature.</h1>
+    <p class="lead">Kettle &amp; Co heats water fast, then keeps it exactly where your drink needs it — from delicate green tea to a bold French press. No reheats. No guesswork.</p>
+    <div class="hero-cta">
+      <button class="btn" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Shop Kettle &amp; Co</button>
+      <button class="btn outline" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">See how it works</button>
+    </div>
+  </div>
+  <div class="card" aria-label="Product illustration">
+    <svg viewBox="0 0 500 420" width="100%" role="img" aria-label="Illustration of Kettle and Co smart kettle">
+      <defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#f4f4f4"/><stop offset="100%" stop-color="#cfcfcf"/></linearGradient></defs>
+      <ellipse cx="250" cy="360" rx="160" ry="22" fill="#000" opacity=".08"/>
+      <rect x="150" y="120" width="170" height="210" rx="28" fill="url(#g1)" stroke="#999"/>
+      <path d="M320 160 C380 160 390 260 320 280" fill="none" stroke="#999" stroke-width="18" stroke-linecap="round"/>
+      <rect x="190" y="90" width="90" height="30" rx="10" fill="#444"/>
+      <path d="M210 95 L245 60 L280 95 Z" fill="#555"/>
+      <rect x="170" y="280" width="130" height="18" rx="6" fill="#333"/>
+      <circle cx="235" cy="230" r="42" fill="#1f1f1f"/>
+      <text x="235" y="238" text-anchor="middle" font-size="22" fill="#7CFC90" font-family="Arial">80°C</text>
+      <path d="M235 40 C225 60 245 70 235 90" fill="none" stroke="#c96b3c" stroke-width="4" stroke-linecap="round"/>
+      <path d="M255 30 C245 50 265 60 255 80" fill="none" stroke="#c96b3c" stroke-width="4" stroke-linecap="round"/>
+      <text x="250" y="400" text-anchor="middle" font-size="16" fill="#777" font-family="Arial">Precision hold. Calm mornings.</text>
+    </svg>
+  </div>
+</section>
+
+<div class="proof">
+  <div class="proof-inner">
+    <div>
+      <div class="rating">4.8/5 from 2,300+ homes</div>
+      <div style="color:#6b5a50">Trusted by tea lovers, coffee nerds, and sleepy parents.</div>
+    </div>
+    <div class="reviews">
+      <div class="review">“My green tea finally tastes right every time.”<br><strong>— Maya R.</strong></div>
+      <div class="review">“The keep-warm is the feature I didn’t know I needed.”<br><strong>— Daniel K.</strong></div>
+      <div class="review">“Looks beautiful on the counter and boils fast.”<br><strong>— Priya S.</strong></div>
+    </div>
+  </div>
+</div>
+
+<section id="features" class="reveal">
+  <div class="eyebrow">Features</div>
+  <h2>Built for better cups</h2>
+  <div class="features">
+    <article class="card">
+      <div class="icon">°C</div>
+      <h3>Precision temperature</h3>
+      <p>Choose 60–100°C in one-degree steps. Oolong, matcha, baby formula, or pour-over — each gets the heat it deserves.</p>
+    </article>
+    <article class="card">
+      <div class="icon">⏱</div>
+      <h3>60‑minute keep warm</h3>
+      <p>Hold your set temperature for up to an hour. Come back for a second cup without waiting for the boil again.</p>
+    </article>
+    <article class="card">
+      <div class="icon">🛡</div>
+      <h3>Safe by design</h3>
+      <p>Auto shut-off, boil-dry protection, and a cool-touch handle keep busy kitchens safe. The stainless interior is easy to clean.</p>
+    </article>
+  </div>
+</section>
+
+<section id="pricing" class="reveal">
+  <div class="eyebrow">Pricing</div>
+  <h2>Pick your setup</h2>
+  <div class="pricing">
+    <article class="card tier">
+      <h3>Kettle</h3>
+      <div class="price">$89 <span>USD</span></div>
+      <p>The smart kettle, ready for every cup.</p>
+      <ul>
+        <li>1.5 L stainless interior</li>
+        <li>Precision temperature control</li>
+        <li>60-minute keep warm</li>
+        <li>2-year warranty</li>
+      </ul>
+      <button class="btn outline">Buy Kettle</button>
+    </article>
+    <article class="card tier popular">
+      <div class="badge">Most popular</div>
+      <h3>Kettle + Tea box</h3>
+      <div class="price">$109 <span>USD</span></div>
+      <p>Our kettle plus a starter box of loose-leaf tea.</p>
+      <ul>
+        <li>Everything in Kettle</li>
+        <li>4 loose-leaf teas (40 cups)</li>
+        <li>Brew guide magnet</li>
+        <li>Free shipping</li>
+      </ul>
+      <button class="btn">Buy Bundle</button>
+    </article>
+    <article class="card tier">
+      <h3>Family</h3>
+      <div class="price">$149 <span>USD</span></div>
+      <p>For households that always have a mug on the go.</p>
+      <ul>
+        <li>Everything in Kettle + Tea box</li>
+        <li>2 insulated cups</li>
+        <li>Extra limescale filter</li>
+        <li>Priority support</li>
+      </ul>
+      <button class="btn outline">Buy Family</button>
+    </article>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="eyebrow">Testimonials</div>
+  <h2>What people say</h2>
+  <div class="testimonials">
+    <div class="card"><p class="quote">“I use the 80°C setting for green tea and 95°C for coffee. It’s the first kettle that actually fits how I drink.”</p><strong>— Lena M., home barista</strong></div>
+    <div class="card"><p class="quote">“We make bottles at night and the keep-warm saves us so much time. The handle stays cool, which matters with kids around.”</p><strong>— Sam &amp; Jo, parents of two</strong></div>
+    <div class="card"><p class="quote">“Boils quickly, looks clean, and the temperature display is easy to read. Worth it for the counter space alone.”</p><strong>— Arjun P., designer</strong></div>
+  </div>
+</section>
+
+<section id="faq" class="reveal">
+  <div class="eyebrow">FAQ</div>
+  <h2>Questions, answered</h2>
+  <div class="faq" aria-label="Frequently asked questions">
+    <div class="faq-item open">
+      <button class="faq-q" aria-expanded="true">How accurate is the temperature? <span>−</span></button>
+      <div class="faq-a">The sensor holds your target within about ±1°C, so delicate teas don’t scorch and coffee water stays in the sweet spot.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">How long does it take to boil? <span>+</span></button>
+      <div class="faq-a">A full 1.5 L boils in around 5–6 minutes. Smaller amounts are faster, which is handy for a single mug.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">Is the inside plastic-free? <span>+</span></button>
+      <div class="faq-a">Yes. Water touches food-grade stainless steel and the glass viewing window — no plastic in the water path.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">Can I leave it on keep-warm? <span>+</span></button>
+      <div class="faq-a">Yes. Keep-warm holds your selected temperature for up to 60 minutes, then the kettle shuts off automatically.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">What’s the warranty? <span>+</span></button>
+      <div class="faq-a">Every Kettle &amp; Co comes with a 2-year warranty and a 30-day return window if it’s not the right fit.</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="logo">Kettle &amp; Co</div>
+      <p style="color:var(--muted);max-width:360px">Thoughtful kitchen tools for people who care about what’s in their cup.</p>
+      <form id="newsForm" novalidate>
+        <label for="email"><strong>Get brew tips &amp; offers</strong></label>
+        <div class="newsletter">
+          <input id="email" type="email" placeholder="you@example.com" aria-label="Email address">
+          <button class="btn" type="submit">Subscribe</button>
+        </div>
+        <div id="newsMsg" aria-live="polite"></div>
+      </form>
+    </div>
+    <div>
+      <strong>Company</strong>
+      <ul style="list-style:none;padding:0;margin:10px 0 0;line-height:2">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <strong>Support</strong>
+      <ul style="list-style:none;padding:0;margin:10px 0 0;line-height:2">
+        <li><a href="#">Help center</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Warranty</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="max-width:1100px;margin:24px auto 0;color:var(--muted);font-size:14px">© 2026 Kettle &amp; Co. All rights reserved.</div>
+</footer>
+
+<script>
+// theme
+const root=document.documentElement;
+const saved=localStorage.getItem('kettle_theme');
+const prefersDark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+function applyTheme(t){ root.setAttribute('data-theme', t); localStorage.setItem('kettle_theme', t); document.getElementById('themeToggle').textContent = t==='dark' ? 'Light mode' : 'Dark mode'; }
+applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+document.getElementById('themeToggle').onclick=()=>applyTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');
+
+// FAQ accordion (only one open)
+document.querySelectorAll('.faq-item').forEach(item=>{
+  const btn=item.querySelector('.faq-q');
+  btn.addEventListener('click', ()=>{
+    const open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('open'); i.querySelector('.faq-q').setAttribute('aria-expanded','false'); i.querySelector('.faq-q span').textContent='+';});
+    if(!open){ item.classList.add('open'); btn.setAttribute('aria-expanded','true'); btn.querySelector('span').textContent='−'; }
+  });
+});
+
+// newsletter validation
+document.getElementById('newsForm').addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const email=document.getElementById('email').value.trim();
+  const msg=document.getElementById('newsMsg');
+  const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if(!ok){ msg.style.color='#c0392b'; msg.textContent='Please enter a valid email address.'; }
+  else { msg.style.color=''; msg.textContent='Thanks! You are on the list for brew tips and offers.'; e.target.reset(); }
+});
+
+// reveal on scroll
+const obs=new IntersectionObserver((entries)=>{entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('show'); obs.unobserve(en.target);}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body></html>

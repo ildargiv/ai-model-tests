@@ -1,0 +1,317 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HELIOS DYNAMICS — Quantum Energy Systems</title>
+<style>
+:root{--bg:#070b14;--fg:#e8f0ff;--muted:#9aa8bf;--panel:rgba(18,26,40,.72);--line:#2a3852;--neon:#7cf7d4;--neon2:#7aa7ff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,system-ui,sans-serif;background:var(--bg);color:var(--fg);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(transparent 95%,rgba(124,247,212,.04) 96%),linear-gradient(90deg,transparent 95%,rgba(122,167,255,.04) 96%);background-size:100% 24px,24px 100%;pointer-events:none;opacity:.5}
+a{color:inherit}
+header{position:sticky;top:0;z-index:30;background:rgba(7,11,20,.8);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:0 auto;padding:14px 20px;display:flex;gap:16px;align-items:center}
+.logo{font-weight:800;letter-spacing:2px}
+.nav a{color:var(--muted);text-decoration:none;font-size:14px}
+.spacer{flex:1}
+.btn{background:transparent;color:var(--neon);border:1px solid var(--neon);padding:10px 16px;border-radius:4px;cursor:pointer}
+section{max-width:1200px;margin:0 auto;padding:64px 20px;position:relative}
+.hero{min-height:90vh;display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center}
+h1{font-size:64px;line-height:.95;margin:0 0 16px;letter-spacing:1px}
+.glitch{position:relative;text-shadow:0 0 18px rgba(124,247,212,.25)}
+.lead{color:var(--muted);font-size:20px;max-width:560px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;box-shadow:0 0 0 1px rgba(124,247,212,.05),0 20px 40px rgba(0,0,0,.25)}
+#heroCanvas{width:100%;height:420px;display:block;border:1px solid var(--line);border-radius:10px;background:radial-gradient(circle at 50% 50%,#132033,#070b14 70%)}
+.telemetry{font-family:"Courier New",monospace;font-size:13px;color:var(--neon);display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:16px}
+.telemetry div{padding:8px;border:1px solid #22314a;background:rgba(0,0,0,.2)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;min-height:180px;transform-style:preserve-3d;transition:transform .15s ease, box-shadow .2s ease;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:-40%;background:linear-gradient(120deg,transparent 40%,rgba(124,247,212,.12) 50%,transparent 60%);transform:translateX(-30%)}
+.card h3{margin-top:0}
+.deck{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.counter{font-size:42px;color:var(--neon);font-weight:700}
+.muted{color:var(--muted)}
+#coreSvg{width:100%;max-width:420px;display:block;margin:0 auto}
+.core-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+#chargeBar{height:14px;background:#111a28;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+#chargeFill{height:100%;width:0%;background:linear-gradient(90deg,var(--neon2),var(--neon))}
+.timeline{display:grid;gap:16px}
+.event{border-left:2px solid var(--neon);padding:10px 0 10px 16px;opacity:.2;transform:translateY(10px);transition:all .5s ease}
+.event.show{opacity:1;transform:none}
+footer{border-top:1px solid var(--line);padding:28px 20px;color:var(--muted)}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+#boot{position:fixed;inset:0;background:#02050a;color:#7cf7d4;font-family:"Courier New",monospace;z-index:1000;padding:30px;display:flex;flex-direction:column}
+#boot .line{margin:4px 0;white-space:pre-wrap}
+#boot .bar{width:min(520px,90vw);height:14px;border:1px solid #2d6; margin-top:16px}
+#boot .fill{height:100%;width:0%;background:#7cf7d4}
+#skip{margin-top:16px;color:#9aa8bf}
+#palette{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-start;justify-content:center;padding-top:10vh;z-index:2000}
+#palette .box{width:min(700px,92vw);background:#0f1624;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#palette input{width:100%;padding:16px;font-size:16px;background:#0b111b;color:var(--fg);border:none;border-bottom:1px solid var(--line);outline:none}
+#palette ul{list-style:none;margin:0;padding:0;max-height:320px;overflow:auto}
+#palette li{padding:12px 16px;border-bottom:1px solid #1d2738;cursor:pointer}
+#palette li.active{background:#18243a}
+@media (max-width:900px){.hero,.core-wrap{grid-template-columns:1fr}.grid4{grid-template-columns:repeat(2,1fr)}.deck{grid-template-columns:1fr}h1{font-size:48px}}
+@media (max-width:600px){.grid4{grid-template-columns:1fr}h1{font-size:40px}.telemetry{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div id="boot" aria-label="Boot sequence">
+  <div id="bootLines"></div>
+  <div class="bar"><div class="fill" id="bootFill"></div></div>
+  <div id="skip">Press any key to skip boot.</div>
+</div>
+
+<header>
+  <div class="nav">
+    <div class="logo">HELIOS DYNAMICS</div>
+    <a href="#core">Quantum Core</a>
+    <a href="#projects">Projects</a>
+    <a href="#data">Data Deck</a>
+    <a href="#timeline">Timeline</a>
+    <div class="spacer"></div>
+    <button class="btn" id="openPalette">Command (Ctrl+K)</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div>
+    <div style="color:var(--neon);font-family:'Courier New',monospace;margin-bottom:10px">ORBITAL ENERGY LAB / 2140 CONTROL ROOM</div>
+    <h1 class="glitch" id="headline">HARNESS THE SUN.<br>STORE THE IMPOSSIBLE.</h1>
+    <p class="lead">HELIOS DYNAMICS builds quantum energy systems for cities that never sleep. Our reactors capture, stabilize, and deliver clean power with atomic precision.</p>
+    <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap">
+      <button class="btn" onclick="document.getElementById('core').scrollIntoView({behavior:'smooth'})">Inspect Quantum Core</button>
+      <button class="btn" style="border-color:var(--neon2);color:var(--neon2)" onclick="openPalette()">Open Command Palette</button>
+    </div>
+    <div class="telemetry">
+      <div>GRID LOAD: <span id="tLoad">72%</span></div>
+      <div>CORE TEMP: <span id="tTemp">3,204 K</span></div>
+      <div>Q-FLUX: <span id="tFlux">8.42 TW</span></div>
+      <div>STABILITY: <span id="tStab">99.982%</span></div>
+    </div>
+  </div>
+  <div class="panel">
+    <canvas id="heroCanvas" width="900" height="520" aria-label="Particle constellation"></canvas>
+    <div class="muted" style="margin-top:10px;font-size:13px">Neural constellation reacts to mouse movement.</div>
+  </div>
+</section>
+
+<section id="core">
+  <div class="core-wrap">
+    <div class="panel">
+      <svg id="coreSvg" viewBox="0 0 400 400" role="img" aria-label="Quantum core visualization">
+        <defs>
+          <radialGradient id="cg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7cf7d4"/><stop offset="100%" stop-color="#0b1220"/></radialGradient>
+        </defs>
+        <circle cx="200" cy="200" r="150" fill="none" stroke="#2a3852" stroke-width="2"/>
+        <circle cx="200" cy="200" r="120" fill="none" stroke="#3b567a" stroke-width="1"/>
+        <g id="ringA"><ellipse cx="200" cy="200" rx="150" ry="55" fill="none" stroke="#7aa7ff" stroke-width="2"/></g>
+        <g id="ringB"><ellipse cx="200" cy="200" rx="55" ry="150" fill="none" stroke="#7cf7d4" stroke-width="2"/></g>
+        <g id="ringC"><ellipse cx="200" cy="200" rx="120" ry="120" fill="none" stroke="#4f6f9a" stroke-width="1" stroke-dasharray="8 6"/></g>
+        <circle id="coreOrb" cx="200" cy="200" r="48" fill="url(#cg)" stroke="#7cf7d4" stroke-width="2"/>
+        <path id="arc1" d="M200 80 A120 120 0 0 1 320 200" fill="none" stroke="#7cf7d4" stroke-width="3"/>
+        <path id="arc2" d="M200 320 A120 120 0 0 1 80 200" fill="none" stroke="#7aa7ff" stroke-width="3"/>
+      </svg>
+    </div>
+    <div>
+      <div style="color:var(--neon);font-family:'Courier New',monospace">QUANTUM CORE</div>
+      <h2 style="font-size:40px;margin:10px 0">Stable power. Zero compromise.</h2>
+      <p class="muted">Click the core to run a charge sequence. The reactor ramps from idle to full output while containment rings synchronize.</p>
+      <div id="chargeBar" aria-label="Charge level"><div id="chargeFill"></div></div>
+      <div style="margin-top:10px;font-family:'Courier New',monospace">CHARGE: <span id="chargeVal">0</span>% — <span id="chargeStatus">IDLE</span></div>
+      <button class="btn" id="chargeBtn" style="margin-top:16px">Initiate Charge</button>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div style="color:var(--neon);font-family:'Courier New',monospace">HOLOGRAPHIC PROJECTS</div>
+  <h2 style="font-size:40px;margin:10px 0 24px">Systems built for 2140</h2>
+  <div class="grid4">
+    <article class="card tilt"><h3>Helios Array</h3><p class="muted">Orbital collectors that beam clean power to ground stations through quantum-locked channels.</p></article>
+    <article class="card tilt"><h3>Flux Battery</h3><p class="muted">City-scale storage with near-zero loss, stabilizing grids during peak demand.</p></article>
+    <article class="card tilt"><h3>Aegis Shield</h3><p class="muted">Containment fields that keep high-energy reactions safe, silent, and predictable.</p></article>
+    <article class="card tilt"><h3>Pulse Transit</h3><p class="muted">Wireless charging corridors that power autonomous transport while it moves.</p></article>
+  </div>
+</section>
+
+<section id="data">
+  <div style="color:var(--neon);font-family:'Courier New',monospace">DATA DECK</div>
+  <h2 style="font-size:40px;margin:10px 0 24px">Live system metrics</h2>
+  <div class="deck">
+    <div class="panel"><div class="muted">Cities powered</div><div class="counter" data-target="128">0</div></div>
+    <div class="panel"><div class="muted">Petajoules stored</div><div class="counter" data-target="540">0</div></div>
+    <div class="panel"><div class="muted">Uptime (days)</div><div class="counter" data-target="3650">0</div></div>
+  </div>
+  <div class="deck" style="margin-top:18px">
+    <div class="panel"><div class="muted">Output waveform</div><canvas id="wave" width="700" height="220" style="width:100%;height:220px;display:block"></canvas></div>
+    <div class="panel"><div class="muted">Core efficiency</div>
+      <svg viewBox="0 0 220 220" style="width:100%;max-width:260px;display:block;margin:10px auto">
+        <circle cx="110" cy="110" r="90" fill="none" stroke="#22314a" stroke-width="16"/>
+        <circle id="gauge" cx="110" cy="110" r="90" fill="none" stroke="#7cf7d4" stroke-width="16" stroke-linecap="round" stroke-dasharray="565.48" stroke-dashoffset="565.48" transform="rotate(-90 110 110)"/>
+        <text id="gaugeText" x="110" y="118" text-anchor="middle" font-size="28" fill="#e8f0ff">0%</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="timeline">
+  <div style="color:var(--neon);font-family:'Courier New',monospace">INVENTIONS 2091–2140</div>
+  <h2 style="font-size:40px;margin:10px 0 24px">Timeline</h2>
+  <div class="timeline">
+    <div class="event"><strong>2091</strong> — First quantum flux capacitor stabilizes a 1 MW test beam.</div>
+    <div class="event"><strong>2103</strong> — Helios Array launches, delivering orbital solar to three coastal cities.</div>
+    <div class="event"><strong>2118</strong> — Flux Battery network prevents the Great Winter blackout.</div>
+    <div class="event"><strong>2132</strong> — Aegis containment makes urban micro-reactors safe for dense districts.</div>
+    <div class="event"><strong>2140</strong> — Global grid reaches 99.98% clean energy uptime.</div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>UPLINK: <span id="uplink" style="color:var(--neon)">ONLINE</span> • LATENCY 12ms</div>
+    <div>UTC CLOCK: <span id="utcClock"></span></div>
+    <div>© 2140 HELIOS DYNAMICS</div>
+  </div>
+</footer>
+
+<div id="palette" aria-hidden="true">
+  <div class="box">
+    <input id="paletteInput" placeholder="Type to search sections or actions..." aria-label="Command palette">
+    <ul id="paletteList"></ul>
+  </div>
+</div>
+
+<script>
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Boot
+const bootLines=["HELIOS BIOS v4.2","Checking quantum lattice... OK","Calibrating flux conduits... OK","Loading containment protocols... OK","Establishing uplink... OK","Welcome, Operator."];
+const boot=document.getElementById('boot'), bootLinesEl=document.getElementById('bootLines'), bootFill=document.getElementById('bootFill');
+let bootDone=false;
+function finishBoot(){ if(bootDone) return; bootDone=true; boot.style.display='none'; }
+async function runBoot(){
+  if(reduce){ finishBoot(); return; }
+  for(let i=0;i<bootLines.length;i++){
+    const d=document.createElement('div'); d.className='line'; d.textContent=bootLines[i]; bootLinesEl.appendChild(d);
+    bootFill.style.width=((i+1)/bootLines.length*100)+'%';
+    await new Promise(r=>setTimeout(r,350));
+  }
+  await new Promise(r=>setTimeout(r,400)); finishBoot();
+}
+runBoot();
+addEventListener('keydown', ()=>finishBoot());
+
+// hero canvas particles
+const canvas=document.getElementById('heroCanvas'); const ctx=canvas.getContext('2d');
+let particles=[]; let mouse={x:canvas.width/2,y:canvas.height/2};
+function initParticles(){ particles=[]; for(let i=0;i<70;i++){ particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:(Math.random()-.5)*0.6,vy:(Math.random()-.5)*0.6}); } }
+initParticles();
+canvas.addEventListener('mousemove',(e)=>{ const r=canvas.getBoundingClientRect(); mouse.x=(e.clientX-r.left)*(canvas.width/r.width); mouse.y=(e.clientY-r.top)*(canvas.height/r.height); });
+function drawParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  for(const p of particles){
+    p.x+=p.vx; p.y+=p.vy; if(p.x<0||p.x>canvas.width) p.vx*=-1; if(p.y<0||p.y>canvas.height) p.vy*=-1;
+    const dx=p.x-mouse.x, dy=p.y-mouse.y, dist=Math.sqrt(dx*dx+dy*dy);
+    if(dist<120){ p.x+=dx/dist*0.5; p.y+=dy/dist*0.5; }
+    ctx.fillStyle='#7cf7d4'; ctx.fillRect(p.x,p.y,2,2);
+  }
+  for(let i=0;i<particles.length;i++) for(let j=i+1;j<particles.length;j++){
+    const a=particles[i],b=particles[j]; const dx=a.x-b.x,dy=a.y-b.y; const d=Math.sqrt(dx*dx+dy*dy);
+    if(d<100){ ctx.strokeStyle='rgba(122,167,255,'+(1-d/100)*0.4+')'; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); }
+  }
+  if(!reduce) requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// glitch headline
+const headline=document.getElementById('headline');
+const original=headline.innerHTML;
+const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%';
+function scramble(){
+  if(reduce) return;
+  let i=0; const text=original.replace(/<br>/g,'\n');
+  const timer=setInterval(()=>{
+    i+=2;
+    let out='';
+    for(let j=0;j<text.length;j++){
+      const c=text[j];
+      if(c==='\n'){ out+='<br>'; continue; }
+      if(c===' '){ out+=' '; continue; }
+      out += j<i ? c : chars[Math.floor(Math.random()*chars.length)];
+    }
+    headline.innerHTML=out;
+    if(i>text.length){ clearInterval(timer); headline.innerHTML=original; }
+  },30);
+}
+setInterval(scramble, 5000); scramble();
+
+// telemetry
+setInterval(()=>{
+  document.getElementById('tLoad').textContent=(70+Math.random()*10).toFixed(1)+'%';
+  document.getElementById('tTemp').textContent=(3180+Math.random()*60).toFixed(0)+' K';
+  document.getElementById('tFlux').textContent=(8.2+Math.random()*0.6).toFixed(2)+' TW';
+  document.getElementById('tStab').textContent=(99.97+Math.random()*0.02).toFixed(3)+'%';
+},1000);
+
+// core charge
+let charge=0, charging=false;
+function setCharge(v){ charge=Math.max(0,Math.min(100,v)); document.getElementById('chargeFill').style.width=charge+'%'; document.getElementById('chargeVal').textContent=String(Math.floor(charge)); document.getElementById('coreOrb').setAttribute('r', String(48+charge*0.15)); }
+function runCharge(){ if(charging) return; charging=true; document.getElementById('chargeStatus').textContent='CHARGING'; const t=setInterval(()=>{ setCharge(charge+2); if(charge>=100){ clearInterval(t); charging=false; document.getElementById('chargeStatus').textContent='FULL OUTPUT'; } },40); }
+document.getElementById('chargeBtn').onclick=runCharge; document.getElementById('coreSvg').onclick=runCharge; document.getElementById('coreSvg').style.cursor='pointer';
+// rotate rings
+let ang=0; function rot(){ ang+=0.4; document.getElementById('ringA').setAttribute('transform',`rotate(${ang} 200 200)`); document.getElementById('ringB').setAttribute('transform',`rotate(${-ang*0.7} 200 200)`); document.getElementById('ringC').setAttribute('transform',`rotate(${ang*0.3} 200 200)`); if(!reduce) requestAnimationFrame(rot); } rot();
+
+// tilt cards
+document.querySelectorAll('.tilt').forEach(card=>{
+  card.addEventListener('mousemove',(e)=>{ const r=card.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-0.5; const y=(e.clientY-r.top)/r.height-0.5; card.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`; });
+  card.addEventListener('mouseleave',()=>card.style.transform='');
+});
+
+// counters + gauge on scroll
+let countersDone=false, gaugeDone=false;
+function animateCounters(){ if(countersDone) return; countersDone=true; document.querySelectorAll('.counter').forEach(el=>{ const target=Number(el.dataset.target); let v=0; const step=Math.max(1,target/80); const t=setInterval(()=>{ v+=step; if(v>=target){v=target; clearInterval(t);} el.textContent=Math.floor(v).toLocaleString(); },25); }); }
+function animateGauge(){ if(gaugeDone) return; gaugeDone=true; const c=565.48; const target=94; let v=0; const t=setInterval(()=>{ v+=2; if(v>=target){v=target; clearInterval(t);} document.getElementById('gauge').setAttribute('stroke-dashoffset', String(c*(1-v/100))); document.getElementById('gaugeText').textContent=v+'%'; },30); }
+const obs=new IntersectionObserver((entries)=>{ entries.forEach(en=>{ if(en.isIntersecting){ if(en.target.id==='data'){ animateCounters(); animateGauge(); } if(en.target.classList.contains('event')) en.target.classList.add('show'); } }); },{threshold:.2});
+obs.observe(document.getElementById('data'));
+document.querySelectorAll('.event').forEach(el=>obs.observe(el));
+
+// waveform
+const wave=document.getElementById('wave'); const wctx=wave.getContext('2d'); let wt=0;
+function drawWave(){ wctx.clearRect(0,0,wave.width,wave.height); wctx.strokeStyle='#7cf7d4'; wctx.lineWidth=2; wctx.beginPath(); for(let x=0;x<wave.width;x++){ const y=110 + Math.sin((x+wt)*0.03)*40 + Math.sin((x+wt)*0.01)*20; if(x===0) wctx.moveTo(x,y); else wctx.lineTo(x,y);} wctx.stroke(); wt+=2; if(!reduce) requestAnimationFrame(drawWave); }
+drawWave();
+
+// command palette
+const items=[
+  {label:'Go to Quantum Core', action:()=>document.getElementById('core').scrollIntoView({behavior:'smooth'})},
+  {label:'Go to Projects', action:()=>document.getElementById('projects').scrollIntoView({behavior:'smooth'})},
+  {label:'Go to Data Deck', action:()=>document.getElementById('data').scrollIntoView({behavior:'smooth'})},
+  {label:'Go to Timeline', action:()=>document.getElementById('timeline').scrollIntoView({behavior:'smooth'})},
+  {label:'Initiate Core Charge', action:runCharge},
+  {label:'Back to Top', action:()=>window.scrollTo({top:0,behavior:'smooth'})}
+];
+let palIndex=0;
+function renderPalette(){
+  const q=document.getElementById('paletteInput').value.toLowerCase();
+  const list=document.getElementById('paletteList'); list.innerHTML='';
+  const filtered=items.filter(i=>i.label.toLowerCase().includes(q));
+  filtered.forEach((it,idx)=>{ const li=document.createElement('li'); li.textContent=it.label; li.className=idx===palIndex?'active':''; li.onclick=()=>{it.action(); closePalette();}; list.appendChild(li); });
+  if(filtered.length===0){ const li=document.createElement('li'); li.textContent='No results'; list.appendChild(li); }
+  return filtered;
+}
+function openPalette(){ document.getElementById('palette').style.display='flex'; document.getElementById('paletteInput').value=''; palIndex=0; renderPalette(); document.getElementById('paletteInput').focus(); }
+function closePalette(){ document.getElementById('palette').style.display='none'; }
+document.getElementById('openPalette').onclick=openPalette;
+document.getElementById('palette').addEventListener('click',(e)=>{ if(e.target.id==='palette') closePalette(); });
+document.getElementById('paletteInput').addEventListener('input', ()=>{palIndex=0; renderPalette();});
+addEventListener('keydown',(e)=>{
+  if((e.ctrlKey && e.key.toLowerCase()==='k') || e.key==='/'){ if(e.key==='/' && document.activeElement.tagName==='INPUT') return; e.preventDefault(); openPalette(); }
+  if(document.getElementById('palette').style.display==='flex'){
+    const filtered=renderPalette();
+    if(e.key==='Escape'){ closePalette(); }
+    if(e.key==='ArrowDown'){ palIndex=Math.min(palIndex+1, Math.max(0,filtered.length-1)); renderPalette(); e.preventDefault(); }
+    if(e.key==='ArrowUp'){ palIndex=Math.max(palIndex-1,0); renderPalette(); e.preventDefault(); }
+    if(e.key==='Enter'){ if(filtered[palIndex]){ filtered[palIndex].action(); closePalette(); } }
+  }
+});
+
+// footer clock
+function tickClock(){ document.getElementById('utcClock').textContent=new Date().toISOString().replace('T',' ').slice(0,19)+' UTC'; }
+setInterval(tickClock,1000); tickClock();
+</script></body></html>

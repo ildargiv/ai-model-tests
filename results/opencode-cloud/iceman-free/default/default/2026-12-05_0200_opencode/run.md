@@ -37,13 +37,13 @@
 | GAME-002 | DONE | n/a | Single-file HTML dungeon game generated |
 | GAME-003 | DONE | n/a | Single-file HTML Arkanoid generated |
 | GAME-004 | DONE | n/a | Single-file HTML Astro Jumper generated |
-| GAME-005 | TODO | n/a | Not generated in this pass |
-| APP-001 | TODO | n/a | Not generated in this pass |
-| APP-002 | TODO | n/a | Not generated in this pass |
-| APP-003 | TODO | n/a | Not generated in this pass |
-| WEB-001 | TODO | n/a | Not generated in this pass |
-| WEB-002 | TODO | n/a | Not generated in this pass |
-| WEB-003 | TODO | n/a | Not generated in this pass |
+| GAME-005 | DONE | n/a | Single-file HTML Sokoban (3 levels) generated |
+| APP-001 | DONE | n/a | Single-file Pomodoro timer generated |
+| APP-002 | DONE | n/a | Single-file retro desktop OS generated |
+| APP-003 | DONE | n/a | Single-file paint app generated |
+| WEB-001 | DONE | n/a | Single-file landing page generated |
+| WEB-002 | DONE | n/a | Single-file analytics dashboard generated |
+| WEB-003 | DONE | n/a | Single-file futuristic showcase generated |
 | BLENDER-001 | PASS (run) | n/a | Script ran in Blender 5.2.2 headless; .blend + .png saved |
 | BLENDER-002 | PASS (run) | n/a | Script ran after Blender 5.x action API fix; .blend + .png saved |
 | BLENDER-003 | PASS (run) | n/a | Physics bake/render script executed; .blend + .png saved |
@@ -55,3 +55,4 @@
 - Blender: C:\Program Files\Blender Foundation\Blender 5.2\blender.exe (Blender 5.2.2)
 - LightCraft CLI detected: C:\Users\User\.local\bin\lightcraft.bat
 - KopiTehnik/City3D folders present in workspace.
+

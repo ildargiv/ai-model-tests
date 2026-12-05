@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pomodoro Timer</title>
+<style>
+  :root{--bg:#f6f7fb;--fg:#222;--card:#fff;--accent:#e85d4a;--muted:#777}
+  body{margin:0;font-family:Arial,system-ui,sans-serif;background:var(--bg);color:var(--fg);display:flex;min-height:100vh;align-items:center;justify-content:center}
+  .app{background:var(--card);padding:24px;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.08);width:min(520px,94vw);text-align:center}
+  h1{margin:0 0 16px;font-size:28px}
+  .presets,.controls,.custom{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+  button{padding:10px 16px;border:1px solid #ddd;border-radius:8px;background:#fff;cursor:pointer;font-size:15px}
+  button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .timer{font-size:72px;font-weight:700;margin:10px 0;letter-spacing:2px}
+  .status{min-height:28px;color:var(--accent);font-weight:600;margin:8px 0}
+  .ring-wrap{position:relative;width:260px;height:260px;margin:0 auto}
+  .ring-wrap svg{transform:rotate(-90deg)}
+  .ring-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+  input[type=number]{width:90px;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:15px}
+  .small{color:var(--muted);font-size:13px;margin-top:10px}
+  @media (max-width:480px){.timer{font-size:56px}.ring-wrap{width:220px;height:220px}}
+</style></head><body>
+<div class="app">
+  <h1>Pomodoro Timer</h1>
+  <div class="presets">
+    <button id="p25">Focus 25</button>
+    <button id="p5">Break 5</button>
+    <button id="p15">Long break 15</button>
+  </div>
+  <div class="custom">
+    <label>Custom minutes (1-120): <input id="customMin" type="number" min="1" max="120" value="25"></label>
+    <button id="setCustom">Set</button>
+  </div>
+  <div class="ring-wrap">
+    <svg width="260" height="260" viewBox="0 0 260 260">
+      <circle cx="130" cy="130" r="118" stroke="#eee" stroke-width="14" fill="none"/>
+      <circle id="progress" cx="130" cy="130" r="118" stroke="#e85d4a" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="741.46" stroke-dashoffset="0"/>
+    </svg>
+    <div class="ring-center">
+      <div class="timer" id="display">25:00</div>
+    </div>
+  </div>
+  <div class="status" id="status"></div>
+  <div class="controls">
+    <button class="primary" id="startPause">Start</button>
+    <button id="reset">Reset</button>
+  </div>
+  <div class="small">Shortcuts: Space = start/pause, R = reset</div>
+</div>
+<script>
+let totalSeconds = 25*60;
+let remaining = totalSeconds;
+let running = false;
+let interval = null;
+const display = document.getElementById('display');
+const statusEl = document.getElementById('status');
+const progress = document.getElementById('progress');
+const circumference = 2*Math.PI*118;
+progress.setAttribute('stroke-dasharray', String(circumference));
+
+function fmt(s){ const m=Math.floor(s/60); const sec=s%60; return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0'); }
+function updateUI(){
+  display.textContent = fmt(remaining);
+  const ratio = totalSeconds>0 ? remaining/totalSeconds : 0;
+  progress.setAttribute('stroke-dashoffset', String(circumference*(1-ratio)));
+  const title = fmt(remaining) + ' - Pomodoro';
+  document.title = title;
+}
+function setMinutes(min){
+  min = Math.max(1, Math.min(120, Math.floor(Number(min)||1)));
+  totalSeconds = min*60;
+  remaining = totalSeconds;
+  running = false;
+  clearInterval(interval); interval=null;
+  statusEl.textContent='';
+  document.getElementById('startPause').textContent='Start';
+  updateUI();
+}
+function beep(){
+  try{
+    const ctx = new (window.AudioContext||window.webkitAudioContext)();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type='sine'; o.frequency.value=880;
+    o.connect(g); g.connect(ctx.destination);
+    g.gain.setValueAtTime(0.001, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.3, ctx.currentTime+0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+0.6);
+    o.start(); o.stop(ctx.currentTime+0.65);
+    setTimeout(()=>ctx.close(), 800);
+  }catch(e){ console.log('beep failed', e); }
+}
+function tick(){
+  if(!running) return;
+  if(remaining>0){
+    remaining--;
+    updateUI();
+    if(remaining===0){
+      running=false; clearInterval(interval); interval=null;
+      document.getElementById('startPause').textContent='Start';
+      statusEl.textContent="Time's up!";
+      beep();
+      updateUI();
+    }
+  }
+}
+function startPause(){
+  if(remaining===0){ statusEl.textContent="Time's up!"; return; }
+  running = !running;
+  document.getElementById('startPause').textContent = running ? 'Pause' : 'Start';
+  if(running && !interval){ interval = setInterval(tick, 1000); }
+  if(!running){ clearInterval(interval); interval=null; }
+  updateUI();
+}
+function reset(){ remaining = totalSeconds; running=false; clearInterval(interval); interval=null; statusEl.textContent=''; document.getElementById('startPause').textContent='Start'; updateUI(); }
+
+document.getElementById('p25').onclick=()=>setMinutes(25);
+document.getElementById('p5').onclick=()=>setMinutes(5);
+document.getElementById('p15').onclick=()=>setMinutes(15);
+document.getElementById('setCustom').onclick=()=>setMinutes(document.getElementById('customMin').value);
+document.getElementById('startPause').onclick=startPause;
+document.getElementById('reset').onclick=reset;
+addEventListener('keydown', (e)=>{
+  if(e.target && (e.target.tagName==='INPUT' || e.target.tagName==='TEXTAREA')) return;
+  if(e.code==='Space'){ e.preventDefault(); startPause(); }
+  if(e.key==='r' || e.key==='R'){ e.preventDefault(); reset(); }
+});
+updateUI();
+</script></body></html>
