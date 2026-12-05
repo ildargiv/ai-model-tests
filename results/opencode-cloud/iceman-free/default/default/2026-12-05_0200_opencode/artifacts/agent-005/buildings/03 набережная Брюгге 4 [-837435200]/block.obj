@@ -1,0 +1,16 @@
+# OSM block for alignment, metres, Y up, -Z north. (c) OpenStreetMap contributors, ODbL
+o block_1052009942
+v 8.00 0.00 -1.60
+v -4.72 0.00 -6.15
+v -10.45 0.00 9.29
+v 2.15 0.00 13.83
+v 8.00 10.00 -1.60
+v -4.72 10.00 -6.15
+v -10.45 10.00 9.29
+v 2.15 10.00 13.83
+f 1 2 6 5
+f 2 3 7 6
+f 3 4 8 7
+f 4 1 5 8
+f 5 6 7 8
+f 4 3 2 1

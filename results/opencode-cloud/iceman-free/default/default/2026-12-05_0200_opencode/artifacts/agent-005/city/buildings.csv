@@ -1,0 +1,28 @@
+id,name,address,type,part,has_parts,levels,height,base,levels_known,roof,colour,material,area_m2,dist_m,x,y,osm_url
+1044694839,Спасская башня,набережная Брюгге 6,yes,True,False,8,46.0,21.0,True,pyramidal,#ec8859,brick,34.6,0,0.0,-0.3,https://www.openstreetmap.org/way/1044694839
+1044694835,,,yes,True,False,4,22.0,9.0,True,flat,,,102.7,1,1.4,-0.1,https://www.openstreetmap.org/way/1044694835
+1044694836,Спасская башня,набережная Брюгге 6,yes,True,False,5,28.0,12.0,True,flat,#ec8859,brick,136.8,1,-0.6,1.4,https://www.openstreetmap.org/way/1044694836
+1044694837,Спасская башня,набережная Брюгге 6,yes,True,False,6,34.0,15.0,True,flat,#ec8859,brick,101.1,1,-0.5,1.1,https://www.openstreetmap.org/way/1044694837
+1044694838,Спасская башня,набережная Брюгге 6,yes,True,False,7,40.0,18.0,True,flat,#ec8859,brick,70.5,1,-0.4,0.9,https://www.openstreetmap.org/way/1044694838
+181829581,Спасская башня,набережная Брюгге 6,yes,False,True,3,10.0,0.0,False,flat,#ec8859,brick,370.5,3,3.1,-0.7,https://www.openstreetmap.org/way/181829581
+1044746256,,,yes,True,False,4,13.0,0.0,True,flat,,,129.9,7,0.7,7.1,https://www.openstreetmap.org/way/1044746256
+1044746257,,,yes,True,False,4,13.0,0.0,True,flat,,,130.3,7,-0.0,-6.5,https://www.openstreetmap.org/way/1044746257
+1046208426,Спасская башня,набережная Брюгге 6,yes,True,False,3,11.5,0.0,True,flat,#ec8859,brick,0.7,10,8.5,-5.8,https://www.openstreetmap.org/way/1046208426
+1046208427,Спасская башня,набережная Брюгге 6,yes,True,False,3,11.5,0.0,True,flat,#ec8859,brick,0.7,10,10.3,-1.1,https://www.openstreetmap.org/way/1046208427
+1046208428,Спасская башня,набережная Брюгге 6,yes,True,False,3,20.5,9.0,True,flat,#ec8859,brick,6.2,10,9.7,-3.2,https://www.openstreetmap.org/way/1046208428
+-837435300,,набережная Брюгге 5,public,False,False,3,10.0,0.0,True,flat,,,904.7,38,5.8,37.9,https://www.openstreetmap.org/relation/8374353
+500413375,Республиканская детско-юношеская библиотека им. В. Х. Колумба,улица Эшкинина 10,commercial,False,False,3,10.0,0.0,True,flat,,,989.7,39,-21.5,-32.8,https://www.openstreetmap.org/way/500413375
+1052009942,,набережная Брюгге 4,yes,True,False,3,10.0,0.0,True,flat,,,221.6,100,26.2,96.6,https://www.openstreetmap.org/way/1052009942
+55954003,,бульвар Чавайна 27,commercial,False,False,3,10.0,0.0,True,flat,#a3331e,,1522.8,101,30.2,-96.8,https://www.openstreetmap.org/way/55954003
+361005720,,улица Эшкинина 10А,public,False,False,3,10.0,0.0,True,flat,,,931.2,105,-55.6,-89.5,https://www.openstreetmap.org/way/361005720
+-837435200,,набережная Брюгге 4,apartments,False,True,3,10.0,0.0,True,gabled,,,1100.0,106,26.8,102.4,https://www.openstreetmap.org/relation/8374352
+361021471,,Воскресенский проспект 17,retail,False,False,2,7.0,0.0,False,flat,,,847.1,117,114.7,22.0,https://www.openstreetmap.org/way/361021471
+115958113,,,yes,False,False,3,10.0,0.0,False,flat,,,68.5,135,48.7,-125.4,https://www.openstreetmap.org/way/115958113
+452365626,,,yes,False,False,3,10.0,0.0,False,flat,#a3331e,,262.4,136,28.0,-133.5,https://www.openstreetmap.org/way/452365626
+651250408,,,yes,False,False,1,3.5,0.0,True,flat,,,80.3,142,66.4,125.0,https://www.openstreetmap.org/way/651250408
+372584289,,бульвар Чавайна 25,apartments,False,False,16,49.0,0.0,True,flat,#ec8859,,1002.0,149,104.6,-106.1,https://www.openstreetmap.org/way/372584289
+55954008,,улица Эшкинина 18,yes,False,False,3,10.0,0.0,False,flat,#a3331e,,2135.2,151,9.2,-151.1,https://www.openstreetmap.org/way/55954008
+-837435100,,набережная Брюгге 3,office,False,False,4,13.0,0.0,True,flat,,,607.1,157,51.0,148.5,https://www.openstreetmap.org/relation/8374351
+1385504271,,Воскресенский проспект 17А,residential,False,False,8,25.0,0.0,True,flat,,,1020.0,158,157.7,14.5,https://www.openstreetmap.org/way/1385504271
+361005722,Бизнес-инкубатор,улица Эшкинина 10Б,commercial,False,False,3,10.0,0.0,True,gabled,,,1111.6,163,-87.6,-137.3,https://www.openstreetmap.org/way/361005722
+-1221903600,,Воскресенский проспект 15,apartments,False,False,3,11.0,0.0,True,flat,,,1547.6,186,138.9,124.1,https://www.openstreetmap.org/relation/12219036

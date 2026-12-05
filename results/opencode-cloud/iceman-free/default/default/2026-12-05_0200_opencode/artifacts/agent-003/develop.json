@@ -1,0 +1,55 @@
+{
+  "skill": { "repo": "https://github.com/ildargiv/lightcraft-manual-skill", "commit": "41f9299" },
+  "source": {
+    "path": "C:/Users/User/Desktop/Honor r200/Яркий свет/Тест/IMG_20261115_161347.dng",
+    "photo_id": 149,
+    "virtual_copy_id": 156
+  },
+  "style": "Natural editorial (restrained, warm-balanced)",
+  "wb": { "mode": "custom", "scale": "kelvin", "temp": 3400, "tint": -2 },
+  "values": {
+    "light.exposure": 0.2,
+    "light.contrast": 15,
+    "light.highlights": -55,
+    "light.shadows": 35,
+    "light.whites": -10,
+    "light.blacks": -12,
+    "color.vibrance": 14,
+    "color.saturation": -2,
+    "effects.texture": 10,
+    "effects.clarity": 8,
+    "effects.dehaze": 3,
+    "detail.sharpenAmount": 45,
+    "detail.sharpenRadius": 1.0,
+    "detail.sharpenDetail": 25,
+    "detail.sharpenMasking": 55,
+    "detail.nrLuminance": 12,
+    "detail.nrColor": 25
+  },
+  "grading": {
+    "balance": 0,
+    "blending": 50,
+    "shadows": { "hue": 220, "sat": 6, "lum": -3 },
+    "midtones": { "hue": 0, "sat": 0, "lum": 0 },
+    "highlights": { "hue": 45, "sat": 8, "lum": 2 },
+    "global": { "hue": 0, "sat": 0, "lum": 0 }
+  },
+  "masks": [
+    {
+      "id": 1,
+      "name": "Subject lift",
+      "purpose": "Lift subject presence and micro-contrast in center frame",
+      "geometry": { "kind": "radial", "center": {"x":0.5,"y":0.5}, "rx":0.28, "ry":0.35, "angle":0, "feather":70, "invert": false },
+      "adjust": { "exposure": 0.25, "contrast": 6, "clarity": 6, "saturation": 4 }
+    },
+    {
+      "id": 2,
+      "name": "Background falloff",
+      "purpose": "Reduce background distraction and separate subject",
+      "geometry": { "kind": "radial", "center": {"x":0.5,"y":0.5}, "rx":0.45, "ry":0.55, "angle":0, "feather":80, "invert": true },
+      "adjust": { "exposure": -0.2, "saturation": -8, "dehaze": 4, "texture": -5 }
+    }
+  ],
+  "crop": { "applied": false, "reason": "No confirmed geometry issue; preserve framing" },
+  "export": { "format": "jpeg", "longEdge": 2400, "quality": 92, "colorSpace": "srgb", "metadata": "none", "file": "pro-edit.jpg" }
+}

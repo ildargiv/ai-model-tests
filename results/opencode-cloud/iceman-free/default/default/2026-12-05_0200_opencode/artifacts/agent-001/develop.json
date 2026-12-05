@@ -1,0 +1,65 @@
+{
+  "source_photo_id": 142,
+  "virtual_copy_id": 154,
+  "skill": {
+    "repo": "https://github.com/ildargiv/lightcraft-manual-skill",
+    "commit": "41f9299"
+  },
+  "wb": {
+    "mode": "custom",
+    "scale": "kelvin",
+    "temp": 4800,
+    "tint": 5
+  },
+  "values": {
+    "light.exposure": 0.15,
+    "light.contrast": 12,
+    "light.highlights": -60,
+    "light.shadows": 30,
+    "light.whites": -15,
+    "light.blacks": -10,
+    "color.vibrance": 10,
+    "color.saturation": 2,
+    "effects.texture": 6,
+    "effects.clarity": 5,
+    "effects.dehaze": 4,
+    "detail.sharpenAmount": 40,
+    "detail.sharpenRadius": 1.0,
+    "detail.sharpenDetail": 25,
+    "detail.sharpenMasking": 40,
+    "detail.nrLuminance": 15,
+    "detail.nrColor": 20
+  },
+  "grading": {
+    "balance": 0,
+    "blending": 50,
+    "shadows": { "hue": 215, "sat": 12, "lum": -5 },
+    "midtones": { "hue": 0, "sat": 0, "lum": 0 },
+    "highlights": { "hue": 40, "sat": 14, "lum": 3 },
+    "global": { "hue": 0, "sat": 0, "lum": 0 }
+  },
+  "masks": [
+    {
+      "id": 1,
+      "name": "Sky gradient",
+      "kind": "linear",
+      "shape": { "start": { "x": 0.5, "y": 0.0 }, "end": { "x": 0.5, "y": 0.45 } },
+      "adjust": { "exposure": -0.25, "temp": -10, "dehaze": 10, "saturation": -5 }
+    },
+    {
+      "id": 2,
+      "name": "Shop window glow",
+      "kind": "radial",
+      "shape": { "center": { "x": 0.52, "y": 0.62 }, "rx": 0.18, "ry": 0.22, "angle": 0, "feather": 60, "invert": false },
+      "adjust": { "exposure": 0.2, "temp": 15, "highlights": -20, "clarity": -5, "saturation": 5 }
+    }
+  ],
+  "crop": { "angle": 0, "rect": { "x0": 0, "y0": 0, "x1": 1, "y1": 1 }, "note": "not needed" },
+  "export_recipe": {
+    "format": "jpeg",
+    "longEdge": 2400,
+    "quality": 90,
+    "colorSpace": "srgb",
+    "metadata": "none"
+  }
+}

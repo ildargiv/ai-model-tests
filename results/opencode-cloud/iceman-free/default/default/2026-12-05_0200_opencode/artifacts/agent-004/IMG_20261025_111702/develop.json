@@ -1,0 +1,17 @@
+{
+  "skill": {"repo":"https://github.com/ildargiv/lightcraft-manual-skill","commit":"41f9299"},
+  "source": {"photo_id":152, "virtual_copy_id":158, "file":"source_IMG_20261025_111702.dng"},
+  "wb": {"mode":"custom","scale":"kelvin","temp":5200,"tint":3},
+  "values": {
+    "light.exposure":0.15,"light.contrast":14,"light.highlights":-55,"light.shadows":35,"light.whites":-10,"light.blacks":-12,
+    "color.vibrance":12,"color.saturation":0,"effects.texture":8,"effects.clarity":6,"effects.dehaze":3,
+    "detail.sharpenAmount":40,"detail.sharpenRadius":1.0,"detail.sharpenDetail":25,"detail.sharpenMasking":50,
+    "detail.nrLuminance":12,"detail.nrColor":20
+  },
+  "masks": [
+    {"id":1,"name":"Sky/top balance","purpose":"Control bright top area and add depth","geometry":{"kind":"linear","start":{"x":0.5,"y":0.0},"end":{"x":0.5,"y":0.5}},"adjust":{"exposure":-0.20,"highlights":-15,"dehaze":6,"saturation":-4}},
+    {"id":2,"name":"Subject pop","purpose":"Emphasize central subject","geometry":{"kind":"radial","center":{"x":0.5,"y":0.55},"rx":0.30,"ry":0.30,"angle":0,"feather":70,"invert":false},"adjust":{"exposure":0.18,"clarity":8,"texture":6,"saturation":3}}
+  ],
+  "crop": {"applied":false,"note":"explicitly skipped"},
+  "export": {"format":"jpeg","longEdge":2400,"quality":92,"colorSpace":"srgb","metadata":"none","file":"export.jpg"}
+}

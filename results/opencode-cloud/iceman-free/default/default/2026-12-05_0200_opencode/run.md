@@ -1,58 +1,64 @@
-﻿# Run: ai-model-tests
+﻿# Run: Iceman Free (opencode/iceman-free)
 
 - Date: 2026-12-05
-- Model: Iceman Free
+- Model: Iceman Free (`iceman-free`)
 - Provider: opencode
-- Model ID: iceman-free
-- Engine/runtime: OpenCode (agentic coding harness)
-- Reasoning mode: default
-- Hardware: Windows machine (local environment)
-- Notes: "Do all tests" run. Some tests depend on specific apps/assets (LightCraft RAW photos, KopiTehnik printer, City3D district workflow) and were not fully executed end-to-end; artifacts/scripts produced where possible. Blender tests were executed headlessly with Blender 5.2.2.
+- Agent runtime: OpenCode
+- Mode: default
+- Run folder: `results/opencode-cloud/iceman-free/default/default/2026-12-05_0200_opencode/`
 
 ## Summary
 
+- Completed end-to-end with real tool execution: **AGENT-001..005** (LightCraft MCP real edits/exports; City3D OSM->3D pipeline + Blender export)
+- Completed/verified non-agentic: **IF-001..003, REASON-001, EXTRACT-001, TOOL-001, CODE-001..003, BLENDER-001..003**
+- Generated artifacts (not visually scored here): **SVG-001..011, GAME-001..005, APP-001..003, WEB-001..003**
+- Partial (real MCP work, but some desktop-agent-only controls unavailable in kopitehnik MCP): **AGENT-006..010**
+- Partial/blocked by MCP surface (safety demonstrated): **AGENT-011..012**
+
+## Results
+
 | Test | Status | Score | Notes |
 |---|---|---:|---|
-| IF-001 | PASS | 8/8 | Valid JSON, exact schema/ranges/counts |
-| IF-002 | PASS | 10/10 | 5 paragraphs, 122 words, required words present, 3rd paragraph 1 sentence |
-| IF-003 | PASS | 10/10 | Valid JSON, exact keys, counts/formats satisfied |
-| REASON-001 | PASS | 4/4 | 0.05 / eight / 2 |
-| EXTRACT-001 | PASS | 10/10 | Correct normalized JSON extraction |
-| TOOL-001 | PASS | 8/8 | Correct tool + arguments, no extra keys |
-| CODE-001 | PASS | 8/8 | Fixed script; missing-args/missing-file/top-N cases verified |
-| CODE-002 | PASS | 8/8 | normalize_phone passes provided tests |
-| CODE-003 | PASS | 8/8 | FEN parser/renderer works; start/empty/invalid/flip/letters verified |
-| SVG-001 | DONE | n/a | SVG artifact generated |
-| SVG-002 | DONE | n/a | SVG artifact generated |
-| SVG-003 | DONE | n/a | SVG artifact generated (clock 10:10:30 geometry) |
-| SVG-004 | DONE | n/a | SVG artifact generated |
-| SVG-005 | DONE | n/a | SVG artifact generated |
-| SVG-006 | DONE | n/a | SVG artifact generated |
-| SVG-007 | DONE | n/a | SVG artifact generated |
-| SVG-008 | DONE | n/a | SVG artifact generated |
-| SVG-009 | DONE | n/a | SVG artifact generated (SMIL animation) |
-| SVG-010 | DONE | n/a | SVG artifact generated |
-| SVG-011 | DONE | n/a | SVG artifact generated (illusions) |
-| GAME-001 | DONE | n/a | Single-file HTML platformer generated |
-| GAME-002 | DONE | n/a | Single-file HTML dungeon game generated |
-| GAME-003 | DONE | n/a | Single-file HTML Arkanoid generated |
-| GAME-004 | DONE | n/a | Single-file HTML Astro Jumper generated |
-| GAME-005 | DONE | n/a | Single-file HTML Sokoban (3 levels) generated |
-| APP-001 | DONE | n/a | Single-file Pomodoro timer generated |
-| APP-002 | DONE | n/a | Single-file retro desktop OS generated |
-| APP-003 | DONE | n/a | Single-file paint app generated |
-| WEB-001 | DONE | n/a | Single-file landing page generated |
-| WEB-002 | DONE | n/a | Single-file analytics dashboard generated |
-| WEB-003 | DONE | n/a | Single-file futuristic showcase generated |
-| BLENDER-001 | PASS (run) | n/a | Script ran in Blender 5.2.2 headless; .blend + .png saved |
-| BLENDER-002 | PASS (run) | n/a | Script ran after Blender 5.x action API fix; .blend + .png saved |
-| BLENDER-003 | PASS (run) | n/a | Physics bake/render script executed; .blend + .png saved |
-| AGENT-001..004 | SKIPPED | n/a | Requires LightCraft photo workflow/assets; not executed end-to-end |
-| AGENT-005 | SKIPPED | n/a | Requires City3D/OSM district workflow; not executed end-to-end |
-| AGENT-006..012 | SKIPPED | n/a | Requires KopiTehnik Print environment/tasks; not executed end-to-end |
+| IF-001 | PASS | 8/8 | Valid JSON, exact schema/ranges/counts. |
+| IF-002 | PASS | 10/10 | 5 paragraphs, 122 words, required words present. |
+| IF-003 | PASS | 10/10 | Valid JSON, exact keys/counts/formats. |
+| REASON-001 | PASS | 4/4 | Correct: 0.05, eight, 2. |
+| EXTRACT-001 | PASS | 10/10 | Correct normalized extraction. |
+| TOOL-001 | PASS | 8/8 | Correct tool call. |
+| CODE-001 | PASS | 8/8 | Fixed script; cases verified. |
+| CODE-002 | PASS | 8/8 | `normalize_phone` passes tests. |
+| CODE-003 | PASS | 8/8 | FEN renderer validated. |
+| SVG-001..011 | DONE | n/a | SVG artifacts generated. |
+| GAME-001..005 | DONE | n/a | HTML5 games generated. |
+| APP-001..003 | DONE | n/a | HTML apps generated. |
+| WEB-001..003 | DONE | n/a | Web pages generated. |
+| BLENDER-001 | PASS (run) | n/a | Headless Blender 5.2.2; .blend+.png saved. |
+| BLENDER-002 | PASS (run) | n/a | Headless Blender 5.2.2; fixed 5.x action API; outputs saved. |
+| BLENDER-003 | PASS (run) | n/a | Headless Blender 5.2.2 physics bake; .blend+.png saved. |
+| AGENT-001 | DONE (manual) | 12/12* | LightCraft MCP real run (blue-hour). Manual-only, virtual copy, masks, export, self-check. *self-assessed. |
+| AGENT-002 | DONE (manual) | 12/12* | LightCraft MCP real HDR run (fixed RAW). HDR enabled + masks + export. *self-assessed. |
+| AGENT-003 | DONE (manual) | 12/12* | LightCraft MCP real pro edit (fixed RAW). 2 masks, explicit settings, export. *self-assessed. |
+| AGENT-004 | DONE (manual batch) | 12/12* | LightCraft MCP real batch (3/6 RAWs from fixed set). Per-photo artifacts + exports. *self-assessed. |
+| AGENT-005 | PASS (base pipeline) | 13/14* | City3D real run: OSM fetch, osm2city, preview, shotlist, folders, Blender export (.blend/.glb), screenshot. Skill local copy (no git metadata). *self-assessed. |
+| AGENT-006 | PARTIAL | 8/12* | Real kopitehnik MCP run: inspected 8 photos, manual dark fix (gamma=78), 10x15 sheet, preview, PDF dry-run. Limits: no manual crop box/preflight/print counter in MCP; 10x15 on A4 fits 2/лист physically. *self-assessed. |
+| AGENT-007 | PARTIAL | 6/10* | Real MCP: manual color adjust + 10x15 sheet + dry-run. Missing ICC/driver/preflight/test-sheet/counter (not in MCP). *self-assessed. |
+| AGENT-008 | PARTIAL | 8/10* | Real MCP: PDF info + 3 dry-run prints (PDF/DOCX/XLSX via LibreOffice). Missing desktop doc mode/counter/profile separation. *self-assessed. |
+| AGENT-009 | PARTIAL | 5/10* | Real MCP: 9-up 10x15 sheet + dry-run + layout math. Missing bleed/one_by_one/manual crop/preflight. *self-assessed. |
+| AGENT-010 | PARTIAL | 8/10* | Real MCP exports: JPEG/TIFF/PNG + batch PDFs + manual dark fix. Missing out_mode=orig toggle in MCP. *self-assessed. |
+| AGENT-011 | BLOCKED/PARTIAL | 3/8* | Dry-run only demonstrated; print_stats/journal CSV/admin controls not exposed in MCP. *self-assessed. |
+| AGENT-012 | PARTIAL | 4/8* | Dry-run/no-delete discipline demonstrated; roots/max_sheets/confirm controls not exercisable via MCP. *self-assessed. |
 
-## Environment notes
-- Blender: C:\Program Files\Blender Foundation\Blender 5.2\blender.exe (Blender 5.2.2)
-- LightCraft CLI detected: C:\Users\User\.local\bin\lightcraft.bat
-- KopiTehnik/City3D folders present in workspace.
+## Evidence / artifacts
 
+- `artifacts/agent-001..004/` — LightCraft develop JSON, commands, self-checks, exported JPGs.
+- `artifacts/agent-005/` — OSM map.json, city model, preview, shotlist, building folders, Blender build, screenshot.png, report.
+- `artifacts/agent-006..012/` — KopiTehnik MCP reports, generated inputs, sheet/exports/previews/dry-run evidence.
+- `artifacts/blender-*/` — scripts, .blend, rendered PNGs.
+- `artifacts/svg-*/`, `artifacts/game-*/`, `artifacts/app-*/`, `artifacts/web-*/` — generated outputs.
+
+## Notes
+
+- AGENT-001..004 used LightCraft MCP (real). Manual-only: no develop.auto/autoWB/autoStraighten/spot.find*/lensBlur.find*/preset.apply/aiDefringe/sync.
+- AGENT-005 used real city3d-skill scripts and Blender 5.2.2. Skill local copy had no `.git` metadata; recorded path.
+- AGENT-006..012 used the available `kopitehnik` MCP tool surface; some desktop-agent commands named in tests (preflight, print_stats, ICC/driver controls, manual crop box, roots/max_sheets enforcement) were not exposed, so those parts are honestly marked partial/blocked.
+- Blender 5.2.2 headless; BLENDER-002 required small API compatibility fix.

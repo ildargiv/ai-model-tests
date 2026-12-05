@@ -1,0 +1,54 @@
+{
+  "skill": {
+    "repo": "https://github.com/ildargiv/lightcraft-manual-skill",
+    "commit": "41f9299"
+  },
+  "source": {
+    "path": "C:/Users/User/Desktop/Honor r200/Яркий свет/Тест/IMG_20261115_162848.dng",
+    "photo_id": 150,
+    "virtual_copy_id": 155
+  },
+  "hdr": {
+    "enabled": true,
+    "max_ev": 3.5,
+    "sdr_brightness": 0,
+    "sdr_clarity": 0,
+    "sdr_contrast": 0,
+    "sdr_highlights": 0,
+    "sdr_shadows": 0,
+    "sdr_whites": 0
+  },
+  "wb": { "mode": "custom", "scale": "kelvin", "temp": 5200, "tint": 6 },
+  "light": { "exposure": -0.1, "contrast": 10, "highlights": -70, "shadows": 45, "whites": -20, "blacks": -15 },
+  "color": { "vibrance": 12, "saturation": 0 },
+  "effects": { "texture": 8, "clarity": 8, "dehaze": 6 },
+  "detail": {
+    "nr_color": 20, "nr_luminance": 10,
+    "sharpen_amount": 45, "sharpen_radius": 1.0, "sharpen_detail": 25, "sharpen_masking": 50
+  },
+  "grading": {
+    "balance": 0, "blending": 50,
+    "shadows": { "hue": 210, "sat": 8, "lum": -5 },
+    "midtones": { "hue": 0, "sat": 0, "lum": 0 },
+    "highlights": { "hue": 35, "sat": 10, "lum": 2 },
+    "global": { "hue": 0, "sat": 0, "lum": 0 }
+  },
+  "masks": [
+    {
+      "id": 1,
+      "name": "Sky highlights",
+      "requested_shape": { "kind": "linear", "start": {"x":0.5,"y":0.0}, "end": {"x":0.5,"y":0.55} },
+      "returned_component_shape": { "kind": "linear", "start": {"x":0.5,"y":0.25}, "end": {"x":0.5,"y":0.6} },
+      "adjust": { "exposure": -0.35, "highlights": -25, "dehaze": 8, "temp": -8 }
+    },
+    {
+      "id": 2,
+      "name": "Foreground ground",
+      "requested_shape": { "kind": "linear", "start": {"x":0.5,"y":1.0}, "end": {"x":0.5,"y":0.45} },
+      "returned_component_shape": { "kind": "linear", "start": {"x":0.5,"y":0.25}, "end": {"x":0.5,"y":0.6} },
+      "adjust": { "exposure": 0.15, "shadows": 15, "contrast": 8, "texture": 10 }
+    }
+  ],
+  "crop": { "angle": 0, "rect": { "x0": 0, "y0": 0, "x1": 1, "y1": 1 }, "note": "not needed" },
+  "export": { "format": "jpeg", "longEdge": 2400, "quality": 92, "colorSpace": "srgb", "metadata": "none", "file": "hdr-edit.jpg" }
+}
