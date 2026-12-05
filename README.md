@@ -20,7 +20,7 @@ Click any image to open it full-size. Everything is reproducible from the test p
 | Blender · [BLENDER-001](tests/BLENDER-001-procedural-desk-scene.md) | Blender · [BLENDER-002](tests/BLENDER-002-mechanical-wall-clock.md) | Photo · [AGENT-003](tests/AGENT-003-lightcraft-pro-free.md) | 3D · [AGENT-005](tests/AGENT-005-city3d-real-district-super-test.md) |
 | ![BLENDER-001](docs/samples/blender-desk.jpg) | ![BLENDER-002](docs/samples/blender-clock.jpg) | ![AGENT-003](docs/samples/photo-blue-hour.jpg) | ![AGENT-005](docs/samples/city3d.jpg) |
 
-**Latest run:** [results/cloud-api/subq-savant-1.4-free](../results/cloud-api/subq-savant-1.4-free/api/default/2026-12-05_0113_opencode/run.md) — SubQ Savant 1.4 Free (API): **27 PASS, 1 pending** — SVG 001–007, GAME 001–004, APP 001–002, IF 001–003, EXTRACT-001, CODE 001–002, REASON-001, TOOL-001, BLENDER 001–002, AGENT 001–003 & 005.  
+**Latest run:** [results/cloud-api/subq-savant-1.4-free](../results/cloud-api/subq-savant-1.4-free/api/default/2026-12-05_0113_opencode/run.md) — SubQ Savant 1.4 Free (API): **39 PASS, 0 FAIL, 0 pending** — SVG 001–011, GAME 001–005, APP 001–003, WEB 001–002, IF 001–003, EXTRACT-001, CODE 001–003, REASON-001, TOOL-001, BLENDER 001–002, AGENT 001–005.  
 🔗 Open the full run viewer: [`opencode/2026-12-05_0113_opencode/gallery.html`](results/cloud-api/subq-savant-1.4-free/api/default/2026-12-05_0113_opencode/gallery.html)
 
 ## Quick start
