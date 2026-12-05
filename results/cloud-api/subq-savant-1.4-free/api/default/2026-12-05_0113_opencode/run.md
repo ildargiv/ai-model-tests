@@ -23,6 +23,10 @@
 | SVG-005 | PASS | 10/10 | Two-panel robot comic; consistent geometry across panels | artifacts/svg-005/ |
 | SVG-006 | PASS | 12/12 | Treasure map; all 12 elements, compass, dotted path | artifacts/svg-006/ |
 | SVG-007 | PASS | 11/12 | Rube Goldberg; hammer sits short of the toaster button | artifacts/svg-007/ |
+| SVG-008 | PASS | 8/8 | Seamless art-deco botanical tile; 4 colours, 7 motifs, accent x4; 3x3 repeat checked | artifacts/svg-008/ |
+| SVG-009 | PASS | 8/8 | 2 s SMIL bounce loop; gravity splines, squash/stretch, synced shadow, seamless | artifacts/svg-009/ |
+| SVG-010 | PASS | 10/10 | Isometric room corner; one 2:1 projection, 8x8 floor, full furnishing, correct depth order | artifacts/svg-010/ |
+| SVG-011 | PASS | 8/8 | Stylized Penrose tribar; Müller-Lyer equal 300 px lines; Adelson checker shadow (#787878 both) | artifacts/svg-011/ |
 | GAME-001 | PASS | 10/10 | Mario platformer; 1 fix after validation (enemies init) | artifacts/game-001/ |
 | GAME-002 | PASS | 10/10 | Dungeon 19x13, 3 keys, locked door, 2 enemies, timer | artifacts/game-002/ |
 | GAME-003 | PASS | 10/10 | Neon Arkanoid, 50 bricks, 3 brick types, pause/restart | artifacts/game-003/ |

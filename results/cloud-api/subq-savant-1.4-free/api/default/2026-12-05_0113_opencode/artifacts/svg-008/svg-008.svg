@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <clipPath id="tile">
+      <rect x="0" y="0" width="256" height="256"/>
+    </clipPath>
+
+    <g id="fan" fill="none" stroke="#d9b45b" stroke-width="2.4" stroke-linecap="round">
+      <path d="M0,0 L0,-34 M0,0 L-12,-31 M0,0 L12,-31 M0,0 L-23,-25 M0,0 L23,-25 M0,0 L-30,-16 M0,0 L30,-16"/>
+      <path d="M-30,-16 A34,34 0 0 1 30,-16"/>
+      <circle r="4" fill="#f4ead2" stroke="none"/>
+    </g>
+
+    <g id="flower">
+      <g fill="#f4ead2">
+        <ellipse cx="0" cy="-8" rx="3.4" ry="5.6"/>
+        <ellipse cx="0" cy="-8" rx="3.4" ry="5.6" transform="rotate(45)"/>
+        <ellipse cx="0" cy="-8" rx="3.4" ry="5.6" transform="rotate(90)"/>
+        <ellipse cx="0" cy="-8" rx="3.4" ry="5.6" transform="rotate(135)"/>
+        <ellipse cx="0" cy="-8" rx="3.4" ry="5.6" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-8" rx="3.4" ry="5.6" transform="rotate(225)"/>
+        <ellipse cx="0" cy="-8" rx="3.4" ry="5.6" transform="rotate(270)"/>
+        <ellipse cx="0" cy="-8" rx="3.4" ry="5.6" transform="rotate(315)"/>
+      </g>
+      <circle r="3" fill="#d9b45b"/>
+    </g>
+
+    <g id="frond" fill="none" stroke-linecap="round">
+      <path d="M0,0 Q6,-8 0,-16 Q-6,-24 0,-32" stroke="#7fa889" stroke-width="2"/>
+      <path d="M0,-8 L6,-12 M0,-16 L-6,-20 M0,-24 L6,-28" stroke="#d9b45b" stroke-width="1.6"/>
+    </g>
+
+    <g id="bud">
+      <path d="M0,-10 L7,0 L0,10 L-7,0 Z" fill="#d9b45b"/>
+      <path d="M0,-5 L3.5,0 L0,5 L-3.5,0 Z" fill="#0f3b40"/>
+    </g>
+
+    <g id="spray">
+      <path d="M0,10 Q10,0 0,-10 Q-10,-20 0,-30" fill="none" stroke="#7fa889" stroke-width="2" stroke-linecap="round"/>
+      <path d="M2,4 Q10,2 12,-6 Q4,-4 2,4 Z" fill="#7fa889"/>
+      <path d="M-2,-8 Q-10,-10 -12,-18 Q-4,-16 -2,-8 Z" fill="#7fa889"/>
+      <path d="M2,-20 Q10,-22 12,-30 Q4,-28 2,-20 Z" fill="#7fa889"/>
+    </g>
+
+    <g id="medallion">
+      <circle r="26" fill="none" stroke="#d9b45b" stroke-width="2"/>
+      <circle r="18" fill="none" stroke="#d9b45b" stroke-width="10" stroke-dasharray="2 6"/>
+      <circle r="12" fill="none" stroke="#7fa889" stroke-width="2"/>
+      <circle r="8" fill="#f4ead2"/>
+      <circle r="3" fill="#d9b45b"/>
+    </g>
+
+    <g id="accent">
+      <path d="M0,-6 L2,-2 L6,0 L2,2 L0,6 L-2,2 L-6,0 L-2,-2 Z" fill="#d9b45b"/>
+      <circle r="1.8" fill="#f4ead2"/>
+    </g>
+
+    <g id="quad">
+      <use href="#fan" transform="translate(30,30) rotate(-45)"/>
+      <use href="#flower" transform="translate(96,34) scale(0.9)"/>
+      <use href="#frond" transform="translate(26,96) rotate(90)"/>
+      <use href="#spray" transform="translate(96,96) rotate(-30) scale(0.9)"/>
+      <use href="#bud" transform="translate(58,90) scale(0.8)"/>
+    </g>
+
+    <g id="content">
+      <use href="#medallion" transform="translate(128,128)"/>
+
+      <use href="#fan" transform="translate(128,0) rotate(180)"/>
+      <use href="#fan" transform="translate(128,256) rotate(180)"/>
+      <use href="#spray" transform="translate(0,128) rotate(90)"/>
+      <use href="#spray" transform="translate(256,128) rotate(-90)"/>
+
+      <use href="#quad"/>
+      <use href="#quad" transform="translate(256,0) scale(-1,1)"/>
+      <use href="#quad" transform="translate(0,256) scale(1,-1)"/>
+      <use href="#quad" transform="translate(256,256) scale(-1,-1)"/>
+
+      <use href="#accent" transform="translate(64,64)"/>
+      <use href="#accent" transform="translate(192,64)"/>
+      <use href="#accent" transform="translate(64,192)"/>
+      <use href="#accent" transform="translate(192,192)"/>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="256" height="256" fill="#0f3b40"/>
+  <g clip-path="url(#tile)">
+    <use href="#content" transform="translate(-256,-256)"/>
+    <use href="#content" transform="translate(0,-256)"/>
+    <use href="#content" transform="translate(256,-256)"/>
+    <use href="#content" transform="translate(-256,0)"/>
+    <use href="#content"/>
+    <use href="#content" transform="translate(256,0)"/>
+    <use href="#content" transform="translate(-256,256)"/>
+    <use href="#content" transform="translate(0,256)"/>
+    <use href="#content" transform="translate(256,256)"/>
+  </g>
+</svg>
