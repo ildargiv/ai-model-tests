@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Paint</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; display: flex; flex-direction: column; overflow: hidden;
+    font-family: system-ui, "Segoe UI", sans-serif; background: #1b1f26; color: #e8ecf2;
+    user-select: none; -webkit-user-select: none;
+  }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+    padding: 8px 12px; background: #252b35; border-bottom: 1px solid #39414f;
+  }
+  .group { display: flex; align-items: center; gap: 6px; }
+  .lab { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #8f9dae; }
+  button {
+    font: inherit; font-size: 13px; padding: 7px 10px; border-radius: 7px; cursor: pointer;
+    color: #e8ecf2; background: #333b48; border: 1px solid #414b5c;
+  }
+  button:hover { border-color: #6fb1ff; }
+  button.active { background: #2f6fb5; border-color: #6fb1ff; }
+  .swatch {
+    width: 22px; height: 22px; border-radius: 50%; border: 2px solid #1b1f26; cursor: pointer; padding: 0;
+  }
+  .swatch.active { border-color: #fff; outline: 2px solid #6fb1ff; }
+  input[type="color"] {
+    width: 30px; height: 26px; border: none; background: none; padding: 0; cursor: pointer;
+  }
+  input[type="range"] { width: 130px; accent-color: #6fb1ff; }
+  #size-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #e8ecf2; flex: none;
+    box-shadow: 0 0 0 1px #1b1f26;
+  }
+  #size-val { font-variant-numeric: tabular-nums; min-width: 30px; text-align: right; font-size: 12px; color: #8f9dae; }
+  main { position: relative; flex: 1; min-height: 0; background: #14171c; }
+  #canvas-wrap { position: absolute; inset: 0; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: none; }
+  #preview { pointer-events: none; }
+  #cursor {
+    position: absolute; left: 0; top: 0; border: 1.5px solid rgba(255,255,255,.9);
+    border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 1px rgba(0,0,0,.55); display: none; z-index: 5;
+  }
+  #cursor.on { display: block; }
+  #file { display: none; }
+  @media (max-width: 700px) {
+    input[type="range"] { width: 90px; }
+    .lab { display: none; }
+    button { padding: 7px 8px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="group">
+    <button data-tool="brush" class="active" title="Brush (B)">Brush</button>
+    <button data-tool="eraser" title="Eraser (E)">Eraser</button>
+    <button data-tool="line" title="Line (L)">Line</button>
+    <button data-tool="rect" title="Rectangle (R)">Rect</button>
+    <button data-tool="fillrect" title="Filled rectangle">Fill rect</button>
+  </div>
+  <div class="group" id="swatches">
+    <span class="lab">Color</span>
+    <button class="swatch active" data-color="#e84a4a" style="background:#e84a4a"></button>
+    <button class="swatch" data-color="#f2a33c" style="background:#f2a33c"></button>
+    <button class="swatch" data-color="#f2d94e" style="background:#f2d94e"></button>
+    <button class="swatch" data-color="#7ac74f" style="background:#7ac74f"></button>
+    <button class="swatch" data-color="#3fb8af" style="background:#3fb8af"></button>
+    <button class="swatch" data-color="#4a90e8" style="background:#4a90e8"></button>
+    <button class="swatch" data-color="#8e6fd8" style="background:#8e6fd8"></button>
+    <button class="swatch" data-color="#e86fc0" style="background:#e86fc0"></button>
+    <button class="swatch" data-color="#f5f0e6" style="background:#f5f0e6"></button>
+    <button class="swatch" data-color="#8d99a6" style="background:#8d99a6"></button>
+    <button class="swatch" data-color="#3a3f47" style="background:#3a3f47"></button>
+    <button class="swatch" data-color="#141414" style="background:#141414"></button>
+    <input type="color" id="color-input" value="#e84a4a" title="Custom color">
+  </div>
+  <div class="group">
+    <span class="lab">Size</span>
+    <input type="range" id="size" min="1" max="60" value="8">
+    <span id="size-dot"></span>
+    <span id="size-val">8</span>
+  </div>
+  <div class="group">
+    <button id="undo" title="Undo (Ctrl+Z)">Undo</button>
+    <button id="redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
+    <button id="clear">Clear</button>
+    <button id="save">Save PNG</button>
+    <button id="load">Load PNG</button>
+    <input type="file" id="file" accept="image/png">
+  </div>
+</header>
+
+<main>
+  <div id="canvas-wrap">
+    <canvas id="board"></canvas>
+    <canvas id="preview"></canvas>
+    <div id="cursor"></div>
+  </div>
+</main>
+
+<script>
+const board = document.getElementById("board");
+const preview = document.getElementById("preview");
+const ctx = board.getContext("2d");
+const pctx = preview.getContext("2d");
+const wrap = document.getElementById("canvas-wrap");
+const cursorEl = document.getElementById("cursor");
+const sizeInput = document.getElementById("size");
+const sizeDot = document.getElementById("size-dot");
+const sizeVal = document.getElementById("size-val");
+const colorInput = document.getElementById("color-input");
+const fileInput = document.getElementById("file");
+
+const state = {
+  tool: "brush",
+  color: "#e84a4a",
+  size: 8,
+  drawing: false,
+  start: null,
+  last: null,
+  past: [],
+  future: [],
+  maxHistory: 30,
+};
+window.paintState = state;
+
+/* ---------- canvas sizing (DPR aware, drawing preserved on resize) ---------- */
+let snapshotForResize = null;
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, wrap.clientWidth);
+  const h = Math.max(1, wrap.clientHeight);
+  const data = board.width ? board.toDataURL() : null;
+  board.width = Math.round(w * dpr);
+  board.height = Math.round(h * dpr);
+  preview.width = board.width;
+  preview.height = board.height;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (data) {
+    const img = new Image();
+    img.onload = () => ctx.drawImage(img, 0, 0, w, h);
+    img.src = data;
+  }
+}
+new ResizeObserver(resize).observe(wrap);
+resize();
+
+/* ---------- history ---------- */
+function pushHistory() {
+  state.past.push(board.toDataURL());
+  if (state.past.length > state.maxHistory) state.past.shift();
+  state.future.length = 0;
+}
+function restore(dataURL) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, board.width, board.height);
+      ctx.restore();
+      ctx.drawImage(img, 0, 0, board.clientWidth, board.clientHeight);
+      resolve();
+    };
+    img.src = dataURL;
+  });
+}
+window.paintRestore = restore;
+function undo() {
+  if (!state.past.length) return;
+  state.future.push(board.toDataURL());
+  return restore(state.past.pop());
+}
+function redo() {
+  if (!state.future.length) return;
+  state.past.push(board.toDataURL());
+  return restore(state.future.pop());
+}
+
+/* ---------- pointer position ---------- */
+function pos(e) {
+  const r = board.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+
+/* ---------- drawing ---------- */
+function beginStroke(p) {
+  state.drawing = true;
+  state.start = p;
+  state.last = p;
+  pushHistory();
+  if (state.tool === "brush" || state.tool === "eraser") {
+    ctx.save();
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.lineWidth = state.size;
+    ctx.strokeStyle = state.color;
+    ctx.globalCompositeOperation = state.tool === "eraser" ? "destination-out" : "source-over";
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    ctx.lineTo(p.x + 0.01, p.y + 0.01);
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+
+function drawPreview(p) {
+  pctx.clearRect(0, 0, preview.clientWidth, preview.clientHeight);
+  pctx.save();
+  pctx.lineWidth = state.size;
+  pctx.strokeStyle = state.color;
+  pctx.fillStyle = state.color;
+  pctx.lineCap = "round";
+  pctx.lineJoin = "round";
+  const s = state.start;
+  if (state.tool === "line") {
+    pctx.beginPath();
+    pctx.moveTo(s.x, s.y);
+    pctx.lineTo(p.x, p.y);
+    pctx.stroke();
+  } else if (state.tool === "rect" || state.tool === "fillrect") {
+    const x = Math.min(s.x, p.x), y = Math.min(s.y, p.y);
+    const w = Math.abs(p.x - s.x), h = Math.abs(p.y - s.y);
+    if (state.tool === "fillrect") pctx.fillRect(x, y, w, h);
+    else pctx.strokeRect(x, y, w, h);
+  }
+  pctx.restore();
+}
+
+function moveStroke(p) {
+  if (state.tool === "brush" || state.tool === "eraser") {
+    ctx.save();
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.lineWidth = state.size;
+    ctx.strokeStyle = state.color;
+    ctx.globalCompositeOperation = state.tool === "eraser" ? "destination-out" : "source-over";
+    ctx.beginPath();
+    ctx.moveTo(state.last.x, state.last.y);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    ctx.restore();
+    state.last = p;
+  } else {
+    drawPreview(p);
+  }
+}
+
+function endStroke(p) {
+  if (!state.drawing) return;
+  state.drawing = false;
+  if (state.tool === "line" || state.tool === "rect" || state.tool === "fillrect") {
+    ctx.save();
+    ctx.lineWidth = state.size;
+    ctx.strokeStyle = state.color;
+    ctx.fillStyle = state.color;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    const s = state.start;
+    if (state.tool === "line") {
+      ctx.beginPath();
+      ctx.moveTo(s.x, s.y);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    } else {
+      const x = Math.min(s.x, p.x), y = Math.min(s.y, p.y);
+      const w = Math.abs(p.x - s.x), h = Math.abs(p.y - s.y);
+      if (state.tool === "fillrect") ctx.fillRect(x, y, w, h);
+      else ctx.strokeRect(x, y, w, h);
+    }
+    ctx.restore();
+    pctx.clearRect(0, 0, preview.clientWidth, preview.clientHeight);
+  }
+}
+
+/* ---------- pointer events (mouse + touch + pen) ---------- */
+board.addEventListener("pointerdown", (e) => {
+  e.preventDefault();
+  try { board.setPointerCapture(e.pointerId); } catch (_) { /* synthetic events */ }
+  beginStroke(pos(e));
+});
+board.addEventListener("pointermove", (e) => {
+  const p = pos(e);
+  updateCursor(p, e);
+  if (state.drawing) moveStroke(p);
+});
+board.addEventListener("pointerup", (e) => {
+  if (state.drawing) endStroke(pos(e));
+});
+board.addEventListener("pointercancel", () => { state.drawing = false; pctx.clearRect(0, 0, preview.clientWidth, preview.clientHeight); });
+board.addEventListener("pointerenter", (e) => updateCursor(pos(e), e, true));
+board.addEventListener("pointerleave", () => cursorEl.classList.remove("on"));
+
+function updateCursor(p, e, show) {
+  const r = board.getBoundingClientRect();
+  cursorEl.style.left = (e.clientX - r.left) + "px";
+  cursorEl.style.top = (e.clientY - r.top) + "px";
+  cursorEl.style.width = state.size + "px";
+  cursorEl.style.height = state.size + "px";
+  if (show) cursorEl.classList.add("on");
+}
+
+/* ---------- toolbar ---------- */
+function setTool(t) {
+  state.tool = t;
+  document.querySelectorAll("[data-tool]").forEach((b) => b.classList.toggle("active", b.dataset.tool === t));
+}
+document.querySelectorAll("[data-tool]").forEach((b) => b.addEventListener("click", () => setTool(b.dataset.tool)));
+
+document.querySelectorAll(".swatch").forEach((s) => {
+  s.addEventListener("click", () => {
+    state.color = s.dataset.color;
+    colorInput.value = s.dataset.color;
+    document.querySelectorAll(".swatch").forEach((o) => o.classList.toggle("active", o === s));
+  });
+});
+colorInput.addEventListener("input", () => {
+  state.color = colorInput.value;
+  document.querySelectorAll(".swatch").forEach((o) => o.classList.remove("active"));
+});
+
+function updateSize() {
+  state.size = Number(sizeInput.value);
+  sizeVal.textContent = state.size;
+  sizeDot.style.width = state.size + "px";
+  sizeDot.style.height = state.size + "px";
+  cursorEl.style.width = state.size + "px";
+  cursorEl.style.height = state.size + "px";
+}
+sizeInput.addEventListener("input", updateSize);
+updateSize();
+
+document.getElementById("undo").addEventListener("click", undo);
+document.getElementById("redo").addEventListener("click", redo);
+document.getElementById("clear").addEventListener("click", () => {
+  if (!confirm("Clear the whole canvas?")) return;
+  pushHistory();
+  ctx.clearRect(0, 0, board.clientWidth, board.clientHeight);
+});
+document.getElementById("save").addEventListener("click", () => {
+  const a = document.createElement("a");
+  a.download = "drawing.png";
+  a.href = board.toDataURL("image/png");
+  a.click();
+});
+document.getElementById("load").addEventListener("click", () => fileInput.click());
+fileInput.addEventListener("change", () => {
+  const f = fileInput.files && fileInput.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => loadImageData(reader.result);
+  reader.readAsDataURL(f);
+  fileInput.value = "";
+});
+function loadImageData(dataURL) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      pushHistory();
+      const scale = Math.min(board.clientWidth / img.width, board.clientHeight / img.height, 1);
+      const w = img.width * scale, h = img.height * scale;
+      ctx.clearRect(0, 0, board.clientWidth, board.clientHeight);
+      ctx.drawImage(img, (board.clientWidth - w) / 2, (board.clientHeight - h) / 2, w, h);
+      resolve();
+    };
+    img.src = dataURL;
+  });
+}
+window.paintLoad = loadImageData;
+
+/* ---------- keyboard ---------- */
+document.addEventListener("keydown", (e) => {
+  const tag = (e.target && e.target.tagName) || "";
+  if (tag === "INPUT" || tag === "TEXTAREA") return;
+  const k = e.key.toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && k === "z") {
+    e.preventDefault();
+    if (e.shiftKey) redo(); else undo();
+    return;
+  }
+  if (k === "b") setTool("brush");
+  else if (k === "e") setTool("eraser");
+  else if (k === "l") setTool("line");
+  else if (k === "r") setTool("rect");
+});
+</script>
+</body>
+</html>

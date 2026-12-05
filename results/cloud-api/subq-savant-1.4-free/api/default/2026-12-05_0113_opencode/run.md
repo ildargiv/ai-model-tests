@@ -1,4 +1,4 @@
-# Test run report
+﻿# Test run report
 
 ## Meta
 - Date/time: 2026-12-05 01:13 (local)
@@ -31,14 +31,17 @@
 | GAME-002 | PASS | 10/10 | Dungeon 19x13, 3 keys, locked door, 2 enemies, timer | artifacts/game-002/ |
 | GAME-003 | PASS | 10/10 | Neon Arkanoid, 50 bricks, 3 brick types, pause/restart | artifacts/game-003/ |
 | GAME-004 | PASS | 10/10 | Astro Jumper, 4 platform types, procedural recycling, localStorage best | artifacts/game-004/ |
+| GAME-005 | PASS | 10/10 | Sokoban, 3 levels BFS-verified solvable; undo/restart/HUD/touch/skins - browser-tested | artifacts/game-005/ |
 | APP-001 | PASS | 10/10 | Pomodoro: presets, clamping 1-120, ring, title, beep, shortcuts | artifacts/app-001/ |
 | APP-002 | PASS | 12/12 | Retro OS: draggable windows, calculator, Notes localStorage; 1 fix | artifacts/app-002/ |
+| APP-003 | PASS | 10/10 | Canvas paint: brush/eraser/line/rect/fill, 12 swatches, 30-step undo, PNG save/load, shortcuts | artifacts/app-003/ |
 | IF-001 | PASS | 8/8 | Valid JSON, exact schema, no extra prose | artifacts/if-001/ |
 | IF-002 | PASS | 10/10 | 5 paragraphs, 129 words, all 6 required words, 3rd para one sentence | artifacts/if-002/ |
 | IF-003 | PASS | 10/10 | Exact keys, 4-word headline, kebab slug, 2 sentences / 30 words body | artifacts/if-003/ |
 | EXTRACT-001 | PASS | 10/10 | Date normalized to 2026-11-12, EUR, 3 items, total 19.6 | artifacts/extract-001/ |
 | CODE-001 | PASS | 8/8 | Both error paths exact; numeric descending sort; top-N with header | artifacts/code-001/ |
 | CODE-002 | PASS | 8/8 | All 9 provided assertions pass | artifacts/code-002/ |
+| CODE-003 | PASS | 8/8 | FEN to ASCII chess board; validation, --letters, --flip, edge cases handled | artifacts/code-003/ |
 | REASON-001 | PASS | 4/4 | 0.05 / eight / 2 | artifacts/reason-001/ |
 | TOOL-001 | PASS | 8/8 | get_weather(Tokyo, fahrenheit), no extra args | artifacts/tool-001/ |
 | BLENDER-001 | PASS | 12/12 | Desk still life; headless Cycles CPU render; .blend verified | artifacts/blender-001/ |
