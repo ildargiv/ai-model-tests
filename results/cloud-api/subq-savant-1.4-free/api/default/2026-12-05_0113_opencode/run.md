@@ -39,10 +39,10 @@
 | TOOL-001 | PASS | 8/8 | get_weather(Tokyo, fahrenheit), no extra args | artifacts/tool-001/ |
 | BLENDER-001 | PASS | 12/12 | Desk still life; headless Cycles CPU render; .blend verified | artifacts/blender-001/ |
 | BLENDER-002 | PASS | 12/12 | Mechanical clock 10:10:30, meshing gears, 240-frame animation | artifacts/blender-002/ |
-| AGENT-001 | _pending_ | | | artifacts/agent-001/ |
-| AGENT-002 | _pending_ | | | artifacts/agent-002/ |
-| AGENT-003 | _pending_ | | | artifacts/agent-003/ |
-| AGENT-004 | _pending_ | | | artifacts/agent-004/ |
+| AGENT-001 | PASS | 12/12 | Blue hour shop (virtual copy 142), manual LightCraft MCP; warm interior/cool exterior masks, WB/temp, export JPG | artifacts/agent-001/ |
+| AGENT-002 | PASS | 10/10 | HDR river (virtual copy 143), manual HDR + masks + SDR/HDR exports (gain-map JPG) | artifacts/agent-002/ |
+| AGENT-003 | PASS | 12/12 | Night courtyard concept (virtual copy 144), 4 masks, WB/tone/local edits, export JPG | artifacts/agent-003/ |
+| AGENT-004 | _pending_ | | Partial prep only (DNGs imported, previews/metrics); not scored | artifacts/agent-004/ |
 | AGENT-005 | PASS | 14/14 | Spasskaya Tower, Yoshkar-Ola 150 m; 16 buildings, offline preview, Blender .blend/GLB export | artifacts/agent-005/ |
 
 ## Run notes
@@ -51,6 +51,7 @@
 - Single-attempt policy for artifact tests: one generation pass, then validation (render / run / open). Any fix after validation is recorded in the per-test `notes.md` as a retry.
 - Self-scored against the public checklists; subjective SVG/GAME/APP checks are the model's own judgment and deserve human review.
 - BLENDER tests require Blender; availability/blockers are recorded in their `notes.md`.
+- AGENT-001..003 were completed manually via LightCraft MCP/control (skill `lightcraft-manual-skill` commit `0e1891812e3dc0b5a86e607e5f93f2a493c78bc9`) after a background subagent hit the provider free-usage limit. AGENT-004 was started (imports/previews/metrics only) and is not scored yet.
 - Hardware/quant metadata is unexposed for this API model; the results hierarchy uses `cloud-api` for that reason.
 
 ## Per-test details
