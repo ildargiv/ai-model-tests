@@ -50,7 +50,7 @@
 | BLENDER-002 | PASS | 12/12 | Mechanical clock 10:10:30, meshing gears, 240-frame animation | artifacts/blender-002/ |
 | AGENT-001 | PASS | 12/12 | Fixed RAW source IMG_20261115_003357 (copy 160), manual LightCraft; top-gradient + warm-glow masks, explicit grading, export JPG | artifacts/agent-001/ |
 | AGENT-002 | PASS | 9/10 | Fixed RAW source IMG_20261115_162848 (copy 161), manual HDR + 2 masks; HDR export requested but this build wrote no gain map | artifacts/agent-002/ |
-| AGENT-003 | PASS | 12/12 | Night courtyard concept (virtual copy 144), 4 masks, WB/tone/local edits, export JPG | artifacts/agent-003/ |
+| AGENT-003 | PASS | 12/12 | Fixed RAW source IMG_20261115_161347 (copy 162), pro theme "cool dusk, warm last light"; 2 masks, explicit grading, export JPG | artifacts/agent-003/ |
 | AGENT-004 | PASS | 12/12 | Real RAW batch (3 DNG, Mode A, manual LightCraft MCP): explicit WB/tone/colour/NR, 2 masks each (≥3 sliders), JPEG exports metadata=none | artifacts/agent-004/ |
 | AGENT-005 | PASS | 14/14 | Spasskaya Tower, Yoshkar-Ola 150 m; 16 buildings, offline preview, Blender .blend/GLB export | artifacts/agent-005/ |
 | AGENT-006 | PASS | 11/12 | KopiTehnik Print desk: 8 photos + invoice, dry-run only; 53 dpi photo flagged; 4 photo sheets + 1 doc sheet | artifacts/agent-006/ |

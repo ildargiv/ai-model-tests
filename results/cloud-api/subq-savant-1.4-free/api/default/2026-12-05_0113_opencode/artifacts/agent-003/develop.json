@@ -1,48 +1,313 @@
 {
-  "bw_mix": {"aqua": 0, "blue": 0, "green": 0, "magenta": 0, "orange": 0, "purple": 0, "red": 0, "yellow": 0},
-  "calibration": {"blue_hue": 0, "blue_sat": 0, "green_hue": 0, "green_sat": 0, "red_hue": 0, "red_sat": 0, "shadows_tint": 0},
-  "color": {"saturation": 0, "vibrance": 12},
-  "crop": {"aspect": null, "flip_h": false, "flip_v": false, "geometry": {"angle": 0, "rect": {"x0": 0, "x1": 1, "y0": 0, "y1": 1}}},
-  "curve": {"blue": [], "darks": 0, "green": [], "highlights": 0, "lights": 0, "master": [], "red": [], "refine_saturation": 100, "shadows": 0, "split_highlights": 75, "split_mid": 50, "split_shadows": 25},
-  "detail": {"nr_color": 25, "nr_color_detail": 50, "nr_color_smoothness": 50, "nr_contrast": 0, "nr_detail": 50, "nr_luminance": 20, "nr_outliers": true, "sharpen_amount": 45, "sharpen_detail": 30, "sharpen_masking": 45, "sharpen_radius": 1},
+  "bw_mix": {
+    "aqua": 0.0,
+    "blue": 0.0,
+    "green": 0.0,
+    "magenta": 0.0,
+    "orange": 0.0,
+    "purple": 0.0,
+    "red": 0.0,
+    "yellow": 0.0
+  },
+  "calibration": {
+    "blue_hue": 0.0,
+    "blue_sat": 0.0,
+    "green_hue": 0.0,
+    "green_sat": 0.0,
+    "red_hue": 0.0,
+    "red_sat": 0.0,
+    "shadows_tint": 0.0
+  },
+  "color": {
+    "saturation": 2.0,
+    "vibrance": 12.0
+  },
+  "crop": {
+    "aspect": null,
+    "flip_h": false,
+    "flip_v": false,
+    "geometry": {
+      "angle": 0.0,
+      "rect": {
+        "x0": 0.0,
+        "x1": 1.0,
+        "y0": 0.0,
+        "y1": 1.0
+      }
+    }
+  },
+  "curve": {
+    "blue": [],
+    "darks": 0.0,
+    "green": [],
+    "highlights": 0.0,
+    "lights": 0.0,
+    "master": [],
+    "red": [],
+    "refine_saturation": 100.0,
+    "shadows": 0.0,
+    "split_highlights": 75.0,
+    "split_mid": 50.0,
+    "split_shadows": 25.0
+  },
+  "detail": {
+    "nr_color": 28.0,
+    "nr_color_detail": 50.0,
+    "nr_color_smoothness": 50.0,
+    "nr_contrast": 0.0,
+    "nr_detail": 50.0,
+    "nr_luminance": 18.0,
+    "nr_outliers": true,
+    "sharpen_amount": 55.0,
+    "sharpen_detail": 25.0,
+    "sharpen_masking": 0.0,
+    "sharpen_radius": 1.0
+  },
   "disabled_sections": [],
-  "effects": {"clarity": 6, "dehaze": 4, "texture": 5},
-  "enhance": {"denoise": 0, "raw_details": false, "super_resolution": false},
-  "geometry": {"aspect": 0, "constrain_crop": false, "guides": [], "horizontal": 0, "offset_x": 0, "offset_y": 0, "rotate": 0, "scale": 100, "upright": "off", "upright_transform": null, "vertical": 0},
-  "grading": {"balance": -10, "blending": 55, "global": {"hue": 0, "lum": 0, "sat": 0}, "highlights": {"hue": 40, "lum": 3, "sat": 10}, "midtones": {"hue": 30, "lum": 0, "sat": 4}, "shadows": {"hue": 225, "lum": -4, "sat": 14}},
-  "grain": {"amount": 0, "roughness": 50, "seed": 0, "size": 25},
-  "lens_blur": {"amount": 0, "enabled": false, "focal_distance": 0, "focal_range": 0},
-  "light": {"blacks": -12, "contrast": 12, "exposure": 0.25, "highlights": -30, "shadows": 25, "whites": 8},
+  "effects": {
+    "clarity": 0.0,
+    "dehaze": 0.0,
+    "texture": 0.0
+  },
+  "enhance": {
+    "denoise": 0.0,
+    "raw_details": false,
+    "super_resolution": false
+  },
+  "geometry": {
+    "aspect": 0.0,
+    "constrain_crop": false,
+    "guides": [],
+    "horizontal": 0.0,
+    "offset_x": 0.0,
+    "offset_y": 0.0,
+    "rotate": 0.0,
+    "scale": 100.0,
+    "upright": "off",
+    "upright_transform": null,
+    "vertical": 0.0
+  },
+  "grading": {
+    "balance": 0.0,
+    "blending": 50.0,
+    "global": {
+      "hue": 0.0,
+      "lum": 0.0,
+      "sat": 0.0
+    },
+    "highlights": {
+      "hue": 42.0,
+      "lum": 0.0,
+      "sat": 8.0
+    },
+    "midtones": {
+      "hue": 0.0,
+      "lum": 0.0,
+      "sat": 0.0
+    },
+    "shadows": {
+      "hue": 215.0,
+      "lum": 0.0,
+      "sat": 10.0
+    }
+  },
+  "grain": {
+    "amount": 0.0,
+    "roughness": 50.0,
+    "seed": 0,
+    "size": 25.0
+  },
+  "lens_blur": {
+    "amount": 0.0,
+    "enabled": false,
+    "focal_distance": 0.0,
+    "focal_range": 0.0
+  },
+  "light": {
+    "blacks": -8.0,
+    "contrast": 10.0,
+    "exposure": 0.15,
+    "highlights": -20.0,
+    "shadows": 20.0,
+    "whites": 5.0
+  },
   "masks": [
     {
-      "adjust": {"amount": 100, "blacks": 0, "clarity": 0, "color_hue": 0, "color_sat": 0, "contrast": 0, "defringe": 0, "dehaze": 5, "exposure": -0.2, "highlights": -12, "hue": 0, "moire": 0, "noise": 0, "saturation": 8, "shadows": 0, "sharpness": 0, "temp": -12, "texture": 0, "tint": 0, "whites": 0},
-      "components": [{"invert": false, "op": "add", "shape": {"end": {"x": 0.5, "y": 0.4}, "kind": "linear", "start": {"x": 0.5, "y": 0}}}],
+      "adjust": {
+        "amount": 100.0,
+        "blacks": 0.0,
+        "clarity": 0.0,
+        "color_hue": 0.0,
+        "color_sat": 0.0,
+        "contrast": 0.0,
+        "defringe": 0.0,
+        "dehaze": 6.0,
+        "exposure": -0.15,
+        "highlights": -25.0,
+        "hue": 0.0,
+        "moire": 0.0,
+        "noise": 0.0,
+        "saturation": 6.0,
+        "shadows": 0.0,
+        "sharpness": 0.0,
+        "temp": -10.0,
+        "texture": 0.0,
+        "tint": 0.0,
+        "whites": 0.0
+      },
+      "components": [
+        {
+          "invert": false,
+          "op": "add",
+          "shape": {
+            "end": {
+              "x": 0.5,
+              "y": 0.0
+            },
+            "kind": "linear",
+            "start": {
+              "x": 0.5,
+              "y": 0.4
+            }
+          }
+        }
+      ],
       "id": 1,
       "invert": false,
-      "name": "night sky gradient",
+      "name": "Sky gradient",
       "on_photo": true,
       "visible": true
     },
     {
-      "adjust": {"amount": 100, "blacks": 0, "clarity": 8, "color_hue": 0, "color_sat": 0, "contrast": 0, "defringe": 0, "dehaze": 0, "exposure": 0.2, "highlights": -15, "hue": 0, "moire": 0, "noise": 0, "saturation": 10, "shadows": 0, "sharpness": 0, "temp": 10, "texture": 8, "tint": 0, "whites": 0},
-      "components": [{"invert": false, "op": "add", "shape": {"angle": 0, "center": {"x": 0.5, "y": 0.78}, "feather": 60, "invert": false, "kind": "radial", "rx": 0.42, "ry": 0.28}}],
+      "adjust": {
+        "amount": 100.0,
+        "blacks": 0.0,
+        "clarity": 8.0,
+        "color_hue": 0.0,
+        "color_sat": 0.0,
+        "contrast": 0.0,
+        "defringe": 0.0,
+        "dehaze": 0.0,
+        "exposure": 0.25,
+        "highlights": 0.0,
+        "hue": 0.0,
+        "moire": 0.0,
+        "noise": 0.0,
+        "saturation": 0.0,
+        "shadows": 18.0,
+        "sharpness": 0.0,
+        "temp": 6.0,
+        "texture": 0.0,
+        "tint": 0.0,
+        "whites": 0.0
+      },
+      "components": [
+        {
+          "invert": false,
+          "op": "add",
+          "shape": {
+            "angle": 0.0,
+            "center": {
+              "x": 0.5,
+              "y": 0.62
+            },
+            "feather": 60.0,
+            "invert": false,
+            "kind": "radial",
+            "rx": 0.42,
+            "ry": 0.35
+          }
+        }
+      ],
       "id": 2,
       "invert": false,
-      "name": "bokeh glow",
+      "name": "Subject lift",
       "on_photo": true,
       "visible": true
     }
   ],
-  "mixer": {"aqua": {"hue": 0, "lum": 0, "sat": 0}, "blue": {"hue": 0, "lum": -5, "sat": 10}, "green": {"hue": 0, "lum": 0, "sat": 0}, "magenta": {"hue": 0, "lum": 0, "sat": 0}, "orange": {"hue": 0, "lum": 5, "sat": 8}, "purple": {"hue": 0, "lum": 0, "sat": 0}, "red": {"hue": 0, "lum": 0, "sat": 0}, "yellow": {"hue": 0, "lum": 0, "sat": 5}},
-  "optics": {"ca_blue": 0, "ca_red": 0, "defringe_green_amount": 0, "defringe_green_hue_hi": 60, "defringe_green_hue_lo": 40, "defringe_purple_amount": 0, "defringe_purple_hue_hi": 70, "defringe_purple_hue_lo": 30, "distortion": 0, "lens_profile": true, "profile_distortion": 100, "profile_vignetting": 100, "remove_ca": false, "vignetting": 0, "vignetting_midpoint": 50},
+  "mixer": {
+    "aqua": {
+      "hue": 0.0,
+      "lum": 0.0,
+      "sat": 0.0
+    },
+    "blue": {
+      "hue": 0.0,
+      "lum": 0.0,
+      "sat": 0.0
+    },
+    "green": {
+      "hue": 0.0,
+      "lum": 0.0,
+      "sat": 0.0
+    },
+    "magenta": {
+      "hue": 0.0,
+      "lum": 0.0,
+      "sat": 0.0
+    },
+    "orange": {
+      "hue": 0.0,
+      "lum": 0.0,
+      "sat": 0.0
+    },
+    "purple": {
+      "hue": 0.0,
+      "lum": 0.0,
+      "sat": 0.0
+    },
+    "red": {
+      "hue": 0.0,
+      "lum": 0.0,
+      "sat": 0.0
+    },
+    "yellow": {
+      "hue": 0.0,
+      "lum": 0.0,
+      "sat": 0.0
+    }
+  },
+  "optics": {
+    "ca_blue": 0.0,
+    "ca_red": 0.0,
+    "defringe_green_amount": 0.0,
+    "defringe_green_hue_hi": 60.0,
+    "defringe_green_hue_lo": 40.0,
+    "defringe_purple_amount": 0.0,
+    "defringe_purple_hue_hi": 70.0,
+    "defringe_purple_hue_lo": 30.0,
+    "distortion": 0.0,
+    "lens_profile": true,
+    "profile_distortion": 100.0,
+    "profile_vignetting": 100.0,
+    "remove_ca": false,
+    "vignetting": 0.0,
+    "vignetting_midpoint": 50.0
+  },
   "orientation": "Normal",
   "point_colors": [],
   "process": 14,
-  "profile": {"amount": 100, "id": "lc.color"},
+  "profile": {
+    "amount": 100.0,
+    "id": "lc.color"
+  },
   "red_eye": [],
   "spots": [],
   "treatment": "color",
   "version": 1,
-  "vignette": {"amount": -15, "feather": 60, "highlights": 10, "midpoint": 55, "roundness": 0, "style": "highlightPriority"},
-  "wb": {"mode": "custom", "scale": "kelvin", "temp": 3020, "tint": -5}
+  "vignette": {
+    "amount": 0.0,
+    "feather": 50.0,
+    "highlights": 0.0,
+    "midpoint": 50.0,
+    "roundness": 0.0,
+    "style": "highlightPriority"
+  },
+  "wb": {
+    "mode": "custom",
+    "scale": "kelvin",
+    "temp": 3150.0,
+    "tint": -10.0
+  }
 }
