@@ -26,7 +26,7 @@ results/
 ### Naming examples
 
 - GPU: `rtx-4090-24gb`, `rtx-3060-12gb`, `tesla-v100-32gb`, `rx-7900-xtx-24gb`, `m2-max-64gb`, `cpu-i7-12700`
-- Model: `qwen3.8-flash-next`, `qwen3.5-27b`, `llama-3.1-8b`, `deepseek-v3.2`
+- Model: `qwen4-35b-a3b`, `qwen3.8-flash-next`, `qwen3.5-27b`, `llama-3.1-8b`, `deepseek-v3.2`
 - Quant: `iq3_xxs`, `q4_k_m`, `q5_k_m`, `q8_0`, `fp16`, `bf16`
 - Reasoning: `default` (if model has no thinking mode), `no-think`, `think-low`, `think-medium`, `think-high`, `reasoning-on`
 
@@ -35,7 +35,7 @@ Example:
 ```text
 results/
   rtx-4090-24gb/
-    qwen3.5-27b/
+    qwen4-35b-a3b/
       q4_k_m/
         think-high/
           2026-12-06_1200_llama-cpp-b1234/
@@ -67,6 +67,7 @@ Mid:
 
 Large / MoE:
 - `qwen3.8-flash-next` (IQ3_XXS / UD-Q4_K_XL)
+- `qwen4-35b-a3b` (FP8 / Q4_K_M) — newest Qwen4 MoE (Dec 2026); also test `no-think` vs `think` reasoning levels
 - `deepseek-v4.1-flash` (IQ2_XXS)
 - `llama-3.1-70b` (Q4_K_M / IQ2)
 
