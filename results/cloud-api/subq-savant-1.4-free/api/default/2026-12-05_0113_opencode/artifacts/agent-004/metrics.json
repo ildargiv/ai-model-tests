@@ -1,0 +1,80 @@
+{
+  "IMG_20261008_162214": {
+    "before": {
+      "size": [
+        640,
+        479
+      ],
+      "luma_mean": 96.3,
+      "p1": 17,
+      "p99": 214,
+      "clip_hi_pct": 0.01,
+      "clip_lo_pct": 0.1,
+      "sat_pct": 33.5
+    },
+    "after": {
+      "size": [
+        640,
+        479
+      ],
+      "luma_mean": 99.7,
+      "p1": 14,
+      "p99": 221,
+      "clip_hi_pct": 0.03,
+      "clip_lo_pct": 0.21,
+      "sat_pct": 37.5
+    }
+  },
+  "IMG_20261025_111702": {
+    "before": {
+      "size": [
+        479,
+        640
+      ],
+      "luma_mean": 156.7,
+      "p1": 66,
+      "p99": 246,
+      "clip_hi_pct": 0.1,
+      "clip_lo_pct": 0.0,
+      "sat_pct": 25.0
+    },
+    "after": {
+      "size": [
+        479,
+        640
+      ],
+      "luma_mean": 143.9,
+      "p1": 61,
+      "p99": 244,
+      "clip_hi_pct": 0.08,
+      "clip_lo_pct": 0.0,
+      "sat_pct": 30.2
+    }
+  },
+  "IMG_20261115_001324": {
+    "before": {
+      "size": [
+        479,
+        640
+      ],
+      "luma_mean": 88.7,
+      "p1": 40,
+      "p99": 218,
+      "clip_hi_pct": 0.14,
+      "clip_lo_pct": 0.01,
+      "sat_pct": 15.8
+    },
+    "after": {
+      "size": [
+        479,
+        640
+      ],
+      "luma_mean": 93.6,
+      "p1": 43,
+      "p99": 223,
+      "clip_hi_pct": 0.08,
+      "clip_lo_pct": 0.01,
+      "sat_pct": 19.2
+    }
+  }
+}

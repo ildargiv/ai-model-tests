@@ -1,68 +1,20 @@
-# AGENT-004 / IMG_20261008_162214.dng (copy 145) — exact MCP calls in order
+# Commands executed (in order)
 
-```js
-// 0. Baseline read: as-shot WB 5223 K / -7, exposure 0, raw default sharpen 40 / color NR 25
-tools.lightcraft.get_develop({ id: 145 })
+Photo IMG_20261008_162214 (library id 151; virtual copy of the imported RAW).
+Executed through `lightcraft-cli run --connect 127.0.0.1:7980 --script <jsonl>` against the running LightCraft 0.22.0 app.
 
-// 1. Global pass
-tools.lightcraft.set_develop({
-  id: 145,
-  values: {
-    "wb.temp": 5150, "wb.tint": -5,
-    "light.exposure": 0.3, "light.contrast": 10, "light.highlights": -35,
-    "light.shadows": 30, "light.whites": 5, "light.blacks": -10,
-    "color.vibrance": 10,
-    "effects.texture": 5, "effects.clarity": 5, "effects.dehaze": 3,
-    "mixer.orange.sat": 6, "mixer.blue.sat": 8, "mixer.blue.lum": -4,
-    "grading.balance": -5, "grading.blending": 50,
-    "grading.shadows.hue": 225, "grading.shadows.sat": 10, "grading.shadows.lum": -3,
-    "grading.highlights.hue": 40, "grading.highlights.sat": 8, "grading.highlights.lum": 2,
-    "vignette.amount": -12, "vignette.feather": 55, "vignette.midpoint": 50, "vignette.highlights": 15
-  }
-})
+| # | command | params |
+|---|---|---|
+| 1 | `develop.reset` | `{"ids": [151]}` |
+| 2 | `library.select` | `{"ids": [151], "active": 151}` |
+| 3 | `app.export` | `{"ids": [151], "path": "C:\\Программы\\ai-model-tests\\results\\cloud-api\\subq-savant-1.4-free\\api\\default\\2026-12-05_0113_opencode\\artifacts\\agent-004\\IMG_20261008_162214\\before.jpg", "longEdge": 640, "quality": 85, "metadata": "none", "format": "jpeg"}` |
+| 4 | `mask.add` | `{"kind": "linear", "start": {"x": 0.5, "y": 0.0}, "end": {"x": 0.5, "y": 0.42}, "name": "Sky / window cool"}` |
+| 5 | `mask.add` | `{"kind": "radial", "center": {"x": 0.5, "y": 0.62}, "rx": 0.42, "ry": 0.38, "angle": 0, "feather": 0.6, "name": "Warm subject lift"}` |
+| 6 | `mask.adjust` | `{"id": 1, "values": {"temp": -18, "exposure": -0.15, "highlights": -25, "saturation": 8}}` |
+| 7 | `mask.adjust` | `{"id": 2, "values": {"exposure": 0.25, "shadows": 20, "temp": 8, "clarity": 10}}` |
+| 8 | `develop.set` | `{"ids": [151], "values": {"wb.temp": 5600, "wb.tint": -3, "light.exposure": 0.15, "light.contrast": 8, "light.highlights": -20, "light.shadows": 25, "light.whites": 5, "light.blacks": -8, "color.vibrance": 12, "color.saturation": 3, "detail.sharpenAmount": 55, "detail.nrLuminance": 15, "detail.nrColor": 25}}` |
+| 9 | `develop.get` | `{"id": 151}` |
+| 10 | `app.export` | `{"ids": [151], "path": "C:\\Программы\\ai-model-tests\\results\\cloud-api\\subq-savant-1.4-free\\api\\default\\2026-12-05_0113_opencode\\artifacts\\agent-004\\IMG_20261008_162214\\preview-after.jpg", "longEdge": 640, "quality": 85, "metadata": "none", "format": "jpeg"}` |
+| 11 | `app.export` | `{"ids": [151], "path": "C:\\Программы\\ai-model-tests\\results\\cloud-api\\subq-savant-1.4-free\\api\\default\\2026-12-05_0113_opencode\\artifacts\\agent-004\\IMG_20261008_162214\\export.jpg", "longEdge": 1600, "quality": 90, "metadata": "none", "format": "jpeg"}` |
 
-// 2. Mask 1: background cool (linear, top 35%)
-tools.lightcraft.command_run({ id: "mask.add", params: { name: "background cool" } })
-tools.lightcraft.command_run({
-  id: "mask.update",
-  params: { id: 1, shape: { kind: "linear", start: { x: 0.5, y: 0 }, end: { x: 0.5, y: 0.35 } } }
-})
-tools.lightcraft.command_run({
-  id: "mask.adjust",
-  params: { id: 1, values: { exposure: -0.15, temp: -10, highlights: -10, saturation: 6, dehaze: 4 } }
-})
-
-// 3. Mask 2: bokeh glow (radial)
-tools.lightcraft.command_run({ id: "mask.add", params: { name: "bokeh glow" } })
-tools.lightcraft.command_run({
-  id: "mask.update",
-  params: { id: 2, shape: { kind: "radial", center: { x: 0.5, y: 0.75 }, rx: 0.4, ry: 0.3, angle: 0, feather: 60, invert: false } }
-})
-tools.lightcraft.command_run({
-  id: "mask.adjust",
-  params: { id: 2, values: { exposure: 0.15, temp: 8, highlights: -12, saturation: 8, clarity: 6, texture: 6 } }
-})
-
-// 4. Detail pass
-tools.lightcraft.set_develop({
-  id: 145,
-  values: {
-    "detail.sharpenAmount": 42, "detail.sharpenMasking": 40, "detail.sharpenDetail": 25,
-    "detail.nrLuminance": 25, "detail.nrColor": 30
-  }
-})
-
-// 5. Validate preview (1600 px)
-tools.lightcraft.render_photo({ id: 145, size: 1600, format: "jpeg", path: "...\\agent-004\\IMG_20261008_162214\\preview.jpg" })
-
-// 6. Final state captured into develop.json
-tools.lightcraft.get_develop({ id: 145 })
-
-// 7. Export
-tools.lightcraft.export({
-  id: 145, format: "jpeg", dir: "...\\agent-004\\IMG_20261008_162214",
-  longEdge: 3000, quality: 92, metadata: "none", conflict: "overwrite", naming: "export"
-})
-```
-
-Notes: `mask.adjust` takes `values` (not `adjust`). `mask.update` is required for mask geometry because `mask.add` does not apply shape parameters.
+No auto, preset, straighten, sync or AI-finder command was used. The leading `develop.reset` is setup so the virtual copy starts neutral; the originals are untouched.
