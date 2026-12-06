@@ -1,0 +1,116 @@
+[
+  {
+    "cmd": "set_save_options",
+    "params": {
+      "dpi": 300,
+      "filetype": "TIFF",
+      "out_mode": "custom",
+      "outdir": "C:\\Программы\\ai-model-tests\\results\\cloud-api\\subq-savant-1.4-free\\api\\default\\2026-12-05_0113_opencode\\artifacts\\agent-010\\order-export\\exports\\tiff"
+    },
+    "result": {
+      "ok": true,
+      "cmd": "set_save_options",
+      "result": {
+        "dpi": 300.0,
+        "resize": true,
+        "filetype": "TIFF",
+        "quality": 95,
+        "outdir": "C:\\Программы\\ai-model-tests\\results\\cloud-api\\subq-savant-1.4-free\\api\\default\\2026-12-05_0113_opencode\\artifacts\\agent-010\\order-export\\exports\\tiff",
+        "subfolder": false,
+        "out_mode": "custom",
+        "out_name": "Готовые",
+        "copies_in_name": true
+      }
+    }
+  },
+  {
+    "cmd": "save_files",
+    "params": {
+      "photo": 0
+    },
+    "result": {
+      "ok": true,
+      "cmd": "save_files",
+      "result": {
+        "job_id": "save-551062149",
+        "kind": "save",
+        "state": "done",
+        "title": "1 файл(ов)",
+        "progress": {
+          "done": 1,
+          "total": 1,
+          "text": "01-landscape.jpg"
+        },
+        "seconds": 0.2,
+        "result": {
+          "saved": 1,
+          "files": [
+            "C:\\Программы\\ai-model-tests\\results\\cloud-api\\subq-savant-1.4-free\\api\\default\\2026-12-05_0113_opencode\\artifacts\\agent-010\\order-export\\exports\\tiff\\01-landscape_10x15.tif"
+          ],
+          "errors": [],
+          "profile": null,
+          "low_res_under_150dpi": []
+        }
+      }
+    }
+  },
+  {
+    "cmd": "set_save_options",
+    "params": {
+      "filetype": "JPEG",
+      "quality": 95,
+      "outdir": "C:\\Программы\\ai-model-tests\\results\\cloud-api\\subq-savant-1.4-free\\api\\default\\2026-12-05_0113_opencode\\artifacts\\agent-010\\order-export\\exports\\custom"
+    },
+    "result": {
+      "ok": true,
+      "cmd": "set_save_options",
+      "result": {
+        "dpi": 300.0,
+        "resize": true,
+        "filetype": "JPEG",
+        "quality": 95,
+        "outdir": "C:\\Программы\\ai-model-tests\\results\\cloud-api\\subq-savant-1.4-free\\api\\default\\2026-12-05_0113_opencode\\artifacts\\agent-010\\order-export\\exports\\custom",
+        "subfolder": false,
+        "out_mode": "custom",
+        "out_name": "Готовые",
+        "copies_in_name": true
+      }
+    }
+  },
+  {
+    "cmd": "save_files",
+    "params": {
+      "photo": 5
+    },
+    "result": {
+      "ok": true,
+      "cmd": "save_files",
+      "result": {
+        "job_id": "save-551062309",
+        "kind": "save",
+        "state": "done",
+        "title": "1 файл(ов)",
+        "progress": {
+          "done": 1,
+          "total": 1,
+          "text": "06-lowres.jpg"
+        },
+        "seconds": 0.1,
+        "result": {
+          "saved": 1,
+          "files": [
+            "C:\\Программы\\ai-model-tests\\results\\cloud-api\\subq-savant-1.4-free\\api\\default\\2026-12-05_0113_opencode\\artifacts\\agent-010\\order-export\\exports\\custom\\06-lowres_10x15.jpg"
+          ],
+          "errors": [],
+          "profile": null,
+          "low_res_under_150dpi": [
+            {
+              "photo": "06-lowres.jpg",
+              "dpi": 53
+            }
+          ]
+        }
+      }
+    }
+  }
+]
