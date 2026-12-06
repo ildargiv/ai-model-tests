@@ -1,0 +1,47 @@
+{
+  "data_dir": "C:\\Users\\User\\AppData\\Roaming\\KopiTehnik Print",
+  "journal_exists": false,
+  "journal_entries": 0,
+  "admin_file_exists": false,
+  "has_password": false,
+  "lock_remaining_s": 0,
+  "chain_verify": {
+    "ok": true,
+    "first_bad_line": 0
+  },
+  "today": {
+    "sheets": 0,
+    "photo": 0,
+    "doc": 0
+  },
+  "summary": {
+    "periods": {
+      "today": {
+        "sheets": 0,
+        "photo": 0,
+        "doc": 0
+      },
+      "week": {
+        "sheets": 0,
+        "photo": 0,
+        "doc": 0
+      },
+      "month": {
+        "sheets": 0,
+        "photo": 0,
+        "doc": 0
+      },
+      "all": {
+        "sheets": 0,
+        "photo": 0,
+        "doc": 0
+      }
+    },
+    "printer": [],
+    "source": [],
+    "paper_photo": [],
+    "paper_doc": [],
+    "days": []
+  },
+  "by_printer": {}
+}
