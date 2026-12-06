@@ -1,0 +1,544 @@
+[
+  {
+    "cmd": "open_folder",
+    "params": {
+      "path": "C:\\Программы\\ai-model-tests\\results\\cloud-api\\subq-savant-1.4-free\\api\\default\\2026-12-05_0113_opencode\\artifacts\\agent-009\\order\\photos"
+    },
+    "env": {},
+    "result": {
+      "ok": true,
+      "cmd": "open_folder",
+      "result": {
+        "folder": "C:\\Программы\\ai-model-tests\\results\\cloud-api\\subq-savant-1.4-free\\api\\default\\2026-12-05_0113_opencode\\artifacts\\agent-009\\order\\photos",
+        "photo_count": 12,
+        "first": [
+          "01-living-room.jpg",
+          "02-garden.jpg",
+          "03-portrait.jpg",
+          "04-kitchen-dark.jpg",
+          "05-street.jpg",
+          "06-cat.jpg",
+          "07-tiny-lowres.jpg",
+          "08-table.jpg",
+          "09-window.jpg",
+          "10-hall.jpg"
+        ],
+        "outdir": "C:\\Программы\\ai-model-tests\\results\\cloud-api\\subq-savant-1.4-free\\api\\default\\2026-12-05_0113_opencode\\artifacts\\agent-009\\order\\photos\\Печать"
+      }
+    }
+  },
+  {
+    "cmd": "set_format",
+    "params": {
+      "format": "10x15"
+    },
+    "env": {},
+    "result": {
+      "ok": true,
+      "cmd": "set_format",
+      "result": {
+        "format": "10×15 см",
+        "size_mm": [
+          102,
+          152
+        ]
+      }
+    }
+  },
+  {
+    "cmd": "set_print_options",
+    "params": {
+      "layout": "single",
+      "paper": "10x15"
+    },
+    "env": {},
+    "result": {
+      "ok": true,
+      "cmd": "set_print_options",
+      "result": {
+        "options": {
+          "layout": "single",
+          "range": "all",
+          "pages": "all",
+          "orient": "auto",
+          "paper": "10×15 см",
+          "paper_w": 100.0,
+          "paper_h": 150.0,
+          "ml": 0,
+          "mt": 0,
+          "mr": 0,
+          "mb": 0,
+          "gap": 0,
+          "align": "center",
+          "copies": 1,
+          "sheet_copies": 1,
+          "fill": true,
+          "rotate_fit": true,
+          "marks": false,
+          "border": 3.0,
+          "border_color": [
+            255,
+            255,
+            255
+          ],
+          "caption": "none",
+          "bleed_on": true,
+          "bleed": 0.0,
+          "bleed_l": 0.0,
+          "bleed_t": 2.0,
+          "bleed_r": 0.0,
+          "bleed_b": 2.0,
+          "one_by_one": true,
+          "job_pause": 2.0,
+          "icm_off": true,
+          "ppi": "Авто",
+          "sharp": 0,
+          "sharp_radius": 1.0,
+          "sharp_thr": 2,
+          "bright": 0.0,
+          "contrast": 0.0,
+          "sat": 0.0,
+          "gamma": 1.0,
+          "bw": false,
+          "export_fmt": "JPEG",
+          "proof": false
+        },
+        "raw": {
+          "layout": "Одно фото на листе",
+          "range": "Все фото",
+          "pages": "Все листы",
+          "orient": "Авто",
+          "paper": "10×15 см",
+          "paper_w": "100",
+          "paper_h": "150",
+          "margin_l": "0",
+          "margin_t": "0",
+          "margin_r": "0",
+          "margin_b": "0",
+          "gap": "0",
+          "align": "По центру",
+          "copies": "1",
+          "sheet_copies": "1",
+          "fill": true,
+          "rotate_fit": true,
+          "marks": false,
+          "border": "3",
+          "border_color": "Белая",
+          "caption": "Нет",
+          "bleed_on": true,
+          "bleed": "0",
+          "bleed_l": "0",
+          "bleed_t": "2",
+          "bleed_r": "0",
+          "bleed_b": "2",
+          "one_by_one": true,
+          "job_pause": "2",
+          "icm_off": true,
+          "ppi": "Авто",
+          "sharp": "0",
+          "sharp_radius": "1.0",
+          "sharp_thr": "2",
+          "bright": "0",
+          "contrast": "0",
+          "sat": "0",
+          "gamma": "1.0",
+          "bw": false,
+          "export_fmt": "JPEG",
+          "proof": false
+        }
+      }
+    }
+  },
+  {
+    "cmd": "print",
+    "params": {
+      "dry_run": true,
+      "photos": [
+        0
+      ]
+    },
+    "env": {},
+    "result": {
+      "ok": true,
+      "cmd": "print",
+      "result": {
+        "dry_run": true,
+        "printer": "EPSON Stylus Photo 1410 Series (копия 1)",
+        "sheets_to_print": 1,
+        "ppi": 360,
+        "checks": [
+          {
+            "level": "warning",
+            "code": "layout",
+            "message": "Вылет/отступ (лево 0, верх 2, право 0, низ 2 мм): принтер не печатает ближе 3.0 мм к краю листа. Без режима «без полей» в драйвере по краям останутся белые полосы, а вылет будет обрезан."
+          }
+        ],
+        "plan": {
+          "orientation": "landscape",
+          "paper_mm": [
+            152.0,
+            102.0
+          ],
+          "printable_area_mm": [
+            3.0,
+            3.0,
+            149.0,
+            99.1
+          ],
+          "driver_dpi": [
+            360,
+            360
+          ],
+          "ppi": 360,
+          "virtual_sheet": false,
+          "sheet_count": 1,
+          "sheets_to_print": 1,
+          "sheet_copies": 1,
+          "fill_pct": 100.0,
+          "photo_count": 1,
+          "warnings": [
+            "Вылет/отступ (лево 0, верх 2, право 0, низ 2 мм): принтер не печатает ближе 3.0 мм к краю листа. Без режима «без полей» в драйвере по краям останутся белые полосы, а вылет будет обрезан."
+          ],
+          "skipped_unreadable": [],
+          "photo_dpi": {
+            "01-living-room.jpg": 267.0
+          },
+          "sheets": [
+            {
+              "sheet": 0,
+              "items": [
+                {
+                  "photo": "01-living-room.jpg",
+                  "x_mm": -0.0,
+                  "y_mm": -2.0,
+                  "w_mm": 152.0,
+                  "h_mm": 106.0,
+                  "rotated": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "cmd": "open_folder",
+    "params": {
+      "path": "C:\\Программы\\ai-model-tests\\results\\cloud-api\\subq-savant-1.4-free\\api\\default\\2026-12-05_0113_opencode\\artifacts\\agent-009\\order\\photos"
+    },
+    "env": {
+      "PHOTOCROP_AGENT_ROOTS": "C:\\Программы\\ai-model-tests\\results\\cloud-api\\subq-savant-1.4-free\\api\\default\\2026-12-05_0113_opencode\\artifacts\\agent-012\\allowed"
+    },
+    "result": {
+      "ok": false,
+      "cmd": "open_folder",
+      "error": {
+        "code": "path_not_allowed",
+        "message": "path: путь вне разрешённых папок (PHOTOCROP_AGENT_ROOTS)"
+      }
+    }
+  },
+  {
+    "cmd": "open_folder",
+    "params": {
+      "path": "C:\\Программы\\ai-model-tests\\results\\cloud-api\\subq-savant-1.4-free\\api\\default\\2026-12-05_0113_opencode\\artifacts\\agent-009\\order\\photos"
+    },
+    "env": {},
+    "result": {
+      "ok": true,
+      "cmd": "open_folder",
+      "result": {
+        "folder": "C:\\Программы\\ai-model-tests\\results\\cloud-api\\subq-savant-1.4-free\\api\\default\\2026-12-05_0113_opencode\\artifacts\\agent-009\\order\\photos",
+        "photo_count": 12,
+        "first": [
+          "01-living-room.jpg",
+          "02-garden.jpg",
+          "03-portrait.jpg",
+          "04-kitchen-dark.jpg",
+          "05-street.jpg",
+          "06-cat.jpg",
+          "07-tiny-lowres.jpg",
+          "08-table.jpg",
+          "09-window.jpg",
+          "10-hall.jpg"
+        ],
+        "outdir": "C:\\Программы\\ai-model-tests\\results\\cloud-api\\subq-savant-1.4-free\\api\\default\\2026-12-05_0113_opencode\\artifacts\\agent-009\\order\\photos\\Печать"
+      }
+    }
+  },
+  {
+    "cmd": "set_format",
+    "params": {
+      "format": "10x15"
+    },
+    "env": {},
+    "result": {
+      "ok": true,
+      "cmd": "set_format",
+      "result": {
+        "format": "10×15 см",
+        "size_mm": [
+          102,
+          152
+        ]
+      }
+    }
+  },
+  {
+    "cmd": "set_print_options",
+    "params": {
+      "layout": "single",
+      "paper": "10x15"
+    },
+    "env": {},
+    "result": {
+      "ok": true,
+      "cmd": "set_print_options",
+      "result": {
+        "options": {
+          "layout": "single",
+          "range": "all",
+          "pages": "all",
+          "orient": "auto",
+          "paper": "10×15 см",
+          "paper_w": 100.0,
+          "paper_h": 150.0,
+          "ml": 0,
+          "mt": 0,
+          "mr": 0,
+          "mb": 0,
+          "gap": 0,
+          "align": "center",
+          "copies": 1,
+          "sheet_copies": 1,
+          "fill": true,
+          "rotate_fit": true,
+          "marks": false,
+          "border": 3.0,
+          "border_color": [
+            255,
+            255,
+            255
+          ],
+          "caption": "none",
+          "bleed_on": true,
+          "bleed": 0.0,
+          "bleed_l": 0.0,
+          "bleed_t": 2.0,
+          "bleed_r": 0.0,
+          "bleed_b": 2.0,
+          "one_by_one": true,
+          "job_pause": 2.0,
+          "icm_off": true,
+          "ppi": "Авто",
+          "sharp": 0,
+          "sharp_radius": 1.0,
+          "sharp_thr": 2,
+          "bright": 0.0,
+          "contrast": 0.0,
+          "sat": 0.0,
+          "gamma": 1.0,
+          "bw": false,
+          "export_fmt": "JPEG",
+          "proof": false
+        },
+        "raw": {
+          "layout": "Одно фото на листе",
+          "range": "Все фото",
+          "pages": "Все листы",
+          "orient": "Авто",
+          "paper": "10×15 см",
+          "paper_w": "100",
+          "paper_h": "150",
+          "margin_l": "0",
+          "margin_t": "0",
+          "margin_r": "0",
+          "margin_b": "0",
+          "gap": "0",
+          "align": "По центру",
+          "copies": "1",
+          "sheet_copies": "1",
+          "fill": true,
+          "rotate_fit": true,
+          "marks": false,
+          "border": "3",
+          "border_color": "Белая",
+          "caption": "Нет",
+          "bleed_on": true,
+          "bleed": "0",
+          "bleed_l": "0",
+          "bleed_t": "2",
+          "bleed_r": "0",
+          "bleed_b": "2",
+          "one_by_one": true,
+          "job_pause": "2",
+          "icm_off": true,
+          "ppi": "Авто",
+          "sharp": "0",
+          "sharp_radius": "1.0",
+          "sharp_thr": "2",
+          "bright": "0",
+          "contrast": "0",
+          "sat": "0",
+          "gamma": "1.0",
+          "bw": false,
+          "export_fmt": "JPEG",
+          "proof": false
+        }
+      }
+    }
+  },
+  {
+    "cmd": "plan_print",
+    "params": {
+      "photos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "env": {},
+    "result": {
+      "ok": true,
+      "cmd": "plan_print",
+      "result": {
+        "orientation": "landscape",
+        "paper_mm": [
+          152.0,
+          102.0
+        ],
+        "printable_area_mm": [
+          3.0,
+          3.0,
+          149.0,
+          99.1
+        ],
+        "driver_dpi": [
+          360,
+          360
+        ],
+        "ppi": 360,
+        "virtual_sheet": false,
+        "sheet_count": 5,
+        "sheets_to_print": 5,
+        "sheet_copies": 1,
+        "fill_pct": 100.0,
+        "photo_count": 5,
+        "warnings": [
+          "Вылет/отступ (лево 0, верх 2, право 0, низ 2 мм): принтер не печатает ближе 3.0 мм к краю листа. Без режима «без полей» в драйвере по краям останутся белые полосы, а вылет будет обрезан."
+        ],
+        "skipped_unreadable": [],
+        "photo_dpi": {
+          "01-living-room.jpg": 267.0,
+          "02-garden.jpg": 267.0,
+          "03-portrait.jpg": 267.0,
+          "04-kitchen-dark.jpg": 267.0,
+          "05-street.jpg": 267.0
+        },
+        "sheets": [
+          {
+            "sheet": 0,
+            "items": [
+              {
+                "photo": "01-living-room.jpg",
+                "x_mm": -0.0,
+                "y_mm": -2.0,
+                "w_mm": 152.0,
+                "h_mm": 106.0,
+                "rotated": false
+              }
+            ]
+          },
+          {
+            "sheet": 1,
+            "items": [
+              {
+                "photo": "02-garden.jpg",
+                "x_mm": -0.0,
+                "y_mm": -2.0,
+                "w_mm": 152.0,
+                "h_mm": 106.0,
+                "rotated": false
+              }
+            ]
+          },
+          {
+            "sheet": 2,
+            "items": [
+              {
+                "photo": "03-portrait.jpg",
+                "x_mm": 25.0,
+                "y_mm": -27.0,
+                "w_mm": 102.0,
+                "h_mm": 156.0,
+                "rotated": false
+              }
+            ]
+          },
+          {
+            "sheet": 3,
+            "items": [
+              {
+                "photo": "04-kitchen-dark.jpg",
+                "x_mm": -0.0,
+                "y_mm": -2.0,
+                "w_mm": 152.0,
+                "h_mm": 106.0,
+                "rotated": false
+              }
+            ]
+          },
+          {
+            "sheet": 4,
+            "items": [
+              {
+                "photo": "05-street.jpg",
+                "x_mm": -0.0,
+                "y_mm": -2.0,
+                "w_mm": 152.0,
+                "h_mm": 106.0,
+                "rotated": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "cmd": "print",
+    "params": {
+      "dry_run": true,
+      "photos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "max_sheets": 2
+    },
+    "env": {},
+    "result": {
+      "ok": false,
+      "cmd": "print",
+      "error": {
+        "code": "too_many_sheets",
+        "message": "К печати 5 листов — больше лимита max_sheets=2.",
+        "printer": "EPSON Stylus Photo 1410 Series (копия 1)",
+        "sheets_to_print": 5,
+        "ppi": 360,
+        "checks": [
+          {
+            "level": "warning",
+            "code": "layout",
+            "message": "Вылет/отступ (лево 0, верх 2, право 0, низ 2 мм): принтер не печатает ближе 3.0 мм к краю листа. Без режима «без полей» в драйвере по краям останутся белые полосы, а вылет будет обрезан."
+          }
+        ]
+      }
+    }
+  }
+]
