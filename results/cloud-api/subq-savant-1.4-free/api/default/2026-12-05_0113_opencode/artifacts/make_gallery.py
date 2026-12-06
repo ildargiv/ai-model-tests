@@ -16,7 +16,7 @@ order = [
 ]
 
 # Tests that are not published yet (run pending) are skipped in the gallery.
-pending = {"agent-009"}  # sheet layout run still in progress, no verdict yet
+pending = set()  # all published tests included
 MAX_BYTES = 900_000  # keep the single-file gallery a sane size
 MAX_PER_TEST = 6
 

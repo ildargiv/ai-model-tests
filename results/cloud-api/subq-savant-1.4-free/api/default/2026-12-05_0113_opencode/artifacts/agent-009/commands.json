@@ -1,0 +1,183 @@
+[
+  {
+    "cmd": "set_print_options",
+    "params": {
+      "layout": "single",
+      "paper": "10x15",
+      "margin_l": 0,
+      "margin_t": 0,
+      "margin_r": 0,
+      "margin_b": 0,
+      "bleed_on": true,
+      "bleed_t": 2,
+      "bleed_b": 2,
+      "one_by_one": true,
+      "job_pause": 2
+    },
+    "result": {
+      "ok": true,
+      "cmd": "set_print_options",
+      "result": {
+        "options": {
+          "layout": "single",
+          "range": "all",
+          "pages": "all",
+          "orient": "auto",
+          "paper": "10×15 см",
+          "paper_w": 100.0,
+          "paper_h": 150.0,
+          "ml": 0,
+          "mt": 0,
+          "mr": 0,
+          "mb": 0,
+          "gap": 0,
+          "align": "center",
+          "copies": 1,
+          "sheet_copies": 1,
+          "fill": true,
+          "rotate_fit": true,
+          "marks": false,
+          "border": 3.0,
+          "border_color": [
+            255,
+            255,
+            255
+          ],
+          "caption": "none",
+          "bleed_on": true,
+          "bleed": 0.0,
+          "bleed_l": 0.0,
+          "bleed_t": 2.0,
+          "bleed_r": 0.0,
+          "bleed_b": 2.0,
+          "one_by_one": true,
+          "job_pause": 2.0,
+          "icm_off": true,
+          "ppi": "Авто",
+          "sharp": 0,
+          "sharp_radius": 1.0,
+          "sharp_thr": 2,
+          "bright": 0.0,
+          "contrast": 0.0,
+          "sat": 0.0,
+          "gamma": 1.0,
+          "bw": false,
+          "export_fmt": "JPEG",
+          "proof": false
+        },
+        "raw": {
+          "layout": "Одно фото на листе",
+          "range": "Все фото",
+          "pages": "Все листы",
+          "orient": "Авто",
+          "paper": "10×15 см",
+          "paper_w": "100",
+          "paper_h": "150",
+          "margin_l": "0",
+          "margin_t": "0",
+          "margin_r": "0",
+          "margin_b": "0",
+          "gap": "0",
+          "align": "По центру",
+          "copies": "1",
+          "sheet_copies": "1",
+          "fill": true,
+          "rotate_fit": true,
+          "marks": false,
+          "border": "3",
+          "border_color": "Белая",
+          "caption": "Нет",
+          "bleed_on": true,
+          "bleed": "0",
+          "bleed_l": "0",
+          "bleed_t": "2",
+          "bleed_r": "0",
+          "bleed_b": "2",
+          "one_by_one": true,
+          "job_pause": "2",
+          "icm_off": true,
+          "ppi": "Авто",
+          "sharp": "0",
+          "sharp_radius": "1.0",
+          "sharp_thr": "2",
+          "bright": "0",
+          "contrast": "0",
+          "sat": "0",
+          "gamma": "1.0",
+          "bw": false,
+          "export_fmt": "JPEG",
+          "proof": false
+        }
+      }
+    }
+  },
+  {
+    "cmd": "render_sheet",
+    "params": {
+      "sheet": 0,
+      "photos": [
+        9,
+        10,
+        11
+      ],
+      "path": "C:\\Программы\\ai-model-tests\\results\\cloud-api\\subq-savant-1.4-free\\api\\default\\2026-12-05_0113_opencode\\artifacts\\agent-009\\sheet2_preview.png"
+    },
+    "result": {
+      "ok": true,
+      "cmd": "render_sheet",
+      "result": {
+        "sheet": 0,
+        "file": "C:\\Программы\\ai-model-tests\\results\\cloud-api\\subq-savant-1.4-free\\api\\default\\2026-12-05_0113_opencode\\artifacts\\agent-009\\sheet2_preview.png",
+        "size_px": [
+          402,
+          598
+        ],
+        "paper_mm": [
+          102.0,
+          152.0
+        ],
+        "items": [
+          {
+            "photo": "10-hall.jpg",
+            "x_mm": 0.0,
+            "y_mm": -2.0,
+            "w_mm": 102.0,
+            "h_mm": 156.0,
+            "rotated": false
+          }
+        ],
+        "analysis": {
+          "size": [
+            402,
+            598
+          ],
+          "mean_luma": 162.2,
+          "contrast_std": 52.9,
+          "p1": 94,
+          "p50": 190,
+          "p99": 255,
+          "p01": 94,
+          "p999": 255,
+          "skin_share": 0.35,
+          "sky_share": 0.0,
+          "green_share": 0.0,
+          "shadow_clip_pct": 0.0,
+          "highlight_clip_pct": 6.75,
+          "saturation": 0.175,
+          "mean_rgb": [
+            171.4,
+            160.8,
+            146.5
+          ],
+          "warmth_r_minus_b": 24.9,
+          "sharpness": 31.84,
+          "focus_point": [
+            0.498,
+            0.613
+          ],
+          "white_pct": 6.75
+        }
+      }
+    }
+  }
+]

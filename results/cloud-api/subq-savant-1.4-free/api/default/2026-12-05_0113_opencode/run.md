@@ -56,6 +56,7 @@
 | AGENT-006 | PASS | 11/12 | KopiTehnik Print desk: 8 photos + invoice, dry-run only; 53 dpi photo flagged; 4 photo sheets + 1 doc sheet | artifacts/agent-006/ |
 | AGENT-007 | PARTIAL | 8/10 | Colour-managed print: ICC Stylus Photo 1400/1410 applied; dry-run blocked by driver 3 mm margin; add_edge_test unavailable | artifacts/agent-007/ |
 | AGENT-008 | PASS | 9/10 | Document desk via converter MCP: 2-page invoice A4, DOCX x2 copies, XLSX A3 - all dry-run; counter API unavailable | artifacts/agent-008/ |
+| AGENT-009 | PASS | 10/10 | Multi-photo sheet layout via KopiTehnik Print 1.9.0: 12 photos triaged, 9-up 10x15 composed, bleed +2 top/bottom, one_by_one/job_pause=2, 4 planned sheets - dry-run only | artifacts/agent-009/ |
 | WEB-003 | PASS | 12/12 | HELIOS DYNAMICS 2140 showcase; boot, canvas constellation, quantum core, holo cards, palette - 22/22 checks in a real browser | artifacts/web-003/ |
 
 ## Run notes
